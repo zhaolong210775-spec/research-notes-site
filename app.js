@@ -113,16 +113,17 @@ function setupFilters() {
     const category = $('category')?.value ?? '';
     const tag = $('tag')?.value ?? '';
     const filters = new URLSearchParams();
+    if (params.has('v')) filters.set('v', params.get('v'));
     if (query.value.trim()) filters.set('q', query.value.trim());
     if (category) filters.set('category', category);
     if (tag) filters.set('tag', tag);
     changeURL(filters);
-    $('reset').hidden = !filters.size;
+    $('reset').hidden = !tokens.length && !category && !tag;
     $('results-status').hidden = !tokens.length;
     if (tokens.length && !searchIndex) {
       $('results-status').textContent = '正在载入全文索引…';
       try {
-        const index = await readJSON(asset('search.json'));
+        const index = await readJSON(asset('search.json') + '?build=' + build);
         if (key !== currentFilter) return;
         if (index.build !== build) {
           checkVersion();
@@ -179,9 +180,11 @@ function setupFilters() {
 function setupArchive() {
   const month = $('month');
   if (!month) return;
-  month.value = new URLSearchParams(location.search).get('month') ?? '';
+  const current = new URLSearchParams(location.search);
+  month.value = current.get('month') ?? '';
   function filter() {
     const params = new URLSearchParams();
+    if (current.has('v')) params.set('v', current.get('v'));
     if (month.value) params.set('month', month.value);
     changeURL(params);
     for (const group of document.querySelectorAll('[data-month]')) group.hidden = Boolean(month.value && group.dataset.month !== month.value);
@@ -231,6 +234,7 @@ function setupArticle() {
     toggle.setAttribute('aria-expanded', open);
   }
   toggle.addEventListener('click', () => setTOC(toggle.getAttribute('aria-expanded') === 'false'));
+  toggle.disabled = false;
   toc.addEventListener('click', event => {
     if (event.target.closest('a')) setTOC(false);
   });
@@ -263,8 +267,13 @@ function setupArticle() {
   function restore() {
     const navigation = performance.getEntriesByType('navigation')[0]?.type;
     let position;
+    let refreshing = false;
     try { position = JSON.parse(localStorage.getItem(readingKey) ?? 'null'); } catch { /* Reading still works without storage. */ }
-    if (position && Number.isFinite(position.scroll) && (!location.hash || (navigation === 'reload' && position.hash === location.hash))) {
+    try {
+      refreshing = sessionStorage.getItem(readingKey + ':refresh') === build;
+      if (refreshing) sessionStorage.removeItem(readingKey + ':refresh');
+    } catch { /* Reading still works without storage. */ }
+    if (position && Number.isFinite(position.scroll) && (!location.hash || ((refreshing || navigation === 'reload') && position.hash === location.hash))) {
       const target = document.getElementById(position.id);
       const delta = position.delta;
       const offset = target && Number.isFinite(delta) ? window.scrollY + target.getBoundingClientRect().top + delta - margin() : position.scroll;
@@ -284,14 +293,20 @@ function setupArticle() {
 }
 
 let checking = false;
+function refreshTo(build) {
+  const url = new URL(location.href);
+  url.searchParams.set('v', build.slice(0, 16));
+  location.replace(url);
+}
+
 async function checkVersion() {
   if (checking || document.hidden) return;
   checking = true;
   try {
-    const current = await readJSON(asset('version.json'));
+    const current = await readJSON(asset('version.json') + '?check=' + Math.floor(Date.now() / 30_000));
     if (current.schema !== 1 || !/^[a-f0-9]{64}$/.test(current.build) || current.build === build) return;
     if (view !== 'article') {
-      location.reload();
+      if (new URLSearchParams(location.search).get('v') !== current.build.slice(0, 16)) refreshTo(current.build);
       return;
     }
     if ($('version-update')) return;
@@ -307,7 +322,8 @@ async function checkVersion() {
     reload.textContent = '刷新页面';
     reload.addEventListener('click', () => {
       rememberPosition();
-      location.reload();
+      try { sessionStorage.setItem(readingKey + ':refresh', current.build); } catch { /* Anchor remains usable. */ }
+      refreshTo(current.build);
     });
     update.append(label, reload);
     $('notice').before(update);

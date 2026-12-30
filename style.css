@@ -28,7 +28,7 @@ svg { flex: none; display: block; }
 .row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 .skip { position: fixed; top: 8px; left: 12px; z-index: 8; background: white; padding: 8px 12px; transform: translateY(-150%); }
 .skip:focus { transform: none; }
-.mast { position: sticky; top: 0; z-index: 5; height: var(--mast); background: #fffe; border-bottom: 1px solid var(--line); }
+.mast { position: sticky; top: 0; z-index: 5; height: var(--mast); background: #fff; border-bottom: 1px solid var(--line); }
 .bar { height: 100%; display: flex; gap: 52px; align-items: center; }
 .brand { font-size: 21px; font-weight: 680; display: inline-flex; gap: 11px; align-items: center; white-space: nowrap; }
 .nav { height: 100%; display: flex; gap: 32px; align-items: stretch; }
