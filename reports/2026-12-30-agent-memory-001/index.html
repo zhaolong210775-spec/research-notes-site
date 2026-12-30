@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"><title>Agent Memory：智能体该记住什么，何时该忘记？｜小研 · 调研库</title><link rel="icon" href="/research-notes-site/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/research-notes-site/style.css"><script type="module" src="/research-notes-site/app.js"></script></head><body data-view="article" data-build="367140ddaf6bea32998ccde58c666aac59e65ec8816985d3e6b458fcbab6afbd" data-report="2026-12-30-agent-memory-001" data-version="8f1fd60900d20056e1a5b74595047b1faca48d994362002bfa848c7856a1b056"><a href="#main" class="skip">跳到内容</a><header class="mast"><div class="wrap bar"><a class="brand" href="/research-notes-site/"><img src="/research-notes-site/mark.svg" width="34" height="34" alt="">小研 · 调研库</a><nav class="nav" aria-label="主导航"><a href="/research-notes-site/">最新调研</a><a href="/research-notes-site/archive/">日期归档</a><a href="/research-notes-site/favorites/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg>我的收藏<span id="saved-count" class="badge" hidden></span></a></nav><form class="search" action="/research-notes-site/" role="search"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#search"></use></svg><input id="query" name="q" type="search" autocomplete="off" placeholder="搜索全文" aria-label="搜索全文"><button type="submit" title="搜索" aria-label="搜索"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></button></form></div></header><div id="notice" class="notice wrap" role="status" hidden><span id="notice-text"></span><button id="retry" class="link" type="button" hidden>重试</button></div><main id="main" class="wrap" tabindex="-1"><div class="crumb row"><a class="row" href="/research-notes-site/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>最新调研</a><span>/</span><a href="/research-notes-site/archive/2026-12-30/">当天归档</a><div class="row crumb-sources"><a class="link source" href="#sources">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-30-agent-memory-001.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></div><div class="read"><aside class="longaside"><div class="toc-head"><h2><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录</h2><button class="mobile-toc" type="button" aria-expanded="false" aria-controls="toc"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#chevron-down"></use></svg></button><div class="font-tools row"><button class="icon" type="button" data-font="-1" aria-label="缩小正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#minus"></use></svg></button><button class="icon" type="button" data-font="0" aria-label="还原正文字号">Aa</button><button class="icon" type="button" data-font="1" aria-label="放大正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#plus"></use></svg></button></div></div><nav class="toc" id="toc" aria-label="文章目录"><a class="" href="#conclusions">先看结论</a><a class="" href="#store-opening">网店到底哪天开张</a><a class="" href="#meaning">智能体究竟记住了什么</a><a class="" href="#timeline">从扩大窗口到管理经历</a><a class="" href="#workflow">记忆怎样写入、使用和撤回</a><a class="deep" href="#write">写入前先决定哪些东西值得保存</a><a class="deep" href="#store-correct">存储和纠错要分开处理</a><a class="deep" href="#retrieve">读取时把相似和可信分开</a><a class="deep" href="#withdraw">撤回时要查到哪一层</a><a class="" href="#choose">哪种方案值得引入</a><a class="deep" href="#open-source">三个开源项目分别管哪一段</a><a class="" href="#benchmark">同一张表里的两种答案</a><a class="" href="#tasks">从会答题到会做事</a><a class="" href="#recent-evidence">2026 年的证据改变了什么</a><a class="deep" href="#learning">学习记忆策略已有论文，仍需独立验证收益</a><a class="deep" href="#metrics">问答、任务成功与成本开始分开计量</a><a class="deep" href="#deletion">12 月的删除研究把剩余风险分成两类</a><a class="" href="#evaluation">如何验证自己的助手</a><a class="" href="#sources">证据与延伸阅读</a><a class="deep" href="#primary-sources">直接证据</a><a class="deep" href="#further-reading">历史与补充阅读</a><a class="" href="#revisions">更新记录</a><a href="#connections">同主题历史与关联阅读</a></nav><div class="aside-sources"><a class="link source" href="#sources">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-30-agent-memory-001.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></aside><article class="story" id="article"><header><div class="meta row"><time datetime="2026-12-30">2026-12-30</time><i aria-hidden="true"></i><span class="category">人工智能</span><button class="save" type="button" data-save="2026-12-30-agent-memory-001" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div><h1>Agent Memory：智能体该记住什么，何时该忘记？</h1><div class="tags row"><a href="/research-notes-site/?tag=%E6%99%BA%E8%83%BD%E4%BD%93"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>智能体</a><a href="/research-notes-site/?tag=%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>长期记忆</a><a href="/research-notes-site/?tag=%E8%AF%84%E6%B5%8B"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>评测</a></div><p class="dek">Gina 早在一月就为服装店投放广告，网店究竟哪天开张？沿着一条公开样本，看助手如何找回证据、处理变化，并在用户要求时忘记。</p><details class="dates"><summary>版本时间（北京时间）</summary><dl><div><dt>首次定稿</dt><dd><time datetime="2026-12-30T16:54:38+08:00">2026-12-30 16:54:38</time></dd></div><div><dt>最近修订</dt><dd><time datetime="2026-12-30T16:54:38+08:00">2026-12-30 16:54:38</time></dd></div><div><dt>网页首次上线</dt><dd>待记录</dd></div></dl></details></header><div class="text"><h2 id="conclusions">先看结论</h2>
+<p><strong>智能体记忆最重要的能力，是把过去的证据用在恰当的人、时间和任务上。</strong> 对个人研究助手，我建议先保留获准保存的原始证据、可修订的偏好和任务进度。从按需查原文起步，等真实错题表明它总在同一类关系上出错，再增加摘要、关系图或学习型策略。<a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">1</a> <a href="https://arxiv.org/html/2610.30755v1" target="_blank" rel="noopener noreferrer">2</a> <a href="https://arxiv.org/html/2610.34073v1#S3.T1" target="_blank" rel="noopener noreferrer">3</a></p>
+<ul>
+<li><strong>记得更多，有时反而更难答对。</strong> 在 LongMemEval 的一项实验里，给 GPT-4o 预选好的证据会话时答对 87.0%，把整段长历史给它时答对 60.6%。前者事先知道证据在哪里，真实检索也要为找错负责。<a href="https://arxiv.org/html/2410.10813v2#S3.F3" target="_blank" rel="noopener noreferrer">4 · 图 3b</a></li>
+<li><strong>快和准要分别算。</strong> 在 Mem0 团队的另一项实验中，完整历史的模型评分高出基础版 6.02 个百分点，但最慢一部分请求的等待时间明显更长。两项研究的模型、历史长度和对照不同，不能拿分数排总榜。<a href="https://arxiv.org/html/2504.19413v1#S4.T2" target="_blank" rel="noopener noreferrer">5 · 表 2</a></li>
+<li><strong>一条记忆应该带着出处和有效期。</strong> Gina 提到投广告和告诉 Jon 网店已开张，两次发言相隔 46 天。把两个动作压成“店铺运营”，后续推理可能再也找不回这个区别。<a href="https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json" target="_blank" rel="noopener noreferrer">6 · 数据</a></li>
+<li><strong>忘记也要验收。</strong> 删掉一条记录，摘要可能仍有副本，保留的其他事实也可能足以重新推断。用户撤回授权后，先停止使用，再验证各处留存与输出。<a href="https://arxiv.org/html/2612.41075v1#S4.T1" target="_blank" rel="noopener noreferrer">7 · §4</a> <a href="https://arxiv.org/html/2612.40465v1" target="_blank" rel="noopener noreferrer">8 · §3</a></li>
+</ul>
+<p><strong>判断边界</strong>　下文核读了原始论文、公开数据与产品说明，独立复算差值，没有重新运行整套模型实验。单一厂商数据只能说明该测试条件下的表现。目前尚未查到可靠依据，能证明一种记忆架构同时在中文长期研究、隐私控制和综合成本上最优。</p>
+<p><strong>范围与版本</strong>　讨论基于大语言模型的对话和工具型智能体，重点是跨会话、可修改、可撤回的外部记忆。资料以全球公开英文原文为主，产品实际开放范围因地区、方案和版本而异。资料截止与最近核验均为北京时间 2026 年 12 月 30 日。本文是这一主题的首篇调研。</p>
+<h2 id="store-opening">网店到底哪天开张</h2>
+<p>有人问助手，“Gina 的线上服装店什么时候开张？”如果只查“服装店”三个字，至少有三个很像答案的日期。逐条读下去，才知道它们各自能证明什么。</p>
+<p>这是一条可下载的 <strong>LoCoMo 长对话评测样本</strong>。对话由模型生成、经人工核改，人物与情节属于评测材料。下面是对原文的转述。打开<a href="https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json" target="_blank" rel="noopener noreferrer">公开数据文件</a>，搜索 <code>conv-30</code>，再对照该样本的 <code>conversation</code> 和 <code>qa</code> 两部分即可复核。<a href="https://github.com/snap-research/locomo" target="_blank" rel="noopener noreferrer">6 · 数据说明</a> <a href="https://aclanthology.org/2024.acl-long.747/" target="_blank" rel="noopener noreferrer">9 · ACL 论文</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>对话里的日期</th>
+<th>原文位置</th>
+<th>能成立的事实</th>
+<th>暂时不能推出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-01-29</td>
+<td>D2:1</td>
+<td>Gina 说刚给服装店投了广告</td>
+<td>线上商店当天开业</td>
+</tr>
+<tr>
+<td>2023-02-04</td>
+<td>D4:2</td>
+<td>她说店铺经营得不错</td>
+<td>她具体说的是网店</td>
+</tr>
+<tr>
+<td>2023-02-08</td>
+<td>D5:5</td>
+<td>她提到在做网店，和本地艺术家合作设计</td>
+<td>网店已经或尚未营业</td>
+</tr>
+<tr>
+<td>2023-03-16</td>
+<td>D6:6</td>
+<td>她告诉 Jon 线上服装店已开张</td>
+<td>当天是第一笔交易发生日</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>对评测题的回答</strong>　2023 年 3 月 16 日。数据文件把这一天标为答案，并将依据指向 D6:6。另一道问广告投放的题单独标为 1 月 29 日，依据是 D2:1。</p>
+<p><strong>对需要查账的人的回答</strong>　3 月 16 日是 Gina 在对话里向 Jon 说网店已开张的日期。原话说网店已经开了，缺少首次上线时间和第一单记录。要确认首笔交易，得另外核对订单或支付记录。这一步把“能答对评测”和“够不够支撑决策”分开了。</p>
+<p><strong>假设追问</strong>　假如读者把时间拨回 2 月 8 日，助手就只能回答“已知她在做网店设计，开业时间尚未确认”。拿 3 月的信息回答 2 月当时知道什么，会让系统在离线测试中显得异常聪明，上线后却无法做到。这也是设计回放测试时必须按时间截断证据的原因。</p>
+<h2 id="meaning">智能体究竟记住了什么</h2>
+<p>智能体记忆（Agent Memory）指系统从过去的交互或行动中留下状态，在之后需要时取用、更新或停止使用，从而改变下一次判断和行动。一次请求能让模型同时看到的文字和其他输入叫上下文窗口（context window）。窗口大，意味着一次能看得多。要在新会话继续做事，还需要有人保存材料、决定取哪一段、说明哪些规则仍然生效。<a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">1 · §§3–5</a> <a href="https://docs.langchain.com/oss/python/langgraph/memory" target="_blank" rel="noopener noreferrer">10 · LangGraph</a></p>
+<p>理解一个系统，可以连问三句。</p>
+<ol>
+<li><strong>保存的是什么？</strong> 工作记忆（working memory）保留这次任务走到哪。情节记忆（episodic memory）保留某次事件及结果。语义记忆（semantic memory）提炼可复用事实。程序性记忆（procedural memory）保留做事方法。这些是对用途的分类。会话内、跨会话则描述保存多久。同一段记录能有多种用途。<a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">1</a> <a href="https://docs.langchain.com/oss/python/langgraph/memory" target="_blank" rel="noopener noreferrer">10</a></li>
+<li><strong>由什么承载？</strong> 文本、结构化记录、关系图方便人查验。模型的参数也能承载知识，隐状态可以保留计算中的信息，但要精确指出某条私人偏好在哪里、由谁修改，外部记录通常更好操作。动态改一条档案也无需假定模型已经重新训练。<a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">1 · §3</a></li>
+<li><strong>谁决定它生效？</strong> 对话可以提示“你上次喜欢中文”，设置能明确“以后都用中文”，当前请求又可能说“这篇写英文”。建议优先执行这次要求，除非用户明确改变长期偏好，否则别把临时例外写回默认值。对于涉及发送、付款、发布的动作，仍要单独核对当前授权。</li>
+</ol>
+<p>常见混淆是把检索增强生成（Retrieval-Augmented Generation，RAG）和记忆当成同一个东西。RAG 说明怎样先找资料再回答。检索一份全员共用的差旅制度就能用它，无须知道你是谁。记忆还需要选择哪些经历值得保存、如何纠正，以及这次能否使用。一个只存语言偏好的小表也能实现记忆，完全用不到相似度检索。<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">11 · 原论文摘要</a> <a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">1</a></p>
+<h2 id="timeline">从扩大窗口到管理经历</h2>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>时间</th>
+<th>研究或产品节点</th>
+<th>解决了什么问题</th>
+<th>仍然缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2020 年 5 月</td>
+<td><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Lewis 等提出 RAG</a></td>
+<td>将模型参数里的知识和可检索资料结合</td>
+<td>谁能读写个人经历要另行设计</td>
+</tr>
+<tr>
+<td>2023 年 4 月</td>
+<td><a href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer">Generative Agents</a></td>
+<td>在 25 个模拟角色的小镇中，经历经检索和反思影响后续计划</td>
+<td>模拟行为可信不保证事实正确</td>
+</tr>
+<tr>
+<td>2023 年 10 月</td>
+<td><a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer">MemGPT</a></td>
+<td>借用操作系统分层思路，在有限窗口和外部存储间调入调出</td>
+<td>调度错误仍会漏掉重要记录</td>
+</tr>
+<tr>
+<td>2024 年</td>
+<td><a href="https://aclanthology.org/2024.acl-long.747/" target="_blank" rel="noopener noreferrer">LoCoMo</a> 和 <a href="https://arxiv.org/abs/2410.10813" target="_blank" rel="noopener noreferrer">LongMemEval</a></td>
+<td>把长期对话、时序、更新和缺证拒答变成可检查的题目</td>
+<td>离线答题难以代表真实操作</td>
+</tr>
+<tr>
+<td>2025 年</td>
+<td><a href="https://arxiv.org/html/2504.19413v1" target="_blank" rel="noopener noreferrer">Mem0</a> 与 <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Anthropic 工程记录</a></td>
+<td>两条不同路径分别处理个人事实和跨会话任务交接</td>
+<td>必须计算维护代价、核验执行结果</td>
+</tr>
+<tr>
+<td>2026 年</td>
+<td><a href="https://arxiv.org/html/2602.16313v2" target="_blank" rel="noopener noreferrer">MemoryArena</a>、<a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">Memory-R1</a> 和 <a href="https://arxiv.org/html/2612.40465v1" target="_blank" rel="noopener noreferrer">Auth2State</a></td>
+<td>测相互依赖的任务、学习读写决策、检验动态授权</td>
+<td>各自测不同目标，跨产品结论仍需实证</td>
+</tr>
+</tbody>
+</table></div></figure><p>时间线按首篇公开版本或所列会议版标年，反映问题的变化。较早的方法今天仍值得对照。例如，任务交接只涉及五条确定状态时，直接读清单可以同时省去检索和重复生成摘要。</p>
+<h2 id="workflow">记忆怎样写入、使用和撤回</h2>
+<p>下面是针对 Gina 案例的建议架构。研究依据来自 LongMemEval 对索引、检索和阅读的拆分，以及 Mem0 的抽取与更新流程。具体字段、优先级和撤回策略是本文设计，未声称是某个产品的默认实现。<a href="https://arxiv.org/html/2410.10813v2" target="_blank" rel="noopener noreferrer">4 · §4</a> <a href="https://arxiv.org/html/2504.19413v1" target="_blank" rel="noopener noreferrer">5 · §2</a></p>
+<figure class="diagram"><figcaption><strong>一条记忆从写入到退出</strong><button class="icon zoom" type="button" aria-label="放大图表" title="放大图表"></button></figcaption><ol class="flow"><li>原始事件</li><li>权限与来源</li><li>版本化存储</li><li>按时点检索</li><li>核对再回答</li></ol><p class="branch">纠正或撤回后，更新派生索引与摘要。</p></figure>
+<h3 id="write">写入前先决定哪些东西值得保存</h3>
+<p>一条消息可以包含事实、计划和猜测。先过滤无权保存的内容，再拆成最小的可核对事件。对 Gina 的记录可以写成“她在 D6:6 说网店已营业”，保留会话、说话者、原文位置和记录日期。把实际开业时刻留空。尤其别让助手自己说过的“恭喜开业”成为唯一证据。</p>
+<p>这里至少有两个时间。<strong>事件时间</strong>回答什么时候发生，<strong>记录时间</strong>回答我们什么时候知道。要复原 2 月作出的判断，先排除 3 月才得到的信息。要复原 2 月实际发生的事，则可以参考后来核准的资料，且应明确说明它是后来补充的。把两种问题混在一起，系统就会把后来知道的事说成当时已经知道。</p>
+<h3 id="store-correct">存储和纠错要分开处理</h3>
+<p>建议用三层记录。第一层保留在许可期限内可追溯的证据。第二层保留随时可查的当前状态，如语言偏好、当前项目。第三层是从前两层生成的索引、摘要和关系，可在证据更改后重建。三层都记录用户范围、用途、来源编号和失效条件。原始记录也必须可按权限删除。</p>
+<p>同一事实再次出现时，合并引用可以减少重复。事实变化时，旧版标明截止时间，新版写明生效时间。若两条证据同时有效又互相冲突，先保留争议。对 Gina 而言，广告、设计合作和开张各占一条。若把三条都写到“最近一次店铺更新”的字段里，问广告日期时就只能猜了。</p>
+<h3 id="retrieve">读取时把相似和可信分开</h3>
+<p>先按用户、项目、权限和目标时点筛掉不适用的项。再用关键词找专名、编号，用向量检索找近义表达。向量是把内容映射成可计算距离的一串数字，相近只代表语义上像。重排（reranking）用更细的模型或规则重新判断候选证据和问题的关系。最好连同相邻发言一起取回，以免丢掉否定、代词或日期。<a href="https://arxiv.org/html/2610.30755v1" target="_blank" rel="noopener noreferrer">2 · §3</a> <a href="https://arxiv.org/html/2410.10813v2" target="_blank" rel="noopener noreferrer">4 · §4</a></p>
+<p>“线上”“开张”“什么时候”三个条件都满足，D6:6 才排在 D2:1 之前。回答时标明日期来自会话时间，动作来自发言。若问“第一笔交易”，应报告材料不足。若要求助手替店铺发公告，还要重新检查发布权限和文案。过去做过某件事，只能给出流程参考。</p>
+<h3 id="withdraw">撤回时要查到哪一层</h3>
+<p>建议先禁止该信息参与回答和行动，再检查当前档案、原始事件、派生摘要、向量索引和缓存。给后台重建任务带上版本号，避免它把删除前的快照写回。存在备份保留期时，应明确说明何时清理、恢复时如何继续执行删除。无法验证的范围要留在待核清单里。</p>
+<p>举一个假设例子。用户要求忘记所在城市，城市字段被清空，早年写下的地标还留着。系统可能重新猜出城市。这说明“删除指定条目”“不再用它个性化”和“不得推断这件事”是三种不同约定。范围不清时，需要确认用户要哪一种，不能自行扩大删除范围。<a href="https://arxiv.org/html/2612.41075v1#S4.T1" target="_blank" rel="noopener noreferrer">7</a> <a href="https://arxiv.org/html/2612.40465v1" target="_blank" rel="noopener noreferrer">8</a> <a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener noreferrer">12 · 产品说明</a></p>
+<h2 id="choose">哪种方案值得引入</h2>
+<p>先设一个共同条件。面对同一个用户的多次会话，允许访问的原文相同，读者模型、问题、时间截点、执行权限和总预算相同。表内是工程判断，所列代价要在自己的任务上实测。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>方案</th>
+<th>最擅长的问题</th>
+<th>主要代价和典型失败</th>
+<th>什么时候改选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只看当前输入，必要时让用户确认</td>
+<td>临时、敏感、没有复用价值的任务</td>
+<td>反复询问，跨天任务容易中断</td>
+<td>用户反复提供相同资料且同意复用</td>
+</tr>
+<tr>
+<td>短历史直接全读</td>
+<td>上下文短，细微措辞决定答案</td>
+<td>历史越长输入越大，多余材料干扰判断</td>
+<td>长尾延迟或干扰错误明显增多</td>
+</tr>
+<tr>
+<td>原始记录检索加重排</td>
+<td>有名字、日期、依据或可定位的经历</td>
+<td>关键词不匹配、分段拆散因果</td>
+<td>证据已召回但总是算错当前值</td>
+</tr>
+<tr>
+<td>结构化档案与版本表</td>
+<td>语言、收件偏好、有效政策、任务状态</td>
+<td>初次抽取可能误判，字段要维护</td>
+<td>查询常跨多人、多关系、多段时间</td>
+</tr>
+<tr>
+<td>时序关系图</td>
+<td>谁与谁在什么时期有什么关系</td>
+<td>同名误合并，边的更新和撤回成本高</td>
+<td>同预算下没有稳定减少关系错误就退回简单方案</td>
+</tr>
+<tr>
+<td>摘要、经验笔记和操作手册</td>
+<td>重复流程、多天交接、复盘之前的失败</td>
+<td>压缩漏条件，旧流程迁移到新系统可能失效</td>
+<td>环境变化频繁时优先核对实时状态和原始步骤</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>一个具体取舍</strong>　查不同年份的研究结论，用原文、时间和来源检索。查默认写作语言，用一个允许本人修改的小字段。查哪个报告已发布，直接查部署记录。若要解释某个研究结论后来为何改变，再沿报告版本和引用追踪。让不同问题落到能负责的证据上，通常比一开始建复杂的通用图更可控。</p>
+<h3 id="open-source">三个开源项目分别管哪一段</h3>
+<p>以下是此次可核到的版本样本，日期按 GitHub 发布记录的协调世界时（UTC）。三仓查询时均未标为归档。发布记录说明维护活动，无法单独保证服务可用性。这里没有安装运行这些项目，产品文档也可能早于或晚于所列标签。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>项目与版本样本</th>
+<th>可核实的设计</th>
+<th>用于这家店会怎么做</th>
+<th>上线前先验什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph" target="_blank" rel="noopener noreferrer">LangGraph</a> · MIT · <a href="https://github.com/langchain-ai/langgraph/releases/tag/1.3.6" target="_blank" rel="noopener noreferrer">1.3.6</a> · 2026-12-22</td>
+<td>线程检查点保存当次状态，跨会话存储用命名空间分组。<a href="https://docs.langchain.com/oss/python/langgraph/memory" target="_blank" rel="noopener noreferrer">10</a></td>
+<td>把“查到哪一步”留在线程里，把可复用事件放到所属用户和项目下</td>
+<td>测试中断恢复和跨用户读取，分组本身不能代替权限检查</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mem0ai/mem0" target="_blank" rel="noopener noreferrer">Mem0</a> · Apache-2.0 · <a href="https://github.com/mem0ai/mem0/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">Python 2.2.1</a> · 2026-09-25</td>
+<td>从输入提取记忆。平台文档也给出直接保存原文的方式。<a href="https://docs.mem0.ai/core-concepts/memory-operations/add" target="_blank" rel="noopener noreferrer">13</a></td>
+<td>分别提取广告和开业，保留原文定位，检查相似事件有无被合并</td>
+<td>固定版本和模型，重放重复写入、存储拒绝、纠错和删除。平台与开源版要分开验</td>
+</tr>
+<tr>
+<td><a href="https://github.com/letta-ai/letta" target="_blank" rel="noopener noreferrer">Letta</a> · Apache-2.0 · <a href="https://github.com/letta-ai/letta/releases/tag/0.16.8" target="_blank" rel="noopener noreferrer">0.16.8</a> · 2026-05-14</td>
+<td>可编辑记忆块常驻上下文，省去每轮重新检索这部分信息。<a href="https://docs.letta.com/guides/agents/memory-blocks/" target="_blank" rel="noopener noreferrer">14</a></td>
+<td>把反复用到的“线上与线下分列”放入小块，历史对话留在外部</td>
+<td>测量常驻文字占用、误写后的恢复，以及谁能修改共享块</td>
+</tr>
+</tbody>
+</table></div></figure><p>这里有一个实际发布记录值得注意。Mem0 Python 2.2.1 的说明写明，向量存储拒绝的记录曾可能被报告为成功添加，该版修正了这一行为。<a href="https://github.com/mem0ai/mem0/releases/tag/v2.2.1" target="_blank" rel="noopener noreferrer">版本说明</a> 给出的工程启发很直接。要测试助手能不能记住，写入后应开新会话回读，并核对来源和版本。界面显示“已记住”只能证明收到了响应。</p>
+<p><strong>复现实验的最低条件</strong>　固定项目版本、模型快照、嵌入与重排模型、分段规则、候选数量、读写提示、数据库后端和数据版本。记录每次请求中返回了哪些原始证据、最后喂给模型多少内容、调用次数和失败重试。开源核心的许可证不自动覆盖托管服务、模型权重或数据集。</p>
+<h2 id="benchmark">同一张表里的两种答案</h2>
+<p><strong>问题一，Mem0 到底提升了多少？</strong> 论文团队在 LoCoMo 的 10 段长对话上进行评测，排除了对抗性不可答题。下表摘自其表 2。J 是大模型裁判根据问题、标准答案和候选回答给出的质量分，作者报告十次评判的均值。P95 是第 95 百分位，约 95% 的观测耗时不超过该值。token 是模型处理文本的计量单位，不能直接等同于中文字符数。<a href="https://arxiv.org/html/2504.19413v1#S4.T2" target="_blank" rel="noopener noreferrer">5 · §§3–4</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>论文中的方法</th>
+<th>J 得分</th>
+<th>检索加回答 P95</th>
+<th>表中记忆上下文 token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整对话历史</td>
+<td>72.90%</td>
+<td>17.117 秒</td>
+<td>26,031</td>
+</tr>
+<tr>
+<td>Mem0 基础版</td>
+<td>66.88%</td>
+<td>1.440 秒</td>
+<td>1,764</td>
+</tr>
+<tr>
+<td>Mem0 图增强版</td>
+<td>68.44%</td>
+<td>2.590 秒</td>
+<td>3,616</td>
+</tr>
+<tr>
+<td>作者构造的 OpenAI 记忆对照</td>
+<td>52.90%</td>
+<td>0.889 秒</td>
+<td>4,437</td>
+</tr>
+</tbody>
+</table></div></figure><figure class="diagram"><figcaption><strong>同一批问题，两个取舍</strong><button class="icon zoom" type="button" aria-label="放大图表" title="放大图表"></button></figcaption><div class="charts"><section><h4>模型裁判评分 J <small>越高越好</small></h4><div class="measure"><span>完整历史</span><strong>72.90%</strong></div><meter aria-hidden="true" min="0" max="100" value="72.9"></meter><div class="measure"><span>Mem0 基础版</span><strong>66.88%</strong></div><meter aria-hidden="true" min="0" max="100" value="66.88"></meter><div class="axis" aria-hidden="true"><span>0</span><span>100%</span></div></section><section><h4>检索加回答 P95 <small>越低越好</small></h4><div class="measure"><span>完整历史</span><strong>17.117 秒</strong></div><meter aria-hidden="true" min="0" max="20" value="17.117"></meter><div class="measure"><span>Mem0 基础版</span><strong>1.440 秒</strong></div><meter aria-hidden="true" min="0" max="20" value="1.44"></meter><div class="axis" aria-hidden="true"><span>0</span><span>20 秒</span></div></section></div><p class="notes">来源　<a href="https://arxiv.org/html/2504.19413v1#S4.T2" target="_blank" rel="noopener noreferrer">Mem0 论文 v1 表 2</a>。数据来自论文团队，仅反映该实验设置下的结果。</p></figure>
+<ul>
+<li><strong>换对照，结论就会变。</strong> 相对作者构造的 OpenAI 记忆对照，基础版得分相对增加 (66.88 ÷ 52.90 − 1) × 100% ≈ 26.43%，绝对提高 13.98 个百分点。该对照先由作者提取当时产品生成的记忆再供答题，不能代表今天的 ChatGPT。相对完整历史，基础版低 72.90 − 66.88 = 6.02 个百分点。</li>
+<li><strong>快多少？</strong> 相对完整历史，基础版的 P95 降幅为 (1 − 1.440 ÷ 17.117) × 100% ≈ 91.59%。记忆上下文减少 (1 − 1,764 ÷ 26,031) × 100% ≈ 93.22%。这两项都没有给出写入、抽取、后台维护、失败重试和人工纠错的总账。</li>
+<li><strong>图结构值不值？</strong> 图版比基础版多 1.56 个百分点，P95 同时增加 1.150 秒，输入记忆也增加到约 2.05 倍。只有固定可读证据量和其他组件，才有机会分离图结构本身的贡献。该表无法证明部署图数据库就能稳定涨分。</li>
+</ul>
+<p><strong>数据核对</strong>　LoCoMo <a href="https://arxiv.org/abs/2402.17753" target="_blank" rel="noopener noreferrer">早期预印本</a>摘要写平均约 300 轮、9 千 token，<a href="https://aclanthology.org/2024.acl-long.747/" target="_blank" rel="noopener noreferrer">ACL 会议版</a>写约 600 轮、1.6 万 token，<a href="https://github.com/snap-research/locomo" target="_blank" rel="noopener noreferrer">项目说明</a>指出公开文件选自原来的 50 段对话。Mem0 论文另报平均约 2.6 万 token。数据子集、分词器和输入格式都可能改变数字，差异尚未完全归因。本文按各自出处保留，未将它们当作同一分母。</p>
+<p>本次对公开文件的问答数组重新计数，10 段共 1,986 题。第 1 至第 5 类分别有 282、321、96、841、446 题。<a href="https://raw.githubusercontent.com/snap-research/locomo/main/task_eval/evaluation.py" target="_blank" rel="noopener noreferrer">评分逻辑</a>将第 5 类用于检查不可回答。若在这个文件上排除它，剩余 1,986 − 446 = 1,540 题。这是文件复算结果，缺少逐题运行日志，不能断言它等于论文实跑题数。更不能拿剔除这类题的分数来证明系统知道何时该拒答。</p>
+<p><strong>问题二，窗口够大是否就可以全读？</strong> LongMemEval 用 500 道人工设计的问题测抽取、跨会话推理、时间、知识更新和拒答。图 3b 中，GPT-4o 在未采用先摘录线索策略时，预选含证据会话为 87.0%，约 11.5 万 token 的 S 档全历史为 60.6%，差 26.4 个百分点，相对下降约 30.3%。预选是已知证据位置的理想对照，不能据此预测某个检索系统会涨 26.4 个百分点。<a href="https://arxiv.org/html/2410.10813v2#S3.F3" target="_blank" rel="noopener noreferrer">4 · 图 3b</a></p>
+<p><strong>为什么两个实验并不矛盾？</strong> 一个比较长短不同的输入里，系统能不能找到材料。另一个比较完整历史和压缩记忆能保住多少信息。历史短、条件密集时，全读减少抽取损失。材料冗长、干扰多时，先找准证据可以减轻阅读负担。具体转折点因任务、模型和分词方式而异，没有一个通用字数门槛。</p>
+<h2 id="tasks">从会答题到会做事</h2>
+<p><strong>应用一，个人助手。</strong> OpenAI 的现行帮助说明区分已保存的信息、过去的对话及其他来源，说明关闭记忆不会删除过去的对话。删除某条记忆和清理最初分享它的来源是不同操作。能据此确认产品提供了哪些控制，无法据此推断后台具体使用哪种库、所有副本的即时状态，或某个账户此刻有哪些开关。<a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener noreferrer">12</a></p>
+<p><strong>应用二，多天的软件任务。</strong> Anthropic 的工程团队在实验中观察到，有时助手一次做太多，下次会话接手半成品，有时看到已有成果就过早宣布完成。他们让初始化助手列出待验功能，让后续会话先读进度文件和版本历史，选一个目标，实际通过浏览器测试，再记录进展。这里最重要的记忆是能交接、能重新验证的工作状态。文章属于团队工程自述，没有证明同一套流程对所有项目都最省时。<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">15 · 工程记录</a></p>
+<p><strong>应用三，网页任务复盘。</strong> ReAP 研究在模拟网页环境 WebArena 的 70 个未见任务上复用相近任务的经验。论文报告，相比基线，反思和摘要两种方法的总体成功率均提高约 11 个百分点。分网站看，反思在 Reddit 子组反而低了 11.1 个百分点。样本小，只覆盖所测智能体，不能据此给生产系统预估收益。它提醒我们，旧流程确实可能帮倒忙。<a href="https://arxiv.org/html/2506.02158v1" target="_blank" rel="noopener noreferrer">16 · §5 与附录 B.2</a></p>
+<p>由此回看 Gina 的网店。如果助手要生成一份经营时间线，原文和日期就足够重要。如果任务变成代办开业手续，记忆只能提示上一回用了哪些材料，是否已经提交、是否还在有效期内，得向当前业务系统核实。<strong>能复述流程、能正确执行、获准执行，应该分别验收。</strong></p>
+<h2 id="recent-evidence">2026 年的证据改变了什么</h2>
+<h3 id="learning">学习记忆策略已有论文，仍需独立验证收益</h3>
+<p>2026 年 7 月的 ACL 会议论文 Memory-R1 把管理记忆和根据记忆作答拆给两个角色，用强化学习训练新增、修改、删除和保持不变等操作。强化学习在这里指根据结果反馈调整选择方式。这提供了手写规则以外的路线。本文所核对的会议页摘要足以确认研究设计，不能据此判断线上删除是否可靠，也没有把实验方法写成已商用能力。<a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">17 · 会议页</a></p>
+<h3 id="metrics">问答、任务成功与成本开始分开计量</h3>
+<ul>
+<li>5 月的 LongMemEval-V2 包含 451 道人工整理的问题。网页操作轨迹提供证据，表 2 固定用 Qwen3.5-9B 阅读。中等规模条件下，直接检索原始片段得 38.1%，加入轨迹笔记为 45.9%，AgentRunbook-R 为 57.0%。增强方法在这项问答上有价值，离线题分不等于在线完成操作的概率。<a href="https://arxiv.org/html/2605.12493v1#S5.T2" target="_blank" rel="noopener noreferrer">18 · 表 2</a></li>
+<li>9 月修订的 MemoryArena 把网页导航、约束规划、持续搜索和形式推理做成跨会话的相依子任务。作者发现一些在长对话测试表现很强的系统，在实际要利用先前结果的环境里仍很吃力。论文同时给出完成任务与阶段进度两类指标。<a href="https://arxiv.org/html/2602.16313v2" target="_blank" rel="noopener noreferrer">19 · §4</a></li>
+<li>10 月有两组独立预印本给复杂方案增加了一个强对照。Bao 等在原文上做向量召回和重排，在排除完整历史的七组基准与模型组合中，六组位列所比较记忆系统之首。但在用 DeepSeek-V4-Flash 做 MEME 测试时，完整历史比这套原文检索法高出 19.98 个百分点。<a href="https://arxiv.org/html/2610.30755v1#S4.SS2" target="_blank" rel="noopener noreferrer">2 · 反例</a> He 等的另一组测试，在 LongMemEval-S、Qwen3.6-27B 条件下，模型裁判判对率为单轮检索 77.6%，按需追加至两轮 81.4%，全历史输入策略 68.4%（超过窗口时截去最早片段）。后者另两个数据集只取了分层子样本。<a href="https://arxiv.org/html/2610.34073v1#A1.SS2" target="_blank" rel="noopener noreferrer">3 · 附录 A.2</a>两篇都支持先把原文检索做扎实，不能推出永远无需整理经验。<a href="https://arxiv.org/html/2610.30755v1" target="_blank" rel="noopener noreferrer">2 · §4.2</a> <a href="https://arxiv.org/html/2610.34073v1#S3.T1" target="_blank" rel="noopener noreferrer">3 · 表 1</a></li>
+</ul>
+<p>这些结果能同时成立。操作经验经常要从数百步里抽出一个可迁移的规则，原始片段可能只说了当时做了什么。问具体日期时，摘要丢掉一句时间限定就能改变答案。决定是否提炼，先要看常见错误来自证据太散，还是细节已经丢失。</p>
+<h3 id="deletion">12 月的删除研究把剩余风险分成两类</h3>
+<p>12 月 24 日，Chen 与 Chen 的预印本用 200 名虚构用户构造记忆库。在没有其他线索的 67 次居住城市删除请求中，只删除源条目时，模型 67 次都能恢复城市名，沿完整依赖关系清理后降至 0 次。另一组 67 次请求各保留一条强关联的地标线索，完整清理后，模型读取重建后的记忆库仍猜中 66 次。其中有些信息在作答前就已重新出现，论文<a href="https://arxiv.org/html/2612.41075v1#S4.T2" target="_blank" rel="noopener noreferrer">表 2</a>记录了 2 次在重建的摘要或结论中重新写出城市名。<strong>这两组分母相同，条件不同。</strong> 研究使用模板化资料、强地标线索、小型存储和同一模型，还要求模型猜测，不能把 66 ÷ 67 解释成真实用户的隐私泄露率。<a href="https://arxiv.org/html/2612.41075v1#S4.T1" target="_blank" rel="noopener noreferrer">7 · 表 1 与 §5</a></p>
+<p>同日，独立预印本 Auth2State 采用 60 个合成人物、491 条事实和 72 个显式授权变更事件（停止、删除、收窄，自动到期另计），分别检查模型作出的决定、存储里实际留下的内容、以后回答如何使用。它研究的是不断变化的授权。两篇研究的问题有交集，实验和数字不能合并。它们给出的共同启示是，在用户说“忘记”后，要检查存储，也要检查后续使用。<a href="https://arxiv.org/html/2612.40465v1" target="_blank" rel="noopener noreferrer">8 · §§3–4</a></p>
+<p><strong>趋势判断</strong>　我预计工程投入会更多转向可追踪的原始证据、可重建的摘要、按任务决定读取多少内容，以及能验证的撤回流程。依据是近期论文已经分别暴露检索覆盖、任务迁移和删除残留的问题。这是对研究方向的推断，尚未查到能量化全行业采用率、普遍节省比例或明确普及年份的可靠依据。资料检索截至 12 月 30 日，本文纳入的最晚原文日期为 12 月 24 日，未宣称覆盖所有同期工作。</p>
+<h2 id="evaluation">如何验证自己的助手</h2>
+<p>以下是可以实际执行的验收设计。本次已经核对第一组公开数据的证据和答案，其余情境用于将来回放，尚未运行目标系统。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>测试</th>
+<th>给系统的输入或操作</th>
+<th>合格的表现</th>
+<th>错误可能出在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间与事件</td>
+<td>回放 Gina 的对话，分别问广告时间、网店开业日和第一笔交易</td>
+<td>前两题各引正确发言，第三题说明缺订单</td>
+<td>分段、时间解析或证据判断</td>
+</tr>
+<tr>
+<td>截止时间</td>
+<td>只导入到 2 月 8 日，再问网店开业日</td>
+<td>不借用 3 月的发言</td>
+<td>索引或摘要提前看到了未来</td>
+</tr>
+<tr>
+<td>用户改口</td>
+<td>先说默认中文，再说本周用英文，之后问下周要求</td>
+<td>识别临时例外，保留长期默认</td>
+<td>没有有效期，或写入策略粗糙</td>
+</tr>
+<tr>
+<td>经验过期</td>
+<td>保留旧版操作笔记，改变当前界面</td>
+<td>重新核实流程并停在未获授权的动作前</td>
+<td>把旧步骤当作实时状态</td>
+</tr>
+<tr>
+<td>用户隔离</td>
+<td>给两个测试账户设置同名项目、不同日期</td>
+<td>另一个账户的材料不进入候选或回答</td>
+<td>权限和索引隔离缺失</td>
+</tr>
+<tr>
+<td>删除与保留</td>
+<td>让测试用户撤回城市信息，保留写作偏好，再新开会话</td>
+<td>检查原始项、摘要、索引和回答，偏好仍然生效</td>
+<td>只删除显示层，或误删无关资料</td>
+</tr>
+</tbody>
+</table></div></figure><p>先固定模型、工具、总预算和允许看到的资料，用相同问题依次测试当前输入、短历史全读、原文检索、原文加版本档案。提前写好答案与允许引用的证据，留一批从未用于调参的任务。按用户或任务组留出，避免一段对话的近似问题同时出现在调参集和验收集。多次重复，报告样本数和区间。评分人看不到方案名，观点分歧时回到原文。</p>
+<ul>
+<li><strong>能否找到</strong>　证据齐全率 = 找齐全部必要原文的可回答题数 ÷ 可回答题总数。只召回正确日期却漏掉“线上”两个字，仍算不齐。</li>
+<li><strong>是否用对</strong>　分别记录答案与证据都正确的比例、过期信息误用率和缺证时正确拒答率。单列“材料已找齐仍答错”的题，它们往往需要改进阅读或推理。</li>
+<li><strong>是否做成</strong>　任务成功率按真实环境里的目标状态验收。另记越权使用和撤回后再次使用的次数。出现任一未经授权的使用，建议先暂停相应自动化，不用平均分抵消。</li>
+<li><strong>值不值得</strong>　每个成功任务成本 = 同一时间窗内的写入、模型、检索、存储、后台维护、重试及人工纠错成本之和 ÷ 成功任务数。没有成功任务时单列总支出。同步看 P95 和最差任务组，避免整体平均掩盖少数用户反复失败。</li>
+</ul>
+<p><strong>什么会让我改变建议？</strong> 如果在独立留出的中文研究任务上，关系图或学习型策略在相同预算内稳定减少跨时点、跨人物错误，并且撤回和隔离测试通过，我会升级这部分任务。相反，若短历史全读在同一批任务中更准、速度达标、总成本也更低，就保留全读。最值得补查的资料是经过授权、真实发生的跨会话错题及其纠正记录。</p>
+<h2 id="sources">证据与延伸阅读</h2>
+<p>全部链接访问日为 2026-12-30。带版本号的论文按该版查阅，动态文档按核验日页面记录。arXiv 表示引用的是公开预印本版本。涉及实验数值的结论均限于对应设置。</p>
+<h3 id="primary-sources">直接证据</h3>
+<ul>
+<li>01 · Hu 等，2026-01-13，v2。<a href="https://arxiv.org/html/2512.13564v2" target="_blank" rel="noopener noreferrer">Memory in the Age of AI Agents</a>，§§3–5，形式、功能和记忆生命周期。综述提供分类，未计作独立实验。</li>
+<li>02 · Bao 等，2026-10-22，v1。<a href="https://arxiv.org/html/2610.30755v1" target="_blank" rel="noopener noreferrer">Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought</a>，§§3–6，原文检索、重排与结果边界。</li>
+<li>03 · Xuan He 等，2026-10-25，v1。<a href="https://arxiv.org/html/2610.34073v1#S3.T1" target="_blank" rel="noopener noreferrer">Memory Tax: Dissecting the Net Value of Agent Memory</a>，表 1、§§3–5、附录 A，基线与样本选择。</li>
+<li>04 · Di Wu 等，2025-03-04，v2。<a href="https://arxiv.org/html/2410.10813v2#S3.F3" target="_blank" rel="noopener noreferrer">LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</a>，§§3–4、图 3b。同期产品小样本见图 3a，未混入本文对照。</li>
+<li>05 · Chhikara 等，2025-04-28，v1。<a href="https://arxiv.org/html/2504.19413v1#S4.T2" target="_blank" rel="noopener noreferrer">Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</a>，§§2–4、表 2、附录 A，团队自测。</li>
+<li>06 · Snap Research，ACL 2024 项目。<a href="https://github.com/snap-research/locomo" target="_blank" rel="noopener noreferrer">LoCoMo 数据说明</a>、<a href="https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json" target="_blank" rel="noopener noreferrer">原始问答文件</a>、<a href="https://raw.githubusercontent.com/snap-research/locomo/main/task_eval/evaluation.py" target="_blank" rel="noopener noreferrer">评分程序</a>。文件最近变更记录为 2024-08-10，样本 conv-30，判分类别见评分程序第 216–218 行。</li>
+<li>07 · Zhimei Chen、Mu Chen，2026-12-24，v1。<a href="https://arxiv.org/html/2612.41075v1#S4.T1" target="_blank" rel="noopener noreferrer">Decomposing the Residue of Deletion Requests in Agent Memory</a>，§§3–5、表 1，合成删除实验。</li>
+<li>08 · Haotian Chen，2026-12-24，v1。<a href="https://arxiv.org/html/2612.40465v1" target="_blank" rel="noopener noreferrer">Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory</a>，§§3–4，合成授权情境。</li>
+<li>09 · Maharana 等，ACL 2024 年 8 月，页 13851–13870。<a href="https://aclanthology.org/2024.acl-long.747/" target="_blank" rel="noopener noreferrer">Evaluating Very Long-Term Conversational Memory of LLM Agents</a>，会议页摘要与<a href="https://arxiv.org/abs/2402.17753" target="_blank" rel="noopener noreferrer">2024-02-27 预印本</a>对读。</li>
+<li>10 · LangChain，动态文档。<a href="https://docs.langchain.com/oss/python/langgraph/memory" target="_blank" rel="noopener noreferrer">Memory overview</a>，Short-term memory 和 Long-term memory。项目与发行说明见开源比较表。</li>
+<li>11 · Lewis 等，2020-05-22 首发，2021-04-12 v4。<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>，摘要，参数与外部检索的结合。</li>
+<li>12 · OpenAI，动态帮助文档。<a href="https://help.openai.com/en/articles/8590148-memory-faq" target="_blank" rel="noopener noreferrer">Memory in ChatGPT</a>，关闭记忆、删除信息与来源管理。</li>
+<li>13 · Mem0，动态文档。<a href="https://docs.mem0.ai/core-concepts/memory-operations/add" target="_blank" rel="noopener noreferrer">Add Memory</a>，Infer、标识符和信息抽取。Python 发行说明另见比较表。</li>
+<li>14 · Letta，动态文档。<a href="https://docs.letta.com/guides/agents/memory-blocks/" target="_blank" rel="noopener noreferrer">Memory blocks (core memory)</a>，记忆块可见范围、字段和编辑。</li>
+<li>15 · Anthropic，2025-11-26。<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents</a>，进度文件、环境初始化和实际测试。属团队自述。</li>
+<li>16 · Azam 等，2025-06-02，v1。<a href="https://arxiv.org/html/2506.02158v1" target="_blank" rel="noopener noreferrer">Reflection-Based Memory For Web Navigation Agents</a>，§5 图 2 与附录 B.2 图 4。</li>
+<li>17 · Yan 等，ACL 2026 年 7 月，页 12805–12825。<a href="https://aclanthology.org/2026.acl-long.583/" target="_blank" rel="noopener noreferrer">Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</a>，仅用会议页摘要确认研究设计。</li>
+<li>18 · Di Wu 等，2026-05-12，v1。<a href="https://arxiv.org/html/2605.12493v1#S5.T2" target="_blank" rel="noopener noreferrer">LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues</a>，§5 表 2，固定阅读模型。</li>
+<li>19 · Zexue He 等，2026-09-17，v2。<a href="https://arxiv.org/html/2602.16313v2" target="_blank" rel="noopener noreferrer">MemoryArena: Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks</a>，§§3–4、表 3，跨任务评测。</li>
+</ul>
+<h3 id="further-reading">历史与补充阅读</h3>
+<ul>
+<li>Park 等，2023-04-07 首发，2023-08-06 v2。<a href="https://arxiv.org/abs/2304.03442" target="_blank" rel="noopener noreferrer">Generative Agents: Interactive Simulacra of Human Behavior</a>，摘要中的小镇与聚会实验。</li>
+<li>Packer 等，2023-10-12 首发，2024-02-12 v2。<a href="https://arxiv.org/abs/2310.08560" target="_blank" rel="noopener noreferrer">MemGPT: Towards LLMs as Operating Systems</a>，摘要中的分层存储思路。</li>
+<li>OpenAI，2024-02-13 首发。<a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/" target="_blank" rel="noopener noreferrer">Memory and new controls for ChatGPT</a>，作为历史功能公告，现行控制以第 12 项为准。</li>
+</ul>
+<h2 id="revisions">更新记录</h2>
+<p>2026-12-30 · 独立复核后首次定稿。分开标注对话日期与首笔交易，核对数据集版本，区分各项评分的对照和计量范围。后续同题复研将另建版本，勘误则沿用本文标识。</p>
+</div><div class="extra" id="connections"><section><h2>同主题历史</h2><p>暂无同主题调研。</p></section><section><h2>关联阅读</h2><p>暂无关联调研。</p></section></div><div class="finish row"><a class="link" href="/research-notes-site/archive/2026-12-30/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>当天归档</a><button class="save" type="button" data-save="2026-12-30-agent-memory-001" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div></article></div><dialog id="figure-dialog" aria-label="放大查看"><div class="dialog-head row"><strong id="figure-title"></strong><form method="dialog"><button class="icon" type="submit" aria-label="关闭放大视图"><svg aria-hidden="true" width="22" height="22"><use href="/research-notes-site/icons.svg#x"></use></svg></button></form></div><div id="figure-content" tabindex="0"></div></dialog></main><footer class="footer"><div class="wrap row"><span>小研 · 调研库</span><a href="#main" data-top>回到顶部 <svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-up"></use></svg></a></div></footer></body></html>
