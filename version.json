@@ -1,7 +1,8 @@
 {
   "schema": 1,
-  "build": "4e6342dfbc51188d861eca21468a8b96f1dbc62e9f9b1a6a0e0ac77778e7cc5b",
+  "build": "287df91850f52c18c3dd4cba6ea971e016b9fbe0c1f229ca8de97dfe0ce34cba",
   "reports": {
+    "2026-12-30-skill-context-002": "1fbeecf35ebf59f161813fcee762dc9b59b95f7bc00d734a0b05686dcbd07d27",
     "2026-12-30-agent-memory-001": "a8a5cd603f2e133d2f71821b7919502da608864e45ec08800cc81ca39b0c441d"
   }
 }

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"><title>点选 Skill 后，模型第一次请求就能看到正文吗？｜小研 · 调研库</title><link rel="icon" href="/research-notes-site/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/research-notes-site/style.css"><script type="module" src="/research-notes-site/app.js"></script></head><body data-view="article" data-build="287df91850f52c18c3dd4cba6ea971e016b9fbe0c1f229ca8de97dfe0ce34cba" data-report="2026-12-30-skill-context-002" data-version="1fbeecf35ebf59f161813fcee762dc9b59b95f7bc00d734a0b05686dcbd07d27"><a href="#main" class="skip">跳到内容</a><header class="mast"><div class="wrap bar"><a class="brand" href="/research-notes-site/"><img src="/research-notes-site/mark.svg" width="34" height="34" alt="">小研 · 调研库</a><nav class="nav" aria-label="主导航"><a href="/research-notes-site/">最新调研</a><a href="/research-notes-site/archive/">日期归档</a><a href="/research-notes-site/favorites/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg>我的收藏<span id="saved-count" class="badge" hidden></span></a></nav><form class="search" action="/research-notes-site/" role="search"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#search"></use></svg><input id="query" name="q" type="search" autocomplete="off" placeholder="搜索全文" aria-label="搜索全文"><button type="submit" title="搜索" aria-label="搜索"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></button></form></div></header><div id="notice" class="notice wrap" role="status" hidden><span id="notice-text"></span><button id="retry" class="link" type="button" hidden>重试</button></div><main id="main" class="wrap" tabindex="-1"><div class="crumb row"><a class="row" href="/research-notes-site/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>最新调研</a><span>/</span><a href="/research-notes-site/archive/2026-12-30/">当天归档</a><div class="row crumb-sources"><a class="link source" href="#sources">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-30-skill-context-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></div><div class="read"><aside class="longaside"><div class="toc-head"><h2><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录</h2><button class="mobile-toc" type="button" aria-expanded="false" aria-controls="toc" disabled><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#chevron-down"></use></svg></button><div class="font-tools row"><button class="icon" type="button" data-font="-1" aria-label="缩小正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#minus"></use></svg></button><button class="icon" type="button" data-font="0" aria-label="还原正文字号">Aa</button><button class="icon" type="button" data-font="1" aria-label="放大正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#plus"></use></svg></button></div></div><nav class="toc" id="toc" aria-label="文章目录"><a class="" href="#conclusions">先看结论</a><a class="" href="#handoffs">先看清两次交接</a><a class="" href="#explicit-selection">跟着一条真实测试走完显式选择</a><a class="deep" href="#submit">第一步，提交可定位的选择</a><a class="deep" href="#assemble">第二步，宿主定位文件并组装输入</a><a class="deep" href="#first-request">第三步，检查发给模型的第一份请求</a><a class="deep" href="#text-only">只手打技能名会怎样</a><a class="" href="#model-choice">模型自己选时，先看目录再取正文</a><a class="" href="#slash-menu">为什么同一个斜杠菜单里有好几种东西</a><a class="" href="#turns">同一轮和下一轮有什么不同</a><a class="deep" href="#entry-points">位置和入口会改变含义</a><a class="deep" href="#lifetime">说明、历史和权限各有期限</a><a class="" href="#truncation">加载成功也可能漏掉最重要的一行</a><a class="" href="#verify">怎样判断自己的产品走了哪条路径</a><a class="" href="#harness">如果要设计自己的 Harness</a><a class="" href="#changes">近期变化</a><a class="" href="#sources">证据与延伸阅读</a><a class="deep" href="#primary-sources">直接证据</a><a class="deep" href="#release-notes">发布记录与操作参考</a><a class="" href="#revisions">更新记录</a><a href="#connections">同主题历史与关联阅读</a></nav><div class="aside-sources"><a class="link source" href="#sources">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-30-skill-context-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></aside><article class="story" id="article"><header><div class="meta row"><time datetime="2026-12-30">2026-12-30</time><i aria-hidden="true"></i><span class="category">人工智能</span><button class="save" type="button" data-save="2026-12-30-skill-context-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div><h1>点选 Skill 后，模型第一次请求就能看到正文吗？</h1><div class="tags row"><a href="/research-notes-site/?tag=%E6%99%BA%E8%83%BD%E4%BD%93"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>智能体</a><a href="/research-notes-site/?tag=Skill"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Skill</a><a href="/research-notes-site/?tag=MCP"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>MCP</a><a href="/research-notes-site/?tag=Codex"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Codex</a></div><p class="dek">当输入框只显示一个标签，模型收到的可能已是整份操作说明。跟着 Codex 的首次请求测试，对照 Claude Code、Gemini CLI 和 MCP，定位正文出现在第几步。</p><details class="dates"><summary>版本时间（北京时间）</summary><dl><div><dt>首次定稿</dt><dd><time datetime="2026-12-30T19:39:37+08:00">2026-12-30 19:39:37</time></dd></div><div><dt>最近修订</dt><dd><time datetime="2026-12-30T19:39:37+08:00">2026-12-30 19:39:37</time></dd></div><div><dt>网页首次上线</dt><dd>待记录</dd></div></dl></details></header><div class="text"><h2 id="conclusions">先看结论</h2>
+<p><strong>在 Codex 0.180.0 公开测试覆盖的普通回合里，可以。</strong> 用户明确选择可用的本地 Skill（技能，一份可复用的工作说明和可选附件）并发送后，Harness（宿主程序，负责组织输入、管理会话和调度工具）就能把说明放入这轮的首次模型请求。模型无需先请求读取文件。测试在 <code>user</code> 消息中检查了正文。<a href="https://learn.chatgpt.com/docs/app-server#skills" target="_blank" rel="noopener noreferrer">〔1〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills.rs#L427-L490" target="_blank" rel="noopener noreferrer">〔2〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/fragments.rs#L42-L127" target="_blank" rel="noopener noreferrer">〔3〕</a></p>
+<p>用户只描述任务时，客户端还可以走另一条路径。模型先看到技能目录，决定请求哪份说明，宿主完成读取，把正文交给下一次推理。用户只发了一条消息，模型却可能被调用好几次。Gemini CLI 的文档给出了完整例子。<a href="https://geminicli.com/docs/cli/skills/#how-it-works" target="_blank" rel="noopener noreferrer">〔4〕</a><a href="https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills" target="_blank" rel="noopener noreferrer">〔5〕</a><a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">〔6〕</a></p>
+<ul>
+<li><strong>谁决定用，谁负责取，正文何时可见，是三个问题。</strong> 人或模型都能触发选择。访问文件、处理许可、组装上下文由运行环境负责。</li>
+<li><strong>“进入上下文”比“写进系统提示词”范围大。</strong> 消息列表、工具返回和系统指令都能影响下一次推理。Codex 的技能目录与已选技能正文甚至分属两个消息角色。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/fragments.rs#L42-L127" target="_blank" rel="noopener noreferrer">〔3〕</a></li>
+<li><strong>菜单外观不足以判断走哪条路。</strong> 斜杠菜单可以同时列出状态命令和技能。有些客户端还会列出服务器提供的提示模板。插件可提供其中的技能或服务。点选、发送和执行是三个可分开的事件。<a href="https://learn.chatgpt.com/docs/reference/slash-commands#available-slash-commands" target="_blank" rel="noopener noreferrer">〔8〕</a><a href="https://learn.chatgpt.com/docs/plugins" target="_blank" rel="noopener noreferrer">〔15〕</a><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">〔17〕</a></li>
+</ul>
+<p><strong>范围与证据边界</strong>　资料截至北京时间 2026 年 12 月 30 日。核读 Codex 0.180.0 发布代码与模拟服务器测试，对照 Claude Code、Gemini CLI、Agent Skills 接入指南和 MCP 协议。讨论全新会话中普通文本技能的首次任务推理，另列例外。功能受版本、组织策略和入口影响。未重跑上游测试，未采集任何人的桌面客户端请求。<a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener noreferrer">〔28〕</a></p>
+<h2 id="handoffs">先看清两次交接</h2>
+<p>你在输入框选中一个名为 <code>queued-demo</code> 的技能，然后点击发送。前端要把选择交给宿主，宿主还要把本轮输入交给模型。两次传递的内容可能完全不同。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>观察位置</th>
+<th>能看到什么</th>
+<th>能确认什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入框</td>
+<td>名称、标签、图标</td>
+<td>用户选择了哪个入口</td>
+</tr>
+<tr>
+<td>前端发给宿主</td>
+<td>文字和可选的技能标识、路径</td>
+<td>宿主收到了哪项选择</td>
+</tr>
+<tr>
+<td>宿主发给模型</td>
+<td>带角色的消息、工具描述等</td>
+<td>本次推理能否看到技能正文</td>
+</tr>
+<tr>
+<td>宿主执行工具后</td>
+<td>读取结果、报错、审批状态</td>
+<td>哪些新增信息能交给下一次推理</td>
+</tr>
+</tbody>
+</table></div></figure><p>有些程序启动时就把文件读进内存，等激活时再取出正文。另一些只存路径，直到需要时才读文件。两者第一次发给模型的内容可能完全相同。看到读取日志，只能说明程序访问了文件。<a href="https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills" target="_blank" rel="noopener noreferrer">〔5〕</a></p>
+<h2 id="explicit-selection">跟着一条真实测试走完显式选择</h2>
+<h3 id="submit">第一步，提交可定位的选择</h3>
+<p>OpenAI 的 App Server 是供客户端连接 Codex 的服务接口。它提供 <code>skills/list</code> 查询可用技能。对于明确调用，文档推荐在 <code>turn/start</code> 中同时携带文字和一个含名称、路径的 <code>skill</code> 项，方便服务端直接注入说明。<a href="https://learn.chatgpt.com/docs/app-server#skills" target="_blank" rel="noopener noreferrer">〔1〕</a></p>
+<p>下面把官方测试用的名称套入文档格式，只保留输入部分。路径是示例值。这是客户端交给宿主的数据结构，模型端收到的内容在第三步。</p>
+<pre><code class="language-json">[
+  {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;please use $queued-demo&quot;},
+  {&quot;type&quot;: &quot;skill&quot;, &quot;name&quot;: &quot;queued-demo&quot;, &quot;path&quot;: &quot;/example/queued-demo/SKILL.md&quot;}
+]
+</code></pre>
+<h3 id="assemble">第二步，宿主定位文件并组装输入</h3>
+<p>Codex 核心在回合开始时收集引用。本地匹配逻辑核对已发现的路径、技能是否启用以及是否重复。随后它读取选中内容，构造指令片段，写入会话的输入项。某些隔离会话会跳过这条路径，文件不可读也可能只产生警告。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/turn.rs#L488-L532" target="_blank" rel="noopener noreferrer">〔10〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/turn.rs#L1446-L1517" target="_blank" rel="noopener noreferrer">〔11〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/skills/src/selection.rs#L62-L199" target="_blank" rel="noopener noreferrer">〔13〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/host_prompt.rs#L61-L108" target="_blank" rel="noopener noreferrer">〔21〕</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>片段</th>
+<th>该实现使用的角色</th>
+<th>模型据此能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可用技能目录</td>
+<td><code>developer</code></td>
+<td>知道有哪些候选项以及如何访问</td>
+</tr>
+<tr>
+<td>提问</td>
+<td><code>user</code></td>
+<td>理解用户现在的目标</td>
+</tr>
+<tr>
+<td>已选技能说明</td>
+<td><code>user</code> 中的 <code>&lt;skill&gt;</code> 片段</td>
+<td>读到名称、路径与本次提供的指令内容</td>
+</tr>
+</tbody>
+</table></div></figure><p>表格按用途列出，省略了其他模型输入。这里的角色来自两种技能片段各自的 <code>role()</code> 定义。一个程序可以创建多条 <code>user</code> 消息，其中一部分未必是用户逐字输入的文字。单凭“自动拼进去”不能推断它具有系统指令的优先级。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/fragments.rs#L42-L127" target="_blank" rel="noopener noreferrer">〔3〕</a></p>
+<h3 id="first-request">第三步，检查发给模型的第一份请求</h3>
+<p>最直接的证据是 OpenAI 的首次请求测试。它创建一个正文含 <code>queued skill body</code> 的文件，同时提交文字和结构化技能项。模拟服务只给出一个结束回复，没有请求调用读取工具。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills.rs#L427-L490" target="_blank" rel="noopener noreferrer">〔2〕</a></p>
+<p>测试在第 480 至 489 行从唯一一次请求中取出 <code>user</code> 消息，逐项检查技能名称、文件路径和正文标记。<strong>用户没有打出那句正文，模型也还没有机会调用工具，正文已经出现在发往模型的输入里。</strong> 这把加载时间定位到了首次任务推理之前。它证明了宿主提供了信息，模型最终能否严格遵守还要另测。</p>
+<h3 id="text-only">只手打技能名会怎样</h3>
+<p>文档提醒，仅传文字可能需要模型自己定位，增加等待时间。固定版本的另一条测试给出了边界。测试只发 <code>Use $long-host and $ambiguous.</code>，前者对应唯一的本地技能，后者对应两份同名技能。测试提取的 <code>user</code> 消息包含前者全文，对应的技能标签出现一次，未见后者正文。主机匹配器也排除了同名连接器冲突。<a href="https://learn.chatgpt.com/docs/app-server#skills" target="_blank" rel="noopener noreferrer">〔1〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L3834-L3890" target="_blank" rel="noopener noreferrer">〔12〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/skills/src/selection.rs#L62-L199" target="_blank" rel="noopener noreferrer">〔13〕</a></p>
+<p>因此，<strong>只传名字可能被宿主提前识别，也可能留给模型后续查找</strong>。具体取决于客户端、匹配器和名字是否唯一。希望稳定指向某项技能时，优先使用能携带明确身份的选择器。</p>
+<h2 id="model-choice">模型自己选时，先看目录再取正文</h2>
+<p>还是用 <code>queued-demo</code>，这次做个<strong>假设对照</strong>。用户没点技能，也没打出名字，只描述了任务。假设这个技能已经在目录里，且模型认为匹配。右栏采用 Gemini CLI 公开描述的流程，左栏是上面的 Codex 测试。它们是两种实现的例子，同一产品也可以支持多条路径。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills.rs#L427-L490" target="_blank" rel="noopener noreferrer">〔2〕</a><a href="https://geminicli.com/docs/cli/skills/#how-it-works" target="_blank" rel="noopener noreferrer">〔4〕</a><a href="https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills" target="_blank" rel="noopener noreferrer">〔5〕</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>时间</th>
+<th>显式选择，宿主提前加载</th>
+<th>自动判断，模型请求激活</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发送时</td>
+<td>文字和可定位的技能引用</td>
+<td>用户只描述目标</td>
+</tr>
+<tr>
+<td>首次任务推理前</td>
+<td>宿主读取并加入所选指令</td>
+<td>宿主提供技能目录和可用工具</td>
+</tr>
+<tr>
+<td>第一次推理</td>
+<td>模型已能按说明工作</td>
+<td>模型可以发出 <code>activate_skill</code> 调用，也可能不选</td>
+</tr>
+<tr>
+<td>两次推理之间</td>
+<td>单为取得正文，无需再走工具调用</td>
+<td>宿主处理授权，获批后把正文和目录结构加入对话历史</td>
+</tr>
+<tr>
+<td>后续推理</td>
+<td>可能继续读参考材料、调用业务工具</td>
+<td>这时才有正文可用，亦可再读附件</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>“思考时加载”在界面上可以成立。</strong> 用户看见的“思考中”可能覆盖整个回合。底层常见的是一次模型推理输出调用意图，程序执行读取，再继续推理。模型不会凭空访问电脑上的文件。托管服务还可能在服务内部完成这些步骤，所以用户看到的网络请求数未必等于模型推理次数。<a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">〔6〕</a><a href="https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow" target="_blank" rel="noopener noreferrer">〔7〕</a></p>
+<p>这种先提供目录、选中才取指令、需要时再读附件的做法叫作渐进式披露（progressive disclosure）。Agent Skills 接入指南列出两种按需读取方法。模型可以请求普通的文件读取工具，也可以请求专门的技能工具。前者可能返回含文件头的原文，后者常返回处理后的正文。引用目录下的模板、数据或脚本可以继续按需读取。<strong>已加载说明、已读取附件、已执行脚本，是三种不同的状态。</strong> <a href="https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills" target="_blank" rel="noopener noreferrer">〔5〕</a></p>
+<h2 id="slash-menu">为什么同一个斜杠菜单里有好几种东西</h2>
+<p><code>/</code> 只是界面的入口。MCP（Model Context Protocol，模型上下文协议）让应用能连到提供外部能力的服务器。OpenAI 桌面应用的命令参考把 <code>/mcp</code> 描述为查看已连接服务器，把 <code>/status</code> 描述为显示会话编号、上下文用量和速率限制。同页也说明已启用的技能可以出现在列表里。单凭点开状态页，无法得出模型已拿到任何技能或工具结果的结论。<a href="https://learn.chatgpt.com/docs/reference/slash-commands#available-slash-commands" target="_blank" rel="noopener noreferrer">〔8〕</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>选到的对象</th>
+<th>宿主要处理什么</th>
+<th>模型可能看到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本地技能</td>
+<td>解析身份、取出工作说明</td>
+<td>本轮的指令消息，或后续读取结果</td>
+</tr>
+<tr>
+<td>插件（Plugin）</td>
+<td>解析扩展包中可用的技能与工具服务</td>
+<td>插件说明、部分工具定义，或被单独选中的技能 <a href="https://learn.chatgpt.com/docs/plugins" target="_blank" rel="noopener noreferrer">〔15〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L1416-L1491" target="_blank" rel="noopener noreferrer">〔16〕</a></td>
+</tr>
+<tr>
+<td>MCP 提示模板</td>
+<td>通过 <code>prompts/list</code> 查目录、<code>prompts/get</code> 取回模板消息</td>
+<td>客户端送入对话的消息 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">〔17〕</a><a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">〔20〕</a></td>
+</tr>
+<tr>
+<td>MCP 工具</td>
+<td><code>tools/list</code> 查询能力，真正执行时才 <code>tools/call</code></td>
+<td>可用工具说明和参数结构，以及执行后返回的结果 <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener noreferrer">〔18〕</a></td>
+</tr>
+<tr>
+<td>MCP 提供的技能</td>
+<td>支持扩展时，通过 <code>skills/list</code>、<code>skills/get</code> 查找，再用 <code>resources/read</code> 取文件</td>
+<td>由宿主核验、按需审批后加载的技能说明 <a href="https://modelcontextprotocol.io/extensions/skills/overview#user-interaction-model" target="_blank" rel="noopener noreferrer">〔19〕</a><a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">〔20〕</a></td>
+</tr>
+</tbody>
+</table></div></figure><p>MCP 规范了宿主怎样向外部服务请求这些内容。它没有规定所有产品都要把斜杠命令翻译成同一种提示词。尤其要留意，Codex App Server 和 MCP Skills 扩展都用到了 <code>skills/list</code> 这个名字，通信双方不同。<a href="https://learn.chatgpt.com/docs/app-server#skills" target="_blank" rel="noopener noreferrer">〔1〕</a><a href="https://modelcontextprotocol.io/extensions/skills/overview#user-interaction-model" target="_blank" rel="noopener noreferrer">〔19〕</a></p>
+<p><strong>两个容易混淆的真实例子</strong></p>
+<ul>
+<li>Codex 的一个测试同时提交了技能和插件引用。发给模型的请求里，技能正文在前，说明用户选择了某个插件的 <code>developer</code> 消息在后。这两项可以独立存在，不能由一个插件标签推断其全部技能都被展开。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L1416-L1491" target="_blank" rel="noopener noreferrer">〔16〕</a></li>
+<li>Claude Code 可把 MCP 提示模板和远程技能都显示成类似 <code>/服务器名:名称</code> 的命令。前者取回的提示消息可直接进入对话。后者按扩展规则，即使已经读取 <code>SKILL.md</code>，还要通过宿主的技能加载流程。<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">〔17〕</a><a href="https://modelcontextprotocol.io/extensions/skills/overview#user-interaction-model" target="_blank" rel="noopener noreferrer">〔19〕</a><a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">〔20〕</a></li>
+</ul>
+<h2 id="turns">同一轮和下一轮有什么不同</h2>
+<h3 id="entry-points">位置和入口会改变含义</h3>
+<p>Claude Code 的文档以 <code>/deploy</code> 为例。把 <code>/deploy staging</code> 放在消息开头会直接启动技能。写成 <code>go ahead and /deploy to staging</code> 时，中间独立且没有紧贴标点的 <code>/deploy</code> 只为这条消息提供调用许可，Claude 还要判断是否真要使用。启动技能后，具体操作仍可能需要授权。<a href="https://code.claude.com/docs/en/skills#where-you-write-the-skills-name" target="_blank" rel="noopener noreferrer">〔14〕</a></p>
+<p>Codex CLI 则可以用 <code>/skills</code> 选择，或用 <code>$</code> 提及。自 0.176.0 起，CLI 初始目录默认列名称和位置，可以配置为也包含描述。技能选择器里看得见描述，不能证明描述也随初始目录发给了模型。<a href="https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli" target="_blank" rel="noopener noreferrer">〔9〕</a><a href="https://learn.chatgpt.com/docs/developer-commands#use-skills-with-skills" target="_blank" rel="noopener noreferrer">〔27〕</a></p>
+<h3 id="lifetime">说明、历史和权限各有期限</h3>
+<p>Claude Code 的普通内联技能会把渲染好的内容作为一条消息留在会话里。后续轮次可以继续看到它，通常不会每轮重读硬盘。再次调用相同内容时可以只加提示，参数或动态内容变了则可追加新正文。长会话压缩后，较早内容可能被截短或舍弃。<code>allowed-tools</code> 这类工具许可另有期限，指令能留在历史里，并不意味着操作权限一直有效。<a href="https://code.claude.com/docs/en/skills#where-you-write-the-skills-name" target="_blank" rel="noopener noreferrer">〔14〕</a></p>
+<p>还有一个例外。技能设置 <code>context: fork</code> 时，Claude Code 把说明交给独立子智能体。此时要看子智能体收到的输入，只检查主会话可能漏掉真正读到说明的那次调用。<a href="https://code.claude.com/docs/en/skills#where-you-write-the-skills-name" target="_blank" rel="noopener noreferrer">〔14〕</a></p>
+<p>如果下轮又用了相同格式，可能是因为历史里还保留着范例。它不能证明系统重新读取了技能文件，更不能证明写入了跨会话长期记忆。<a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">〔6〕</a><a href="https://code.claude.com/docs/en/skills#where-you-write-the-skills-name" target="_blank" rel="noopener noreferrer">〔14〕</a></p>
+<h2 id="truncation">加载成功也可能漏掉最重要的一行</h2>
+<p>两个上游测试正好可以对照。一份普通本地技能正文在 8,000 个填充字符后还有结尾标记，测试要求全文完整保留。另一份 Agent 插件技能放了 9,000 个填充字符，测试要求发出截断警告，且 <code>user</code> 消息中未见尾部标记。<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L3834-L3890" target="_blank" rel="noopener noreferrer">〔12〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L1348-L1413" target="_blank" rel="noopener noreferrer">〔22〕</a></p>
+<p>翻到主机读取逻辑就能解释差异。这个版本对识别为 Agent 插件的技能使用了一个 <strong>8,000 字节</strong> 的主提示上限，按 UTF-8 字符边界截断。普通本地技能在这一处分支直接保留内容。这个数值不能当作所有技能的长度上限，也不能换算成固定数量的汉字或模型词元（token）。初始目录有另一套预算。<a href="https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli" target="_blank" rel="noopener noreferrer">〔9〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/host_prompt.rs#L61-L108" target="_blank" rel="noopener noreferrer">〔21〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/render.rs#L23-L26" target="_blank" rel="noopener noreferrer">〔23〕</a><a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/render.rs#L1290-L1296" target="_blank" rel="noopener noreferrer">〔24〕</a></p>
+<p><strong>工程建议</strong>　把决定工作能否继续的前提写在前面，长示例和资料另放附件，执行权限由宿主检查。若模板必须查一份计价表才能给出报价，就测试“计价表不可用时能否明确停止”，不能只验回答有没有按模板排版。</p>
+<h2 id="verify">怎样判断自己的产品走了哪条路径</h2>
+<p>下面是给有权查看自己应用调试事件的开发者的<strong>验证方案</strong>。只用合成测试内容，先用新的独立会话清除历史干扰。无需观察或输出模型的内部推理。</p>
+<ol>
+<li>做一个无副作用的测试技能，正文开头和结尾各放一段随机标记。名称、描述、提问与其他文件都不含这些标记。在单独的附件中再放第三个标记。</li>
+<li>固定客户端版本、模型和权限，分别测试明确点选、只输入文字引用、只说任务目标，以及仅打开状态页。每组用不同新会话，记录宿主识别的对象类型和本轮实际使用的会话。</li>
+<li>在自己控制的测试程序中检查第一份模型输入、工具调用事件、工具返回与后续输入。只记角色、时间顺序、标记是否命中和加载状态。不要记录凭据或真实会话原文。服务端保留历史时，需连同服务端实际组装的输入一起判断。</li>
+</ol>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>观察结果</th>
+<th>支持的判断</th>
+<th>仍要排除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首次输入就有两个正文标记</td>
+<td>这次推理开始前已有技能内容</td>
+<td>缓存或预装也能做到，不能确定磁盘读取时间</td>
+</tr>
+<tr>
+<td>首次只有目录，工具返回后才有正文标记</td>
+<td>这次通过工具按需加载</td>
+<td>能否看到完整输入，是否存在其他模型调用</td>
+</tr>
+<tr>
+<td>头部在、尾部不在</td>
+<td>可能截断或只渲染了部分内容</td>
+<td>日志自身有没有截断</td>
+</tr>
+<tr>
+<td>正文标记有，附件标记没有</td>
+<td>当前可见输入中正文和附件分开处理</td>
+<td>后面仍可能读取附件</td>
+</tr>
+<tr>
+<td>只有菜单操作，未出现模型请求</td>
+<td>在所观察范围内，宿主自行处理了这个命令</td>
+<td>观测点是否覆盖后台服务</td>
+</tr>
+</tbody>
+</table></div></figure><p>如果只能看聊天界面，最终输出复述了标记，最多能说明它以某种方式获得了信息。回答很快、出现“正在思考”、没有展示读文件动画，都无法证明首次请求里有什么。最能改变判断的证据是同一客户端、同一版本、同一入口中由宿主记录的实际模型输入及工具事件顺序。</p>
+<h2 id="harness">如果要设计自己的 Harness</h2>
+<p><strong>我的建议是保留两条入口，复用一套加载逻辑。</strong> 有明确选择时，提交稳定身份与版本，宿主校验可用性，优先把必要说明放进第一次任务推理。用户只描述意图时，给模型精简目录，让它必要时申请读取。两条路复用权限判断、版本选择、去重、截断提示和附件加载。</p>
+<p>这样取舍的原因是，已明确点选时可以省去一次专为获取正文而发生的模型往返。未确定需要哪份技能时，先给目录可以避免把大量无关指令送进模型。没有统一的加速比例。建议用同一批真实任务对比首次输入词元数、只为加载技能发生的推理次数、错误选用率和最终任务通过率。命中率高但答案没有改善时，应先检查技能内容和验证条件。</p>
+<h2 id="changes">近期变化</h2>
+<ul>
+<li><strong>2025 年 12 月 19 日</strong>，OpenAI 在 Codex 更新记录中同时介绍了显式调用和自动选择两种方式。<a href="https://learn.chatgpt.com/docs/changelog#codex-2025-12-19" target="_blank" rel="noopener noreferrer">〔26〕</a></li>
+<li><strong>2026 年 11 月 25 日至 12 月 18 日</strong>，Claude Code 更新记录从 2.1.332 宣布 MCP 服务器技能测试版，到 2.1.353 宣布正式可用。具体能否使用仍受客户端和组织设置限制。<a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">〔20〕</a><a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">〔25〕</a></li>
+<li><strong>2026 年 12 月 23 日</strong>，本文固定核对的 Codex 0.180.0 发布。发布日期用于定位实现版本，不能据此认定相关机制当日才首次出现。<a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener noreferrer">〔28〕</a></li>
+</ul>
+<p><strong>判断</strong>　随着同一份技能可以通过本地目录、插件或远程服务提供，最值得关注的是客户端是否能清楚显示实际来源、版本、加载是否成功以及作用于哪个会话。这些信息比一个统一的斜杠图标更能解释行为差异。</p>
+<h2 id="sources">证据与延伸阅读</h2>
+<p>全部资料于 2026 年 12 月 30 日访问。标为滚动文档的页面按当日公开版本核读。代码链接固定到发布标签，中文标题概括对应代码段。第 2、3、12、16、22 项记录不同的实现或测试，同属 OpenAI 的一手材料。</p>
+<h3 id="primary-sources">直接证据</h3>
+<ol>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/app-server#skills" target="_blank" rel="noopener noreferrer">Codex App Server · Skills</a>，滚动文档，turn/start 与 skills/list。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills.rs#L427-L490" target="_blank" rel="noopener noreferrer">Codex · 首次请求中的技能指令</a>，0.180.0，skills.rs，427 至 490 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/fragments.rs#L42-L127" target="_blank" rel="noopener noreferrer">Codex · 可用技能目录和已选指令的消息角色</a>，0.180.0，fragments.rs，42 至 127 行。</li>
+<li>Google，<a href="https://geminicli.com/docs/cli/skills/#how-it-works" target="_blank" rel="noopener noreferrer">Agent Skills · How it works</a>，Gemini CLI 滚动文档。</li>
+<li>Agent Skills，<a href="https://agentskills.io/client-implementation/adding-skills-support#step-4-activate-skills" target="_blank" rel="noopener noreferrer">How to add skills support to your agent</a>，接入指南，步骤 2 至 5。</li>
+<li>Michael Bolin，OpenAI，<a href="https://openai.com/index/unrolling-the-codex-agent-loop/" target="_blank" rel="noopener noreferrer">Unrolling the Codex agent loop</a>，2026-01-23，The agent loop。</li>
+<li>OpenAI，<a href="https://developers.openai.com/api/docs/guides/function-calling/#the-tool-calling-flow" target="_blank" rel="noopener noreferrer">Function calling</a>，滚动文档，The tool calling flow。</li>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/reference/slash-commands#available-slash-commands" target="_blank" rel="noopener noreferrer">Slash commands</a>，桌面应用滚动文档，Available slash commands。</li>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/build-skills#skill-descriptions-in-codex-cli" target="_blank" rel="noopener noreferrer">Build skills</a>，滚动文档，CLI 0.175.0 与 0.176.0 变更及初始目录预算。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/turn.rs#L488-L532" target="_blank" rel="noopener noreferrer">Codex · 组装附加输入并记录到对话</a>，0.180.0，turn.rs，488 至 532 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/session/turn.rs#L1446-L1517" target="_blank" rel="noopener noreferrer">Codex · 识别显式引用与读取本地技能</a>，0.180.0，turn.rs，1446 至 1517 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L3834-L3890" target="_blank" rel="noopener noreferrer">Codex · 纯文本技能名对照测试</a>，0.180.0，skills_extension.rs，3834 至 3890 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/skills/src/selection.rs#L62-L199" target="_blank" rel="noopener noreferrer">Codex · 本地技能路径匹配、去重和同名处理</a>，0.180.0，selection.rs，62 至 199 行。</li>
+<li>Anthropic，<a href="https://code.claude.com/docs/en/skills#where-you-write-the-skills-name" target="_blank" rel="noopener noreferrer">Extend Claude with skills</a>，Claude Code 滚动文档，Where you write the skill’s name 与 Skill content lifecycle。</li>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/plugins" target="_blank" rel="noopener noreferrer">Plugins</a>，ChatGPT 与 Codex 插件滚动文档。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L1416-L1491" target="_blank" rel="noopener noreferrer">Codex · 同时提及技能与插件的测试</a>，0.180.0，skills_extension.rs，1416 至 1491 行。</li>
+<li>MCP 项目，<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts" target="_blank" rel="noopener noreferrer">Prompts</a>，协议修订版 2026-07-28，User Interaction Model 与 Protocol Messages。</li>
+<li>MCP 项目，<a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" target="_blank" rel="noopener noreferrer">Tools</a>，协议修订版 2026-07-28，Listing Tools 与 Calling Tools。</li>
+<li>MCP 项目，<a href="https://modelcontextprotocol.io/extensions/skills/overview#user-interaction-model" target="_blank" rel="noopener noreferrer">Skills · Discover and read Agent Skills from MCP servers</a>，Skills 扩展，SEP-2640，User Interaction Model 与 Capabilities。</li>
+<li>Anthropic，<a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">Connect Claude Code to tools via MCP</a>，Claude Code 滚动文档，Use skills from MCP servers 与 Use MCP prompts as commands。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/host_prompt.rs#L61-L108" target="_blank" rel="noopener noreferrer">Codex · 主机读取路径及失败处理</a>，0.180.0，host_prompt.rs，61 至 108 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/tests/suite/skills_extension.rs#L1348-L1413" target="_blank" rel="noopener noreferrer">Codex · 插件技能截断测试</a>，0.180.0，skills_extension.rs，1348 至 1413 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/render.rs#L23-L26" target="_blank" rel="noopener noreferrer">Codex · 主提示字节上限</a>，0.180.0，render.rs，23 至 26 行。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/skills/src/render.rs#L1290-L1296" target="_blank" rel="noopener noreferrer">Codex · UTF-8 截断实现</a>，0.180.0，render.rs，1290 至 1296 行。</li>
+</ol>
+<h3 id="release-notes">发布记录与操作参考</h3>
+<ol start="25">
+<li>Anthropic，<a href="https://code.claude.com/docs/en/changelog" target="_blank" rel="noopener noreferrer">Claude Code changelog</a>，2.1.332 与 2.1.353，2026-11-25 与 2026-12-18。</li>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/changelog#codex-2025-12-19" target="_blank" rel="noopener noreferrer">ChatGPT and Codex changelog · Agent skills in Codex</a>，2025-12-19。</li>
+<li>OpenAI，<a href="https://learn.chatgpt.com/docs/developer-commands#use-skills-with-skills" target="_blank" rel="noopener noreferrer">Developer commands · Use skills with /skills</a>，CLI 滚动文档。</li>
+<li>OpenAI，<a href="https://github.com/openai/codex/releases/tag/rust-v0.180.0" target="_blank" rel="noopener noreferrer">Codex 0.180.0</a>，发布于 2026-12-23，rust-v0.180.0。</li>
+</ol>
+<h2 id="revisions">更新记录</h2>
+<p>2026-12-30 · 首次调研。交叉核对公开测试和产品文档，区分宿主读取、模型可见、技能激活和工具执行，列出纯文本识别、插件截断和独立子会话的例外。</p>
+</div><div class="extra" id="connections"><section><h2>同主题历史</h2><p>暂无同主题调研。</p></section><section><h2>关联阅读</h2><ul><li><a href="/research-notes-site/reports/2026-12-30-agent-memory-001/">Agent Memory：智能体该记住什么，何时该忘记？</a></li></ul></section></div><div class="finish row"><a class="link" href="/research-notes-site/archive/2026-12-30/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>当天归档</a><button class="save" type="button" data-save="2026-12-30-skill-context-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div></article></div><dialog id="figure-dialog" aria-label="放大查看"><div class="dialog-head row"><strong id="figure-title"></strong><form method="dialog"><button class="icon" type="submit" aria-label="关闭放大视图"><svg aria-hidden="true" width="22" height="22"><use href="/research-notes-site/icons.svg#x"></use></svg></button></form></div><div id="figure-content" tabindex="0"></div></dialog></main><footer class="footer"><div class="wrap row"><span>小研 · 调研库</span><a href="#main" data-top>回到顶部 <svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-up"></use></svg></a></div></footer></body></html>
