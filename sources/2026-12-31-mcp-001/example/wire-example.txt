@@ -1,0 +1,211 @@
+send: b'POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:18422\r\nAccept-Encoding: identity\r\nContent-Length: 271\r\nContent-Type: application/json\r\nAccept: application/json, text/event-stream\r\nMCP-Protocol-Version: 2026-07-28\r\nMcp-Method: server/discover\r\n\r\n'
+send: b'{"jsonrpc": "2.0", "id": 1, "method": "server/discover", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": {"name": "parcel-reader", "version": "1.0.0"}}}}'
+reply: 'HTTP/1.1 200 OK\r\n'
+header: date: Thu, 31 Dec 2026 08:56:03 GMT
+header: server: uvicorn
+header: content-length: 342
+header: content-type: application/json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "cacheScope": "private",
+    "capabilities": {
+      "prompts": {
+        "listChanged": true
+      },
+      "resources": {
+        "listChanged": true,
+        "subscribe": true
+      },
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "resultType": "complete",
+    "supportedVersions": [
+      "2026-07-28"
+    ],
+    "ttlMs": 0,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "parcel-desk",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+send: b'POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:18422\r\nAccept-Encoding: identity\r\nContent-Length: 266\r\nContent-Type: application/json\r\nAccept: application/json, text/event-stream\r\nMCP-Protocol-Version: 2026-07-28\r\nMcp-Method: tools/list\r\n\r\n'
+send: b'{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {"_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": {"name": "parcel-reader", "version": "1.0.0"}}}}'
+reply: 'HTTP/1.1 200 OK\r\n'
+header: date: Thu, 31 Dec 2026 08:56:03 GMT
+header: server: uvicorn
+header: content-length: 1190
+header: content-type: application/json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "cacheScope": "private",
+    "resultType": "complete",
+    "tools": [
+      {
+        "description": "只读查询一笔订单的全部包裹。预计日期不保证送达。不能退款或改地址。",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "pattern": "^O-[0-9]{4}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ]
+        },
+        "name": "get_order_packages",
+        "outputSchema": {
+          "$defs": {
+            "Package": {
+              "properties": {
+                "package_id": {
+                  "maxLength": 32,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "item": {
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "已签收",
+                    "运输中"
+                  ],
+                  "type": "string"
+                },
+                "estimated_delivery": {
+                  "anyOf": [
+                    {
+                      "format": "date",
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "package_id",
+                "item",
+                "status",
+                "estimated_delivery"
+              ],
+              "title": "Package",
+              "type": "object"
+            }
+          },
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "packages": {
+              "items": {
+                "$ref": "#/$defs/Package"
+              },
+              "maxItems": 50,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "order_id",
+            "packages"
+          ],
+          "title": "Shipment",
+          "type": "object"
+        }
+      }
+    ],
+    "ttlMs": 0,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "parcel-desk",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+send: b'POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:18422\r\nAccept-Encoding: identity\r\nContent-Length: 333\r\nContent-Type: application/json\r\nAccept: application/json, text/event-stream\r\nMCP-Protocol-Version: 2026-07-28\r\nMcp-Method: tools/call\r\nMcp-Name: get_order_packages\r\n\r\n'
+send: b'{"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get_order_packages", "arguments": {"order_id": "O-1042"}, "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": {"name": "parcel-reader", "version": "1.0.0"}}}}'
+reply: 'HTTP/1.1 200 OK\r\n'
+header: date: Thu, 31 Dec 2026 08:56:03 GMT
+header: server: uvicorn
+header: content-length: 746
+header: content-type: application/json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"order_id\":\"O-1042\",\"packages\":[{\"package_id\":\"P1\",\"item\":\"手冲壶\",\"status\":\"已签收\",\"estimated_delivery\":null},{\"package_id\":\"P2\",\"item\":\"滤纸\",\"status\":\"运输中\",\"estimated_delivery\":\"2027-01-02\"}]}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "resultType": "complete",
+    "structuredContent": {
+      "order_id": "O-1042",
+      "packages": [
+        {
+          "package_id": "P1",
+          "item": "手冲壶",
+          "status": "已签收",
+          "estimated_delivery": null
+        },
+        {
+          "package_id": "P2",
+          "item": "滤纸",
+          "status": "运输中",
+          "estimated_delivery": "2027-01-02"
+        }
+      ]
+    },
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "parcel-desk",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+send: b'POST /mcp HTTP/1.1\r\nHost: 127.0.0.1:18422\r\nAccept-Encoding: identity\r\nContent-Length: 333\r\nContent-Type: application/json\r\nAccept: application/json, text/event-stream\r\nMCP-Protocol-Version: 2026-07-28\r\nMcp-Method: tools/call\r\nMcp-Name: get_order_packages\r\n\r\n'
+send: b'{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "get_order_packages", "arguments": {"order_id": "O-1043"}, "_meta": {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": {"name": "parcel-reader", "version": "1.0.0"}}}}'
+reply: 'HTTP/1.1 200 OK\r\n'
+header: date: Thu, 31 Dec 2026 08:56:03 GMT
+header: server: uvicorn
+header: content-length: 343
+header: content-type: application/json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "text": "Error executing tool get_order_packages: 订单不可见，请核对订单号和当前店铺",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "resultType": "complete",
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "parcel-desk",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
