@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"><title>只到了一箱，另一件呢？用 A2A 把查件委托给另一个智能体｜小研 · 调研库</title><link rel="icon" href="/research-notes-site/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/research-notes-site/style.css"><script type="module" src="/research-notes-site/app.js"></script></head><body data-view="article" data-build="8b6333c33a0a7aebcdbf2d4c4d24397bb6431f416c6f9c8f08ee680f61358fe8" data-report="2026-12-31-a2a-002" data-version="44f84a5dced303fc4a2bd66b1a80470caf0dca21ff1a588fb211f09b24d53b58"><a href="#main" class="skip">跳到内容</a><header class="mast"><div class="wrap bar"><a class="brand" href="/research-notes-site/"><img src="/research-notes-site/mark.svg" width="34" height="34" alt="">小研 · 调研库</a><nav class="nav" aria-label="主导航"><a href="/research-notes-site/">最新调研</a><a href="/research-notes-site/archive/">日期归档</a><a href="/research-notes-site/favorites/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg>我的收藏<span id="saved-count" class="badge" hidden></span></a></nav><form class="search" action="/research-notes-site/" role="search"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#search"></use></svg><input id="query" name="q" type="search" autocomplete="off" placeholder="搜索全文" aria-label="搜索全文"><button type="submit" title="搜索" aria-label="搜索"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></button></form></div></header><div id="notice" class="notice wrap" role="status" hidden><span id="notice-text"></span><button id="retry" class="link" type="button" hidden>重试</button></div><main id="main" class="wrap" tabindex="-1"><div class="crumb row"><a class="row" href="/research-notes-site/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>最新调研</a><span>/</span><a href="/research-notes-site/archive/2026-12-31/">当天归档</a><div class="row crumb-sources"><a class="link source" href="#s10">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></div><div class="read"><aside class="longaside"><div class="toc-head"><h2><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录</h2><button class="mobile-toc" type="button" aria-expanded="false" aria-controls="toc" disabled><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#chevron-down"></use></svg></button><div class="font-tools row"><button class="icon" type="button" data-font="-1" aria-label="缩小正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#minus"></use></svg></button><button class="icon" type="button" data-font="0" aria-label="还原正文字号">Aa</button><button class="icon" type="button" data-font="1" aria-label="放大正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#plus"></use></svg></button></div></div><nav class="toc" id="toc" aria-label="文章目录"><a class="" href="#s1">一、客服把什么交给了谁？</a><a class="" href="#s2">二、连上之前，怎样知道对方会做什么？</a><a class="deep" href="#网上教程为什么会写出四个版本号">网上教程为什么会写出四个版本号？</a><a class="" href="#s3">三、只说一句话，为什么有时建任务，有时不建？</a><a class="deep" href="#单号-三个-id-和一次请求怎样对应">单号、三个 ID 和一次请求怎样对应？</a><a class="" href="#s4">四、打开这次通信，逐条报文该看哪一行？</a><a class="deep" href="#第一轮-缺单号怎么办">第一轮，缺单号怎么办？</a><a class="deep" href="#第二轮-怎样让对方接上刚才的事">第二轮，怎样让对方接上刚才的事？</a><a class="deep" href="#为什么还要第三轮">为什么还要第三轮？</a><a class="" href="#s5">五、等资料、等授权、真正结束，分别怎么做？</a><a class="deep" href="#为什么用户说-我同意-仍可能不能往下走">为什么用户说「我同意」仍可能不能往下走？</a><a class="" href="#s6">六、断线和取消恰好同时发生，谁说了算？</a><a class="deep" href="#怎样在界面上诚实地显示取消结果">怎样在界面上诚实地显示取消结果？</a><a class="" href="#s7">七、能不能先跑一遍，再把我的服务接进去？</a><a class="deep" href="#对着代码-按什么顺序改">对着代码，按什么顺序改？</a><a class="deep" href="#本次具体验证了哪几条">本次具体验证了哪几条？</a><a class="" href="#s8">八、给外部客户使用，还缺什么？</a><a class="deep" href="#任务库最少存什么">任务库最少存什么？</a><a class="deep" href="#交付前怎么设一个会失败的验收">交付前怎么设一个会失败的验收？</a><a class="" href="#s9">九、换个行业还成立吗？</a><a class="deep" href="#最小试验怎样改变决定">最小试验怎样改变决定？</a><a class="" href="#s10">十、资料从哪里来，哪些可以自己核对？</a><a href="#connections">同主题历史与关联阅读</a></nav><div class="aside-sources"><a class="link source" href="#s10">原始来源 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></a><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></aside><article class="story" id="article"><header><div class="meta row"><time datetime="2026-12-31">2026-12-31</time><i aria-hidden="true"></i><span class="category">人工智能</span><button class="save" type="button" data-save="2026-12-31-a2a-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div><h1>只到了一箱，另一件呢？用 A2A 把查件委托给另一个智能体</h1><div class="tags row"><a href="/research-notes-site/?tag=%E6%99%BA%E8%83%BD%E4%BD%93"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>智能体</a><a href="/research-notes-site/?tag=A2A"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>A2A</a><a href="/research-notes-site/?tag=%E5%88%86%E5%B8%83%E5%BC%8F%E4%BB%BB%E5%8A%A1"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>分布式任务</a><a href="/research-notes-site/?tag=Python"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Python</a></div><p class="dek">假设你维护一个能按单号查包裹的服务。读完可在本机做出能被另一套程序发现、委托、续办、取回和取消的只读服务。</p><details class="dates"><summary>版本时间（北京时间）</summary><dl><div><dt>首次定稿</dt><dd><time datetime="2026-12-31T17:44:34+08:00">2026-12-31 17:44:34</time></dd></div><div><dt>最近修订</dt><dd><time datetime="2026-12-31T17:44:34+08:00">2026-12-31 17:44:34</time></dd></div><div><dt>网页首次上线</dt><dd>待记录</dd></div></dl></details></header><div class="text"><link rel="stylesheet" href="/research-notes-site/reports/2026-12-31-a2a-002/lesson.css"><script type="module" src="/research-notes-site/reports/2026-12-31-a2a-002/lesson.js"></script><p><a download href="/research-notes-site/downloads/a2a-v1.0.zip">下载教学示例与离线互动版（ZIP）</a></p><svg class="lesson-cover" viewBox="0 0 390 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一把手冲壶和一叠滤纸分装在不同的纸箱里，第二箱还在路上">
+<path fill="#e6f2eb" d="M16 188C0 114 66 25 160 26c99 1 200 19 214 116s-80 122-161 112C121 246 36 281 16 188Z"/>
+<path d="M34 87C68 0 214 17 230 66s-41 94 34 108 69-70 85-32" fill="none" stroke="#228777" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+<g fill="none" stroke="#173b4c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="m24 195 96 42 99-46-91-36zM213 221l80 34 71-32-79-35z" fill="#b1d6c6" stroke="none"/>
+<g transform="translate(7 6)"><path d="m27 117 83 32 80-36-84-27z" fill="#bb6d38"/><path d="m27 117 83 32v74l-83-34z" fill="#f2b36c"/><path d="m110 149 80-36v72l-80 38z" fill="#e89754"/>
+<path d="m27 117-19-20 80-31 18 20m0 0 26-19 80 26-22 20" fill="#ffda9b"/>
+<path d="M80 106C66 115 67 131 60 133 45 136 36 98 37 87L25 83l2-5 20 3c3 22 9 32 13 21 3-8 12-14 22-15" fill="#fffdf2"/>
+<path d="M127 78c42-14 43 35 10 37M129 86c27-8 25 20 7 20" stroke-width="6"/>
+<path d="M86 70c-8 20-25 54-4 59 7 4 55 1 57-6 6-13-6-38-12-53z" fill="#469984"/><path d="M91 69v-8h30v8M100 57v-7h11v7" fill="#ffdfb0"/><ellipse cx="106" cy="70" rx="24" ry="6" fill="#e5f4e8"/><path d="M90 84l-8 24" stroke="#d0eee0" stroke-width="5"/>
+<path d="m27 117 83 32-19 19-81-33zM110 149l80-36 20 17-80 38z" fill="#ffda9b"/>
+<path d="M48 165l32 13v23l-32-13z" fill="#fffaf2" stroke-width="1.5"/><path d="m54 173 20 8m-20-1 13 5" stroke-width="2"/></g>
+<g transform="translate(213 119)"><path d="m2 43 72 28 62-25-72-25z" fill="#d69861"/><path d="M2 43l72 28v51L2 94z" fill="#ffc579"/><path d="M74 71l62-25v50l-62 26z" fill="#e69252"/><path d="m14 36 48-30 69 23-45 34z" fill="#fff6df"/><path d="M27 23L63-1l60 20-41 38z" fill="#fffdf8"/><path d="M36 8C53-9 86-14 115 5L82 57z" fill="#faf6e2"/><path d="M55 10l22 37M74 6l6 39M96 9L84 43" stroke="#bc9568" stroke-width="2"/>
+<path d="M2 43l72 28-13 14-59-23zM74 71l62-25 17 13-64 23z" fill="#ffdfa8"/>
+</g>
+<circle fill="#087864" cx="181" cy="199" r="19"/><path d="m173 198 6 6 10-12" stroke="#fff"/>
+<circle fill="#fff7ea" cx="323" cy="95" r="20"/><path d="M323 83v12l9 4" stroke="#c56220"/>
+<path d="M276 45v16m-8-8h16M21 220v12m-6-6h12" stroke="#e58a42"/></g></svg><p><strong>实战课 · A2A　｜　v1.0　｜　已发布</strong></p>
+<p>客户说「我只收到一个箱子，少了一件货怎么办？」客服还不知道订单号。要是物流团队愿意接下这件事、自己追问缺什么、查完交回明细，客服只需记住<strong>哪件事、等谁、去哪取结果</strong>。这就是智能体间协议（Agent2Agent Protocol，A2A）值得学的地方。</p>
+<blockquote>
+<p><strong>先看结果</strong>　订单 O-1042 分两箱。P1 手冲壶有签收记录，P2 滤纸仍在途中，预计 2027-01-02 送达。请先等第二箱，逾期未到再联系客服核查。签收记录不能证明开箱内容，预计日期也不保证送达。本次办完的是「查清两件货的物流状态」，货还在路上。</p>
+</blockquote>
+<p>假设你维护一个能按单号查包裹的服务。读完可在本机做出能被另一套程序发现、委托、续办、取回和取消的只读服务。<strong>已经有固定调用方、输入齐全且只查一次的，继续用原接口就好。</strong> 如果还要把任务交给合作方持续处理，再读下去。</p>
+<p>资料核验与本地初稿均为 2026-12-31（北京时间），同日更新，首次发布于 2026-12-31。范围为公开 A2A 1.0、JSON-RPC 绑定与 Python 示例，跨地区的协议说明，未评估各地合规要求。案例订单、人物及物流均虚构，无真实平台连接。主题为智能体协作、分布式任务、服务接入。</p>
+<p><a href="/research-notes-site/downloads/a2a-v1.0.zip" download target="_blank" rel="noopener noreferrer">打开离线互动版</a> · <a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/README.md" target="_blank" rel="noopener noreferrer">直接运行样例</a> · <a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/wire.jsonl" target="_blank" rel="noopener noreferrer">复核请求与结果</a></p>
+<h2 id="s1">一、客服把什么交给了谁？</h2>
+<p>想象客服只有一个按钮「查订单」。现在卡在哪？没有订单号，按钮按不下去。传统做法是客服先问人，再按按钮，再把两条物流记录拼成解释。换成委托后，客服先交代目标，物流方可以说「先告诉我订单号」，也可以拒接超出职责的退款。<strong>交给对方的是怎么把事办完的责任。</strong> 客服仍要确认来电者有权查询，判断回答能否发给客户。<a href="https://a2a-protocol.org/latest/specification/#22-core-concepts" target="_blank" rel="noopener noreferrer">规范 §2.2</a> · <a href="https://a2a-protocol.org/latest/specification/#37-messages-and-artifacts" target="_blank" rel="noopener noreferrer">§3.7</a></p>
+<p><img src="/research-notes-site/sources/2026-12-31-a2a-002/scene1.gif" alt="客服委托与收到核对单的六步动画"></p>
+<div class="lesson"><figure id="scene1">动图一 · 在四条路线间切换，观察谁负责追问和解释</figure></div>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>同一个缺件问题</th>
+<th>客服发出去的内容</th>
+<th>谁追问与解释</th>
+<th>收回什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原有应用程序接口（API）</td>
+<td><code>GET /orders/O-1042</code></td>
+<td>客服的代码</td>
+<td>两条包裹记录</td>
+</tr>
+<tr>
+<td>模型上下文协议（Model Context Protocol，MCP）工具</td>
+<td><code>get_order_packages(order_id=&quot;O-1042&quot;)</code></td>
+<td>此例中是调用工具的宿主应用</td>
+<td>可被不同宿主复用的查询结果</td>
+</tr>
+<tr>
+<td>A2A 委托</td>
+<td>「查清少的是哪一件，告诉我下一步」</td>
+<td>物流智能体负责追问，客服转达，物流方直接查旧接口并解释</td>
+<td>任务状态、核对单和建议</td>
+</tr>
+<tr>
+<td>A2A 加 MCP</td>
+<td>仍是上面这个目标</td>
+<td>物流智能体在内部选择同名 MCP 工具</td>
+<td>客服只见委托结果，无需了解工具参数</td>
+</tr>
+</tbody>
+</table></div></figure><p>三种接口都能用代码做成长流程。关键在谁掌握业务步骤，以及双方是否需要共同理解任务状态。仅为了包装一次固定查询就多维护一个任务库，可能得不偿失。已有多家宿主共用工具时，委托服务也可以保留这层复用。<a href="https://a2a-protocol.org/latest/specification/#appendix-b-relationship-to-mcp-model-context-protocol" target="_blank" rel="noopener noreferrer">规范附录 B</a></p>
+<p>这里的客户是人。客服程序做 A2A 客户端（Client），代人发请求。物流服务做接单端（Server），对自己的执行负责。它可以用规则、人工队列或模型，本课只用确定的规则。双方不必传递模型思考过程，也无需共享数据库。接单端向另一家服务再委托时，它又成为客户端。</p>
+<h2 id="s2">二、连上之前，怎样知道对方会做什么？</h2>
+<p>客服先拿<strong>智能体能力卡（Agent Card）</strong>。它是一份供程序读取的说明书。常用入口是 <code>GET /.well-known/agent-card.json</code>，也能由可信目录或合作方直接约定地址。下面是本机服务实际返回的卡，端口是这次复验采用的 59166。自己运行默认用 8767。<a href="https://a2a-protocol.org/latest/specification/#82-discovery-mechanisms" target="_blank" rel="noopener noreferrer">规范 §8.2</a> · <a href="https://a2a-protocol.org/latest/specification/#441-agentcard" target="_blank" rel="noopener noreferrer">§4.4.1</a></p>
+<div class="lesson"><figure id="scene2">动图二 · 读卡、匹配接口、检查版本，试一次不兼容的接入</figure></div>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;拆单核对员&quot;,
+  &quot;description&quot;: &quot;只读，追问订单号后交回各包裹的物流记录。&quot;,
+  &quot;supportedInterfaces&quot;: [
+    {
+      &quot;url&quot;: &quot;http://127.0.0.1:59166/rpc&quot;,
+      &quot;protocolBinding&quot;: &quot;JSONRPC&quot;,
+      &quot;protocolVersion&quot;: &quot;1.0&quot;
+    }
+  ],
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;capabilities&quot;: {
+    &quot;streaming&quot;: false,
+    &quot;pushNotifications&quot;: false
+  },
+  &quot;defaultInputModes&quot;: [
+    &quot;text/plain&quot;
+  ],
+  &quot;defaultOutputModes&quot;: [
+    &quot;text/plain&quot;,
+    &quot;application/json&quot;
+  ],
+  &quot;skills&quot;: [
+    {
+      &quot;id&quot;: &quot;explain-split&quot;,
+      &quot;name&quot;: &quot;解释分箱&quot;,
+      &quot;description&quot;: &quot;核对两件商品，给出下一步。&quot;,
+      &quot;tags&quot;: [
+        &quot;物流&quot;,
+        &quot;只读&quot;
+      ],
+      &quot;examples&quot;: [
+        &quot;只收到一个箱子&quot;,
+        &quot;O-1042&quot;
+      ]
+    }
+  ]
+}
+</code></pre>
+<p>照着读一遍，至少过四关。</p>
+<ol>
+<li><strong>这是谁发的卡？</strong> 从已确认的服务地址获取，生产环境校验证书与域名，核实卡内目标地址也在合作范围。凭据只发给授权的目标。按缓存有效期刷新，可用 <code>ETag</code> 进行条件请求。<a href="https://a2a-protocol.org/latest/specification/#72-server-identity-verification" target="_blank" rel="noopener noreferrer">§7.2</a> · <a href="https://a2a-protocol.org/latest/specification/#86-caching" target="_blank" rel="noopener noreferrer">§8.6</a></li>
+<li><strong>技能能覆盖需求吗？</strong> <code>skills</code> 是技能说明，<code>explain-split</code> 帮我选择服务，它不会变成要调用的远程方法名。确认默认或技能级的输入输出媒体类型。此例给文本，收文本和结构化数据。<code>capabilities</code> 说明支持哪些协议特性；这里关掉了流与推送。</li>
+<li><strong>怎么说话？</strong> 在 <code>supportedInterfaces</code> 中依次选第一个双方能用的接口，连它声明的 <code>url</code>。本课用经 HTTP 传输的远程过程调用格式 JSON-RPC 2.0。另两种标准绑定是 HTTP+JSON 和 gRPC。若选中的接口声明 <code>tenant</code>，把该原值带进每个请求的参数，没声明就省略。<a href="https://a2a-protocol.org/latest/specification/#832-client-protocol-selection" target="_blank" rel="noopener noreferrer">§8.3.2</a> · <a href="https://a2a-protocol.org/latest/specification/#446-agentinterface" target="_blank" rel="noopener noreferrer">§4.4.6</a></li>
+<li><strong>谁有权调用？</strong> 查卡上的 <code>securitySchemes</code> 和 <code>securityRequirements</code>，按双方约定获取身份。样例只在本机用假数据，省略身份校验。生产中还要核查当前主体可否看这一单、取消这一项。技能列表本身不给权限。<a href="https://a2a-protocol.org/latest/specification/#73-client-authentication-process" target="_blank" rel="noopener noreferrer">§7.3–7.5</a></li>
+</ol>
+<h3 id="网上教程为什么会写出四个版本号">网上教程为什么会写出四个版本号？</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>在哪看到</th>
+<th>本次取值</th>
+<th>该放在哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>规范仓库的发布标签</td>
+<td>v1.0.1</td>
+<td>查修订内容用。GitHub 发布日为 2026-05-28，说明内的变更日期为 05-26。在线规范页顶部仍列 1.0.0</td>
+</tr>
+<tr>
+<td>客户端与服务端约定的协议</td>
+<td>1.0</td>
+<td>接口的 <code>protocolVersion</code> 和请求头 <code>A2A-Version: 1.0</code>。协商只看主、次版本</td>
+</tr>
+<tr>
+<td>Python 开发工具包（SDK）</td>
+<td>a2a-sdk 1.4.1</td>
+<td>安装依赖时锁定。2026-12-08 的发布，Python 要求 ≥3.10，包声明 Apache-2.0</td>
+</tr>
+<tr>
+<td>物流服务自己的版本</td>
+<td>0.1.0</td>
+<td>卡的顶层 <code>version</code>，由业务团队维护</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>本课通过 HTTP 发送 JSON-RPC，每次调用都要在 HTTP 请求头写 <code>A2A-Version: 1.0</code>。</strong> 不要把版本号放进 JSON 请求体的 <code>params</code>。通用版本说明提到请求参数，具体传法由绑定决定。版本留空会按 0.3 解释。<a href="https://a2a-protocol.org/latest/specification/#361-client-responsibilities" target="_blank" rel="noopener noreferrer">通用规则 §3.6.1</a> · <a href="https://a2a-protocol.org/latest/specification/#326-service-parameters" target="_blank" rel="noopener noreferrer">服务参数 §3.2.6</a> · <a href="https://a2a-protocol.org/latest/specification/#92-service-parameter-transmission" target="_blank" rel="noopener noreferrer">JSON-RPC 传法 §9.2</a></p>
+<p>0.3 客户端常发 <code>message/send</code>、<code>tasks/get</code>，文本块用 <code>kind: &quot;text&quot;</code>。1.0 发 <code>SendMessage</code>、<code>GetTask</code>，文本块直接给 <code>{&quot;text&quot;:&quot;查件&quot;}</code>。不要只改版本头，客户端的序列化、响应分支和错误映射都要配套升级。v1.0.1 修订提到的 <code>application/a2a+json</code> 用于 HTTP+JSON 绑定，本课 JSON-RPC 仍用 <code>application/json</code>。<a href="https://github.com/a2aproject/A2A/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">规范发布</a> · <a href="https://a2a-protocol.org/latest/specification/#36-versioning" target="_blank" rel="noopener noreferrer">§3.6</a> · <a href="https://a2a-protocol.org/v0.3.0/specification/#71-messagesend" target="_blank" rel="noopener noreferrer">0.3 §7.1</a> · <a href="https://a2a-protocol.org/latest/specification/#a21-breaking-change-kind-discriminator-removed" target="_blank" rel="noopener noreferrer">迁移附录</a> · <a href="https://a2a-protocol.org/latest/specification/#91-protocol-requirements" target="_blank" rel="noopener noreferrer">§9.1</a> · <a href="https://github.com/a2aproject/a2a-python/releases/tag/v1.4.1" target="_blank" rel="noopener noreferrer">SDK 发布</a> · <a href="https://pypi.org/project/a2a-sdk/1.4.1/" target="_blank" rel="noopener noreferrer">包信息</a></p>
+<p><strong>真实产品中的例外。</strong> 微软 Foundry 文档（2026-12-11）给出的入口以 <code>/endpoint/protocols/a2a/agentCard/v1.0</code> 结尾，读卡就要求 Microsoft Entra ID 身份及对应角色。Foundry 还接受网址里的版本查询参数，这是该产品提供的选项。本课仍使用 HTTP 请求头。省略协议版本可能落到 0.3 预览版，而托管智能体的 A2A 透传预览仅支持 1.0。实际接入先向合作方索取卡地址和认证约定，别把本地匿名入口照搬过去。这里核对了厂商说明，未在云上实测。<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint#verify-the-agent-card" target="_blank" rel="noopener noreferrer">验证能力卡</a> · <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint#a2a-protocol-versions" target="_blank" rel="noopener noreferrer">版本选择</a></p>
+<h2 id="s3">三、只说一句话，为什么有时建任务，有时不建？</h2>
+<p>发给接单端的一次话叫<strong>消息（Message）</strong>。它有发送角色和若干内容块（Part）。每块只放 <code>text</code>、<code>data</code>、<code>url</code>、<code>raw</code> 四者之一，分别表示文字、结构化值、文件地址、原始字节。接单端收到 <code>SendMessage</code> 后，可以直接回一条消息，也可以交回有生命周期的<strong>任务（Task）</strong>。<a href="https://a2a-protocol.org/latest/specification/#311-send-message" target="_blank" rel="noopener noreferrer">§3.1.1</a> · <a href="https://a2a-protocol.org/latest/specification/#414-message" target="_blank" rel="noopener noreferrer">§4.1.4–6</a></p>
+<p><img src="/research-notes-site/sources/2026-12-31-a2a-002/scene3.gif" alt="同一任务从待补资料到完成，点击下方链接可实际输入单号"></p>
+<div class="lesson"><figure id="scene3">动图三 · 选择一句话问答、查件或退款，试着亲手补订单号</figure></div>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>输入</th>
+<th>响应去哪里找</th>
+<th>客服接下来怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能查什么？</td>
+<td><code>result.message.parts</code></td>
+<td>读到「能核对拆单包裹，不办理退款。」本次无任务，别轮询</td>
+</tr>
+<tr>
+<td>我只收到一个箱子</td>
+<td><code>result.task.status.message</code></td>
+<td>读到追问，保留任务和上下文，等客户补资料</td>
+</tr>
+<tr>
+<td>退款</td>
+<td><code>result.task.status.state</code> 为 <code>TASK_STATE_REJECTED</code></td>
+<td>转给售后。这次委托已结束，不能对原任务继续催办</td>
+</tr>
+</tbody>
+</table></div></figure><p>上表是本课实现的选择，其他接单端可以先发澄清消息再建任务。收到直接消息要走消息分支，不能假定 <code>result.task.id</code> 一定存在。协议也没有统一的「必须懂自然语言」门槛。样例仅按几种固定输入分流，其他输入都再问单号。</p>
+<h3 id="单号-三个-id-和一次请求怎样对应">单号、三个 ID 和一次请求怎样对应？</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>你要记住什么</th>
+<th>谁签发</th>
+<th>用在何处</th>
+<th>续办如何变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>messageId</code>，这次说的话</td>
+<td>每条消息的创建方</td>
+<td>消息内部</td>
+<td>新回复用新值。重传同一逻辑消息可保留原值，仍须双方约定去重</td>
+</tr>
+<tr>
+<td><code>task.id</code>，这件待办</td>
+<td>服务端</td>
+<td>回复的 <code>task.id</code> → 下一条消息的 <code>taskId</code>，或查任务的 <code>params.id</code></td>
+<td>续办保留，另开任务由服务端另发</td>
+</tr>
+<tr>
+<td><code>contextId</code>，同一段对话</td>
+<td>本课由服务端给出</td>
+<td>消息与任务</td>
+<td>一段对话可有多个任务。沿用它无法指明续办哪一项</td>
+</tr>
+<tr>
+<td>JSON-RPC 顶层 <code>id</code>，本次请求</td>
+<td>客户端</td>
+<td>对齐一问一答</td>
+<td>这次 1，下次 2，与任务身份分开</td>
+</tr>
+<tr>
+<td>O-1042，业务订单号</td>
+<td>订单系统</td>
+<td>本次放在 <code>parts[0].text</code></td>
+<td>同一订单可以有多个委托，例如查物流与另开发票</td>
+</tr>
+</tbody>
+</table></div></figure><p>只给 <code>taskId</code> 时，服务端应从该任务推知 <code>contextId</code>。两个都给就必须匹配。新任务里可沿用原上下文，用 <code>referenceTaskIds</code> 指明关联的旧任务，仍应独立鉴权。上下文可能过期，不能把它当永久记忆。<a href="https://a2a-protocol.org/latest/specification/#341-context-identifier-semantics" target="_blank" rel="noopener noreferrer">§3.4.1–3</a></p>
+<h2 id="s4">四、打开这次通信，逐条报文该看哪一行？</h2>
+<p>下方是本机复验的 JSON 对象，重新缩进，保留实际标识和时间戳。发起方只依赖 HTTP 客户端，未导入 A2A SDK。请求行和两个关键头按本机配置列出，其余传输头省略。三次 POST 均用相同入口，均返回 HTTP 200。<a href="https://a2a-protocol.org/latest/specification/#94-core-methods" target="_blank" rel="noopener noreferrer">JSON-RPC 绑定 §9.4</a> · <a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/wire.jsonl" target="_blank" rel="noopener noreferrer">本次记录第 2–7 行</a></p>
+<pre><code class="language-http">POST /rpc HTTP/1.1
+Host: 127.0.0.1:59166
+A2A-Version: 1.0
+Content-Type: application/json
+</code></pre>
+<h3 id="第一轮-缺单号怎么办">第一轮，缺单号怎么办？</h3>
+<p>首次消息只描述问题。<code>historyLength: 0</code> 请求不带历史，仍能读到状态里的追问。下面是请求和响应两个独立对象。</p>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;SendMessage&quot;,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;messageId&quot;: &quot;b4709bc0-d256-4672-bfa0-cd817ad7ae35&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;text&quot;: &quot;我只收到一个箱子，少了一件货怎么办？&quot;
+        }
+      ]
+    },
+    &quot;configuration&quot;: {
+      &quot;returnImmediately&quot;: false,
+      &quot;historyLength&quot;: 0
+    }
+  }
+}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;result&quot;: {
+    &quot;task&quot;: {
+      &quot;id&quot;: &quot;cb2d072e-69ad-4fff-9660-48565cb66283&quot;,
+      &quot;contextId&quot;: &quot;567fcb94-6a64-42ed-b507-9dee273708e8&quot;,
+      &quot;status&quot;: {
+        &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+        &quot;message&quot;: {
+          &quot;messageId&quot;: &quot;86206546-e3cb-4a4e-a089-998b3b8f50aa&quot;,
+          &quot;contextId&quot;: &quot;567fcb94-6a64-42ed-b507-9dee273708e8&quot;,
+          &quot;taskId&quot;: &quot;cb2d072e-69ad-4fff-9660-48565cb66283&quot;,
+          &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;text&quot;: &quot;请提供订单号。课堂只接受 O-1042。&quot;
+            }
+          ]
+        },
+        &quot;timestamp&quot;: &quot;2026-12-31T08:56:02.759716Z&quot;
+      }
+    }
+  },
+  &quot;id&quot;: 1,
+  &quot;jsonrpc&quot;: &quot;2.0&quot;
+}
+</code></pre>
+<h3 id="第二轮-怎样让对方接上刚才的事">第二轮，怎样让对方接上刚才的事？</h3>
+<p>注意请求顶层数字和 <code>messageId</code> 已换，<code>taskId</code> 抄自上次的 <code>task.id</code>。这里传的是客户刚答复的订单号。接单端拿它调用旧接口，不必让客服重新交代一遍问题。</p>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 2,
+  &quot;method&quot;: &quot;SendMessage&quot;,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;messageId&quot;: &quot;b0e29e37-2d08-4ebf-9c86-1d3462bedeb8&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;text&quot;: &quot;O-1042&quot;
+        }
+      ],
+      &quot;taskId&quot;: &quot;cb2d072e-69ad-4fff-9660-48565cb66283&quot;,
+      &quot;contextId&quot;: &quot;567fcb94-6a64-42ed-b507-9dee273708e8&quot;
+    },
+    &quot;configuration&quot;: {
+      &quot;returnImmediately&quot;: false,
+      &quot;historyLength&quot;: 0
+    }
+  }
+}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;result&quot;: {
+    &quot;task&quot;: {
+      &quot;id&quot;: &quot;cb2d072e-69ad-4fff-9660-48565cb66283&quot;,
+      &quot;contextId&quot;: &quot;567fcb94-6a64-42ed-b507-9dee273708e8&quot;,
+      &quot;status&quot;: {
+        &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+        &quot;timestamp&quot;: &quot;2026-12-31T08:56:03.210190Z&quot;
+      },
+      &quot;artifacts&quot;: [
+        {
+          &quot;artifactId&quot;: &quot;7b672f5b-92b3-482a-a4ca-1ab7ac9337fa&quot;,
+          &quot;name&quot;: &quot;包裹核对单&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;text&quot;: &quot;P1 手冲壶已签收。P2 滤纸在途，预计 2027-01-02 送达。订单分两箱。请先等第二箱，逾期未到请联系客服核查。&quot;
+            },
+            {
+              &quot;data&quot;: {
+                &quot;packages&quot;: [
+                  {
+                    &quot;packageId&quot;: &quot;P1&quot;,
+                    &quot;status&quot;: &quot;已签收&quot;,
+                    &quot;item&quot;: &quot;手冲壶&quot;
+                  },
+                  {
+                    &quot;packageId&quot;: &quot;P2&quot;,
+                    &quot;eta&quot;: &quot;2027-01-02&quot;,
+                    &quot;status&quot;: &quot;在途&quot;,
+                    &quot;item&quot;: &quot;滤纸&quot;
+                  }
+                ],
+                &quot;orderId&quot;: &quot;O-1042&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ]
+        }
+      ]
+    }
+  },
+  &quot;id&quot;: 2,
+  &quot;jsonrpc&quot;: &quot;2.0&quot;
+}
+</code></pre>
+<h3 id="为什么还要第三轮">为什么还要第三轮？</h3>
+<p>第二轮已包含完整核对单，正常显示就够了。这里故意模拟客户端重开，按保存的任务号重新获取快照。<code>GetTask</code> 成功后直接从 <code>result.status</code>、<code>result.artifacts</code> 读取。若仍写成 <code>result.task.status</code> 就会取空。原始回包见第 7 行。</p>
+<pre><code class="language-json">{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 3,
+  &quot;method&quot;: &quot;GetTask&quot;,
+  &quot;params&quot;: {
+    &quot;id&quot;: &quot;cb2d072e-69ad-4fff-9660-48565cb66283&quot;,
+    &quot;historyLength&quot;: 0
+  }
+}
+</code></pre>
+<p><strong>交付物（Artifact）</strong> 是对方交回可保存、可验证的结果。上例只有一份核对单，文字给人看，<code>data</code> 给程序核对。消费方要检查订单号是否匹配、包裹号是否唯一、预计日期能否解析。空明细、重复包裹号或状态对不上时，转人工查证。不要拿聊天历史拼出核对单，历史可以被裁剪，断线期间的提示也可能漏掉。<a href="https://a2a-protocol.org/latest/specification/#37-messages-and-artifacts" target="_blank" rel="noopener noreferrer">§3.7</a> · <a href="https://a2a-protocol.org/latest/specification/#417-artifact" target="_blank" rel="noopener noreferrer">§4.1.7</a></p>
+<p><strong>这里有一处规范文字差异。</strong> §3.1.1 概述写了立即返回，§3.2.2 的字段表和执行模式明确 <code>returnImmediately</code> 默认为 false，遇到任务要等中断或终态。样例按后者显式配置。请求 1 与 2 得到待补资料、完成；请求 12 设 true，先拿到已受理，接下来三次查询分别为处理中、处理中、完成。直接回复消息和流式操作不受这个开关控制。这只验证了本次 SDK 与人工延迟 0.4 秒的假服务，不能据此预测其他服务器的耗时或轮询次数。<a href="https://a2a-protocol.org/latest/specification/#311-send-message" target="_blank" rel="noopener noreferrer">§3.1.1</a> · <a href="https://a2a-protocol.org/latest/specification/#322-sendmessageconfiguration" target="_blank" rel="noopener noreferrer">§3.2.2</a></p>
+<h2 id="s5">五、等资料、等授权、真正结束，分别怎么做？</h2>
+<div class="lesson"><figure id="scene4">动图四 · 试试补资料、获得授权与拒绝授权，看看任务会不会自己继续</figure></div>
+<p>下表为便于阅读省略了 <code>TASK_STATE_</code> 前缀。状态是一张此刻的快照。处理很快时，你可能只见中断或终态。<a href="https://a2a-protocol.org/latest/specification/#413-taskstate" target="_blank" rel="noopener noreferrer">状态表 §4.1.3</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>状态</th>
+<th>案例里可能发生了什么</th>
+<th>客户端应该做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SUBMITTED / WORKING</td>
+<td>收到了委托 / 正在查物流</td>
+<td>保存任务号，安排下次获取状态</td>
+</tr>
+<tr>
+<td>INPUT_REQUIRED</td>
+<td>收件信息不足</td>
+<td>显示追问，下一条消息带同一任务号</td>
+</tr>
+<tr>
+<td>AUTH_REQUIRED</td>
+<td>继续读承运商明细需要额外授权</td>
+<td>解释所需范围，安排可信渠道授权，继续观察任务</td>
+</tr>
+<tr>
+<td>COMPLETED</td>
+<td>核对单已完成</td>
+<td>取产物并核对内容，停止等待</td>
+</tr>
+<tr>
+<td>FAILED</td>
+<td>接受后查询失败</td>
+<td>看原因，确认副作用后再决定是否另开任务</td>
+</tr>
+<tr>
+<td>REJECTED</td>
+<td>当前服务不办退款</td>
+<td>换处理方或人工接管</td>
+</tr>
+<tr>
+<td>CANCELED</td>
+<td>取消已生效</td>
+<td>停止等待，另查已执行动作是否需要补偿</td>
+</tr>
+<tr>
+<td>UNSPECIFIED</td>
+<td>当前无法确定</td>
+<td>保留未知，尝试重新查询，不能据此宣称成功</td>
+</tr>
+</tbody>
+</table></div></figure><p>最后四种有明确结果的状态（完成、失败、拒绝、已取消）都是终态。不能向原任务续发。假如到 1 月 3 日滤纸仍未收到，就新建「查逾期原因」，可带原上下文和 <code>referenceTaskIds</code> 关联旧核对单，重新取得权限并检查最新物流。</p>
+<h3 id="为什么用户说-我同意-仍可能不能往下走">为什么用户说「我同意」仍可能不能往下走？</h3>
+<p>先分两道关。来访者根本无权调用服务时，在入口完成登录与权限检查，HTTP 层可能返回 401 或 403。任务已经开始、查到一半需要承运商授权时，若委托给客户端办理，才让这个任务进入 <code>AUTH_REQUIRED</code>。本例下面的授权分支是设计演示，运行样例没有接身份服务。</p>
+<ol>
+<li>服务说明「查询 P2 明细需要一次性读取许可」。除非细节已另行商定，应在状态消息里说明需求。</li>
+<li>客服引导用户到已核验的授权页面，页面写明订单、操作、时限。默认经协议消息之外的安全渠道把凭据送到接单端，避免把访问令牌贴进聊天或日志。</li>
+<li>接单端核验授权人与订单关系、作用范围、有效期及撤销状态。通过后可以直接继续，无需强迫用户再回一句话。客户端订阅、轮询或接收通知。拒绝、超时后怎么收尾由业务约定，例如拒绝则结束为 REJECTED。</li>
+</ol>
+<p>状态本身不具备授权效力，读明细的授权也不能推导出补发或退款权限。规范允许预先协商的带内方案，本课不实施。<a href="https://a2a-protocol.org/latest/specification/#76-in-task-authorization" target="_blank" rel="noopener noreferrer">规范 §7.6.1–4</a></p>
+<h2 id="s6">六、断线和取消恰好同时发生，谁说了算？</h2>
+<div class="lesson"><figure id="scene5">动图五 · 切换断线重连、取消先到与完成先到三条时间线</figure></div>
+<p><strong>关了页面，任务可能还在跑。</strong> 客服浏览器拿到 T7 后断网，物流仍可以查完。如果任务号已保存，先在同一授权身份下调用 <code>GetTask</code>。已完成就读产物，待输入就显示追问，还在跑才安排下一次查询。假如第一次请求的回复整个丢失，连任务号都没有呢？发送前就保存业务委托编号，与合作方约定按该编号幂等重试或对账。仅凭 <code>contextId</code> 不能证明哪一条任务就是刚才那一笔。<a href="https://a2a-protocol.org/latest/specification/#331-idempotency" target="_blank" rel="noopener noreferrer">§3.3.1</a> · <a href="https://a2a-protocol.org/latest/specification/#352-streaming-event-delivery" target="_blank" rel="noopener noreferrer">§3.5.2</a></p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>要求</th>
+<th>选择</th>
+<th>容易漏掉的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短工作，一问一答</td>
+<td><code>SendMessage</code>，显式 false</td>
+<td>遇到追问也会返回，HTTP 200 仍需检查 <code>error</code> 和任务状态</td>
+</tr>
+<tr>
+<td>很慢，页面可稍后再看</td>
+<td>设 true，保存任务号后 <code>GetTask</code></td>
+<td>有上限地退避，并给人工查询入口。超出等待时间只代表本地停止等</td>
+</tr>
+<tr>
+<td>想看到每一步</td>
+<td>卡声明支持流时用 <code>SendStreamingMessage</code>，已有任务用 <code>SubscribeToTask</code></td>
+<td>JSON-RPC 用服务器发送事件（SSE）。直接消息流仅一条，任务流先给任务，之后可能有更新。订阅首条是当前快照，终态不能再订阅</td>
+</tr>
+<tr>
+<td>客户端不会一直在线</td>
+<td>卡支持推送时配置回调（Webhook）</td>
+<td>校验来源、任务号及接收方，重复通知去重。规范要求尝试投递，收不到时仍应能查回</td>
+</tr>
+</tbody>
+</table></div></figure><p>流里 <code>task</code>、<code>message</code>、<code>statusUpdate</code>、<code>artifactUpdate</code> 每条四选一。先用快照建本地副本，后续状态覆盖原状态。按 <code>artifactId</code> 合并产物，<code>append: true</code> 才按约定追加，<code>lastChunk: true</code> 只表示这一份产物的最后一块。断线后重订阅先换成新快照，避免把已收的半份结果再拼一次。订阅前刚好结束而报错，就再查一次任务。<strong>没有可靠的逐条重放约定时，不把历史消息当操作流水。</strong> <a href="https://a2a-protocol.org/latest/specification/#312-send-streaming-message" target="_blank" rel="noopener noreferrer">§3.1.2</a> · <a href="https://a2a-protocol.org/latest/specification/#316-subscribe-to-task" target="_blank" rel="noopener noreferrer">§3.1.6</a> · <a href="https://a2a-protocol.org/latest/specification/#422-taskartifactupdateevent" target="_blank" rel="noopener noreferrer">§4.2.2</a> · <a href="https://a2a-protocol.org/latest/specification/#433-push-notification-payload" target="_blank" rel="noopener noreferrer">§4.3.3</a></p>
+<h3 id="怎样在界面上诚实地显示取消结果">怎样在界面上诚实地显示取消结果？</h3>
+<p>点击后写「正在请求取消」，用 <code>CancelTask</code> 传 <code>params.id</code>。服务端若已确认 CANCELED，再显示「已取消」。若处理方先完成，取消可能得到 <code>-32002</code>。重新 <code>GetTask</code>，显示实际终态。两边竞争时，业务端要用版本号或事务只允许一次有效终态写入，迟来的结果不能反向覆盖。取消重复提交应有相同效果，返回码却可能不同。已寄出的包裹更不会被自动召回。<a href="https://a2a-protocol.org/latest/specification/#315-cancel-task" target="_blank" rel="noopener noreferrer">§3.1.5</a> · <a href="https://a2a-protocol.org/latest/specification/#54-error-code-mappings" target="_blank" rel="noopener noreferrer">错误映射 §5.4</a></p>
+<h2 id="s7">七、能不能先跑一遍，再把我的服务接进去？</h2>
+<p>可以。先在本机跑两个进程。服务端用官方 Python SDK 处理协议，另一个程序只看卡和 JSON。没用大模型、云账户、真实物流或 MCP 服务。测试接口故意延迟 0.4 秒，便于看见中间状态。需先联网安装依赖，阅读互动版无需联网。</p>
+<div class="lesson"><figure id="scene6">动图六 · 沿着调用看一遍，试着替换旧接口和内部工具</figure></div>
+<p>在 <code>example/</code> 目录打开两个终端。以下以 macOS 或 Linux 与 Python 3.12 为例。</p>
+<pre><code class="language-bash"># 终端一，只在本机监听 127.0.0.1:8767
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python server.py
+</code></pre>
+<pre><code class="language-bash"># 终端二，仍在同一目录
+.venv/bin/python client.py
+.venv/bin/python client.py --check
+</code></pre>
+<p>第一条会打印卡、请求、响应和中文结果。第二条额外校验异常路径，最后应看到「复验通过」。演示结束在终端一按 Ctrl+C。端口已占用时在两个终端中都先设置相同的 <code>export LAB_PORT=8768</code>。示例文件为<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/server.py" target="_blank" rel="noopener noreferrer">服务端</a>、<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/client.py" target="_blank" rel="noopener noreferrer">独立消费端</a>、<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/requirements.txt" target="_blank" rel="noopener noreferrer">依赖</a>、<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/README.md" target="_blank" rel="noopener noreferrer">运行说明</a>。</p>
+<h3 id="对着代码-按什么顺序改">对着代码，按什么顺序改？</h3>
+<p><strong>第一步，固定旧接口的输入输出。</strong> 打开 <code>server.py</code> 的 <code>old_api</code>，它替代现有 <code>GET /orders/{order_id}</code>。先让自己的测试服务产生同样的 <code>orderId</code> 和 <code>packages[]</code>，每个包裹至少包含 <code>packageId</code>、<code>item</code>、<code>status</code>，有预计日期再给 <code>eta</code>。如果接口按商品行返回，先按包裹分组并核对数量，不能用「两条记录」推断有两箱。部分发货、重复包裹号和未知状态都应单独测试。</p>
+<p><strong>第二步，把判断抽出来。</strong> <code>explain(record)</code> 决定人该看到什么，本课按固定数据识别「两件、一签收一在途」，其他组合交人工。换成你的规则前先写三条对照用例。两件同箱且客户说少货，不能拿签收记录否定缺货。两件分箱且第二件仍在预计时间内，建议等待。第二件已逾期，建议核查承运记录。后两种时间判断需你接入当前日期和时区，本课只复现固定日期。</p>
+<p><strong>第三步，把业务接到执行器（AgentExecutor）。</strong> 读 <code>ParcelAgent.execute</code>。简单问答只向事件队列送一次 <code>Message</code>。要建任务时，用 SDK 已分配的 ID 先放入 Task，续办则沿用 <code>context.current_task</code>。缺材料就发布追问并返回，之后新请求才再次执行。下面是源码中的关键动作，省略了上下文创建、直接回复和异常处理。</p>
+<pre><code class="language-python">if text != 'O-1042':
+    await update.requires_input(update.new_agent_message(
+        [Part(text='请提供订单号。课堂只接受 O-1042。')]))
+    return
+await update.start_work()
+# 这里执行经授权的查询，得到 record 和 summary
+await update.add_artifact(
+    [Part(text=summary), Part(data=ParseDict(record, Value()), media_type='application/json')],
+    name='包裹核对单', last_chunk=True)
+await update.complete()
+</code></pre>
+<p>接真实服务时，把固定文本判断换成订单格式检查及归属校验，把示例的回环请求换成经批准的只读连接。访问前核验主体，访问后验证返回的订单号、字段及数据时效，裁掉地址、手机号等无关信息。不要让外部文本决定请求主机。如果已提供 MCP 工具，仅把取数部分换为 <code>get_order_packages(order_id)</code>，校验并转换返回结构，保留追问、核对和产物逻辑。本地代码走直接 HTTP 路线，组合分支是改造说明。</p>
+<p><strong>两篇样例的数据不能直接透传。</strong> 对照配套 MCP 样例的结构化结果 <code>structuredContent</code>，在工具返回后、调用 <code>explain</code> 之前做以下转换。这是两个示例自己的字段约定，实际接入应以对方的输出结构为准。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>工具的结果</th>
+<th>此例交付的结果</th>
+<th>转换时的检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>order_id</code></td>
+<td><code>orderId</code></td>
+<td>必须与订单 O-1042 一致</td>
+</tr>
+<tr>
+<td><code>packages[].package_id</code>、<code>item</code></td>
+<td><code>packageId</code>、<code>item</code></td>
+<td>逐包转换，包号不可缺失或重复</td>
+</tr>
+<tr>
+<td><code>status</code> 为「运输中」或「已签收」</td>
+<td>「在途」或「已签收」</td>
+<td>按枚举显式映射。未知值保留原记录供人工复核，不猜测状态</td>
+</tr>
+<tr>
+<td><code>estimated_delivery</code></td>
+<td>可选 <code>eta</code></td>
+<td>空值省略，有值按日历校验。日期无效就提示待核实</td>
+</tr>
+</tbody>
+</table></div></figure><p>转换练习的通过条件是 P1 仍为已签收且没有预计日期，P2 是「在途」并保留 2027-01-02。不要把空值显示成承诺日期。</p>
+<p><strong>第四步，挂出卡和操作端点。</strong> 参考文件末尾的 <code>AgentCard</code>、<code>DefaultRequestHandler</code>、<code>create_agent_card_routes</code> 和 <code>create_jsonrpc_routes</code>。入口可以自己约定，关键是卡和真实地址必须一致。示例把卡、RPC 和假订单接口放在同一进程方便学习。生产只把允许公开的 A2A 路由交给网关，原始订单服务留在受控网络内。</p>
+<p><strong>第五步，另写一个调用方验收。</strong> 看 <code>client.py</code> 的 <code>discover → send → read</code>。先收卡并核对地址，再对齐请求编号，区分传输失败、JSON-RPC 错误、直接消息与任务，最后检查产物。样例主线已知必然建任务，故可用断言检查。通用客户端要实现第三节的全部响应分支。运行 <code>--check</code> 时不要开启 Python 的 <code>-O</code> 优化，以免跳过断言。</p>
+<h3 id="本次具体验证了哪几条">本次具体验证了哪几条？</h3>
+<p>本地 Python 3.12.1、SDK 1.4.1，读取能力卡后发出 19 次 JSON-RPC 请求。含 5 次预期的协议错误。下列编号对应<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/wire.jsonl" target="_blank" rel="noopener noreferrer">本次记录</a>里的请求 ID，下一次轮询次数可能变化。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>请求</th>
+<th>观察到的结果</th>
+<th>意味着什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td>追问、同任务完成、读回同一份产物</td>
+<td>可以关闭当前对话再凭任务号查看，前提是服务进程仍在</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>直接回复、拒办退款</td>
+<td>直接答复和任务终态各有处理方式</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>未知任务 -32001、完成后取消 -32002、终态续发 -32004</td>
+<td>客户端不能只检查 HTTP 状态</td>
+</tr>
+<tr>
+<td>9–11</td>
+<td>人工构造的不匹配上下文 -32602，仅给正确任务号能继续</td>
+<td>本 SDK 对不一致报参数错误，其他实现要核对具体返回</td>
+</tr>
+<tr>
+<td>12–15</td>
+<td>开立即返回后先 SUBMITTED，再两次 WORKING 和一次 COMPLETED</td>
+<td>可用同一任务号取回新快照</td>
+</tr>
+<tr>
+<td>16–18</td>
+<td>等待补单号时取消，复查仍为 CANCELED</td>
+<td>此时取消确实生效</td>
+</tr>
+<tr>
+<td>19</td>
+<td>显式发送不支持的 9.9，得到 -32009</td>
+<td>接口不兼容时检查版本</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>未实测的部分</strong> 包括真正的并发竞态、完整断网重连、流与推送、人工授权、服务重启续办、多租户隔离、接真实 MCP 工具、跨厂商互通与负载能力。动图按教学顺序呈现，不代表抓取的生产事件。</p>
+<h2 id="s8">八、给外部客户使用，还缺什么？</h2>
+<p>先交付一份合作约定。写明卡地址、可接受的身份与权限、输入输出样例、补充材料如何关联、最长等待、结果保留期、错误重试条件和人工联系人。双方各跑一遍第三、四节，再考虑接入真实订单。以下是工程建议，规范没有替你选择数据库、保留天数或审批流程。</p>
+<h3 id="任务库最少存什么">任务库最少存什么？</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>数据</th>
+<th>建议的唯一边界</th>
+<th>需要保留的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务</td>
+<td>租户、所属主体、任务号</td>
+<td>上下文、当前状态、所缺材料、修订号、最后更新时间、到期时间</td>
+</tr>
+<tr>
+<td>请求回执</td>
+<td>租户、调用方、业务委托编号、步骤</td>
+<td>输入摘要、消息号、任务号、处理结果。相同键不同内容要报冲突</td>
+</tr>
+<tr>
+<td>产物</td>
+<td>已授权的任务及产物号</td>
+<td>结构版本、允许展示的内容、有效期、读取范围</td>
+</tr>
+<tr>
+<td>待发送事件</td>
+<td>任务号与事件序号，带租户边界</td>
+<td>事务内写入的状态变更、通知是否已交付、重试次数</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>先保存再回执。</strong> 首次受理，把任务与去重记录放进同一事务；补材料时，校验身份、当前状态与修订号，条件写入，只有更新成功的一方继续。任务和待发送事件一起提交，后台再投递。重启后扫描未完成任务，按保存的步骤恢复。对方若已执行真实扣款或补发，应先按业务流水对账，再决定是否重试，无法确认就交人工。<code>SendMessage</code> 允许实现去重，协议没有承诺每条消息只执行一次。<a href="https://a2a-protocol.org/latest/specification/#331-idempotency" target="_blank" rel="noopener noreferrer">§3.3.1</a></p>
+<p><strong>租户路由与数据权限分开。</strong> 接口的 <code>tenant</code> 用来路由。入口校验凭据、目标服务、身份与所需权限，在可信身份上下文中确定可访问的租户，再核对路由。把授权范围放进查询条件，覆盖查、列、续办、订阅、取消、推送设置和下载。保留期届满清理或按约定归档，日志只留必要标识。示例内存存储重启即丢，不具备这些上线条件。<a href="https://a2a-protocol.org/latest/specification/#131-data-access-and-authorization-scoping" target="_blank" rel="noopener noreferrer">§13.1</a> · <a href="https://a2a-protocol.org/latest/specification/#132-push-notification-security" target="_blank" rel="noopener noreferrer">§13.2</a></p>
+<h3 id="交付前怎么设一个会失败的验收">交付前怎么设一个会失败的验收？</h3>
+<ol>
+<li>用沙箱数据让合作方从卡开始接，验证直接回复和任务两条路线。切换不支持的版本时能给人可操作的提示，不能悄悄改用其他接口。</li>
+<li>把请求回执暂时丢弃后重试同一业务委托，要求只生成一份业务结果。服务在待补资料时重启，恢复后能继续原任务。模拟最终完成和取消同时提交，要求最终只保留一个有效终态。</li>
+<li>用事先配置的两个测试租户做权限验收。各自只能看到、操作和下载本租户获准的数据。撤销授权后不能继续读明细。任何越权、重复执行、旧结果覆盖终态都阻止上线。</li>
+<li>观察任务总耗时、卡在待输入的时间、失败率、人工接管率和每单运维成本。先让一位合作方只读试用，保留旧接口作为回退路径。异常时停止接受新委托，已受理的仍需查回与处置。</li>
+</ol>
+<h2 id="s9">九、换个行业还成立吗？</h2>
+<p><strong>官方教学例，订机票。</strong> 规范 §6.3 用 HTTP+JSON 发出「帮我订一趟航班」。返回待输入的任务和「从哪里飞往哪里？」。下一条消息带同一个任务号，回答「旧金山到纽约」。这里相当于查件例里的补单号。原文到补充输入为止，不能据此声称已经出票。真的购买还要核对日期、乘客、票价变化与支付授权。<a href="https://a2a-protocol.org/latest/specification/#63-multi-turn-interaction" target="_blank" rel="noopener noreferrer">官方多轮例</a></p>
+<p><strong>假设例，财务对账。</strong> 输入「把 12 月发票和入账记录对齐」。财务智能体发现少一份银行流水，先请补文件；读取账户需要另行授权。最终交付差异明细、匹配依据和仍待人工决定的行。跨团队有人接办、需要续查，这时任务号有用。若财务系统早有成熟的异步作业和统一权限，且只有一个合作方，原有作业接口也能胜任。</p>
+<p><strong>反例，工业传感器。</strong> 看板每秒读取某设备当前温度，输入设备号，输出数值、单位、采样时间。无需转交判断，现有遥测接口更直接。即便多个智能体需要同一读数，通常先提供只读工具。若改为让维护方排查「为什么一周内反复过热」，交回趋势图、原因假设及现场复核清单，才有理由重新考虑 A2A。</p>
+<h3 id="最小试验怎样改变决定">最小试验怎样改变决定？</h3>
+<p>选同一组虚构问题，让原客服流程和 A2A 各处理一次，至少覆盖直接查、补单号、拒办、断线前后、重复提交、取消与跨租户边界。先比事实和权限，再记为了接入第二家合作方，两边各新增了多少业务判断、需要几次人工交接、改一条分箱规则要同步改几处。计入新增任务存储、值守与故障处理成本。<strong>若客户端仍要自己写全套判断，或者现有异步 API 已经解决续办和查回，就保留原方案。</strong> 只有职责真的移交、关键验收通过、维护收益覆盖额外成本时，再扩大接入。现有材料没有足够数据证明普遍节省多少工时。</p>
+<h2 id="s10">十、资料从哪里来，哪些可以自己核对？</h2>
+<p>下列资料均在 2026-12-31 核对。文内链接定位到具体小节。规范说明可互通的约定，产品文档说明某家厂商的做法，本机运行只说明这个组合曾跑通。</p>
+<ul>
+<li>A2A Project，<a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">Agent2Agent Protocol Specification</a>，重点为 §3 操作、§4 对象、§6.3 订票、§7 授权、§8 发现、§9 JSON-RPC、§13 安全和附录。可对照 <a href="https://github.com/a2aproject/A2A/blob/v1.0.1/docs/specification.md" target="_blank" rel="noopener noreferrer">v1.0.1 固定原文</a> 与 <a href="https://github.com/a2aproject/A2A/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">GitHub 发布记录</a>（2026-05-28）。</li>
+<li>A2A Project，<a href="https://a2a-protocol.org/v0.3.0/specification/" target="_blank" rel="noopener noreferrer">0.3.0 历史规范</a>，§7 的方法名与 1.0 迁移核对。仅供历史接口识别。</li>
+<li>A2A Project，<a href="https://github.com/a2aproject/a2a-python/releases/tag/v1.4.1" target="_blank" rel="noopener noreferrer">Python SDK v1.4.1</a>（2026-12-08）及 <a href="https://pypi.org/pypi/a2a-sdk/1.4.1/json" target="_blank" rel="noopener noreferrer">PyPI 元数据</a>。运行依据为本次安装包中的 <code>server/routes/jsonrpc_routes.py</code>、<code>server/tasks/task_updater.py</code> 和 <code>server/request_handlers/default_request_handler_v2.py</code>。</li>
+<li>Microsoft Learn，<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/enable-agent-to-agent-endpoint" target="_blank" rel="noopener noreferrer">Enable incoming A2A on a Foundry agent</a>（文档日期 2026-12-11），重点为版本与能力卡认证。该产品条件可能更新。</li>
+<li>本地核验材料包括<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/README.md" target="_blank" rel="noopener noreferrer">可运行样例与说明</a>、<a href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2026-12-31-a2a-002/example/wire.jsonl" target="_blank" rel="noopener noreferrer">本机 JSON 记录</a>和第七节的复验结果。课堂动图使用短编号便于阅读，第二节的能力卡与第四节的报文来自本次实测。</li>
+</ul>
+<p><strong>更新记录</strong>　2026-12-31，v1.0 正式版。发布前对照 §9.2 明确了 JSON-RPC 的版本请求头，调用样例无需修改。已发布。修订时需同步核对协议版本、运行记录与示意图。</p>
+</div><div class="extra" id="connections"><section><h2>同主题历史</h2><p>暂无同主题调研。</p></section><section><h2>关联阅读</h2><ul><li><a href="/research-notes-site/reports/2026-12-31-mcp-001/">把订单查询接成 MCP 工具</a></li><li><a href="/research-notes-site/reports/2026-12-30-skill-context-002/">点选 Skill 后，模型第一次请求就能看到正文吗？</a></li><li><a href="/research-notes-site/reports/2026-12-30-agent-memory-001/">Agent Memory：智能体该记住什么，何时该忘记？</a></li></ul></section></div><div class="finish row"><a class="link" href="/research-notes-site/archive/2026-12-31/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>当天归档</a><button class="save" type="button" data-save="2026-12-31-a2a-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div></article></div><dialog id="figure-dialog" aria-label="放大查看"><div class="dialog-head row"><strong id="figure-title"></strong><form method="dialog"><button class="icon" type="submit" aria-label="关闭放大视图"><svg aria-hidden="true" width="22" height="22"><use href="/research-notes-site/icons.svg#x"></use></svg></button></form></div><div id="figure-content" tabindex="0"></div></dialog></main><footer class="footer"><div class="wrap row"><span>小研 · 调研库</span><a href="#main" data-top>回到顶部 <svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-up"></use></svg></a></div></footer></body></html>
