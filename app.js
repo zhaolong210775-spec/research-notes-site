@@ -96,101 +96,98 @@ async function readJSON(path) {
   return response.json();
 }
 
-function setupFilters() {
+function setupArchive() {
+  const status = $('results-status');
+  if (!status) return;
   const query = $('query');
-  const selectors = [$('category'), $('tag')].filter(Boolean);
-  const cards = [...$('cards').querySelectorAll('[data-card]')];
+  const month = $('month');
+  const reset = $('reset-search');
+  const days = [...document.querySelectorAll('[data-month]')];
   const params = new URLSearchParams(location.search);
   query.value = params.get('q') ?? '';
-  for (const select of selectors) select.value = params.get(select.id) ?? '';
-  let searchIndex;
-  let currentFilter = 0;
+  if (month) month.value = params.get('month') ?? '';
+  let indexRequest;
+  let searchRequest = 0;
   let wait;
 
+  async function loadSearchIndex() {
+    const index = await readJSON(asset('search.json') + '?build=' + build);
+    if (index.build !== build) {
+      checkVersion();
+      throw new Error('index changed');
+    }
+    return new Map(index.reports.map(entry => [entry.id, normalize(entry.text)]));
+  }
+
   async function apply() {
-    const key = ++currentFilter;
-    const tokens = normalize(query.value).split(' ').filter(Boolean);
-    const category = $('category')?.value ?? '';
-    const tag = $('tag')?.value ?? '';
-    const filters = new URLSearchParams();
-    if (params.has('v')) filters.set('v', params.get('v'));
-    if (query.value.trim()) filters.set('q', query.value.trim());
-    if (category) filters.set('category', category);
-    if (tag) filters.set('tag', tag);
-    changeURL(filters);
-    $('reset').hidden = !tokens.length && !category && !tag;
-    $('results-status').hidden = !tokens.length;
-    if (tokens.length && !searchIndex) {
-      $('results-status').textContent = '正在载入全文索引…';
+    const request = ++searchRequest;
+    const value = query.value.trim();
+    const tokens = normalize(value).split(' ').filter(Boolean);
+    const search = tokens.length > 0;
+    const selectedMonth = month?.value ?? '';
+    const next = new URLSearchParams();
+    if (params.has('v')) next.set('v', params.get('v'));
+    if (selectedMonth) next.set('month', selectedMonth);
+    if (value) next.set('q', value);
+    changeURL(next);
+    reset.hidden = !value;
+    status.hidden = !search;
+    if (retryAction === apply) notice();
+
+    let index;
+    if (search) {
+      status.textContent = '正在载入全文索引…';
+      indexRequest ??= loadSearchIndex().catch(error => {
+        indexRequest = undefined;
+        throw error;
+      });
       try {
-        const index = await readJSON(asset('search.json') + '?build=' + build);
-        if (key !== currentFilter) return;
-        if (index.build !== build) {
-          checkVersion();
-          throw new Error('index changed');
-        }
-        searchIndex = new Map(index.reports.map(entry => [entry.id, normalize(entry.text)]));
+        index = await indexRequest;
       } catch {
-        if (key !== currentFilter) return;
-        $('results-status').textContent = '无法载入全文索引。';
-        for (const card of cards) card.hidden = true;
-        $('result-count').textContent = '';
-        $('empty-results').hidden = true;
+        if (request !== searchRequest) return;
+        status.textContent = '无法载入全文索引。';
+        for (const day of days) day.hidden = true;
         notice('全文搜索暂不可用。', apply);
         return;
       }
+      if (request !== searchRequest) return;
     }
-    if (retryAction === apply) notice();
-    let visible = 0;
-    for (const card of cards) {
-      const matches = (!category || card.querySelector('.category').textContent === category) &&
-        (!tag || [...card.querySelectorAll('.tags a')].some(link => link.textContent === tag)) &&
-        tokens.every(token => searchIndex?.get(card.dataset.card)?.includes(token));
-      card.hidden = !matches;
-      if (matches) visible += 1;
+
+    let total = 0;
+    for (const day of days) {
+      let visible = 0;
+      const inMonth = !selectedMonth || day.dataset.month === selectedMonth;
+      for (const entry of day.querySelectorAll('[data-entry]')) {
+        const matches = inMonth && tokens.every(token => index.get(entry.dataset.entry)?.includes(token));
+        entry.hidden = !matches;
+        if (matches) visible += 1;
+      }
+      day.hidden = visible === 0;
+      total += visible;
     }
-    $('result-count').textContent = visible + ' 篇';
-    $('results-status').textContent = tokens.length ? '包含“' + query.value.trim() + '”的调研' : '';
-    $('empty-results').hidden = visible > 0;
+    status.textContent = total ? '包含“' + value + '”的调研 · ' + total + ' 篇' : '未找到包含“' + value + '”的调研。';
   }
 
+  function scheduleSearch(event) {
+    if (event.isComposing) return;
+    window.clearTimeout(wait);
+    wait = window.setTimeout(apply, 160);
+  }
   query.closest('form').addEventListener('submit', event => {
     event.preventDefault();
     window.clearTimeout(wait);
     apply();
   });
-  query.addEventListener('input', event => {
-    if (event.isComposing) return;
+  query.addEventListener('input', scheduleSearch);
+  query.addEventListener('compositionend', scheduleSearch);
+  month?.addEventListener('change', apply);
+  reset.addEventListener('click', () => {
     window.clearTimeout(wait);
-    wait = window.setTimeout(apply, 160);
-  });
-  query.addEventListener('compositionend', () => {
-    window.clearTimeout(wait);
-    wait = window.setTimeout(apply, 160);
-  });
-  for (const select of selectors) select.addEventListener('change', apply);
-  $('reset').addEventListener('click', () => {
     query.value = '';
-    for (const select of selectors) select.value = '';
+    query.focus();
     apply();
   });
   apply();
-}
-
-function setupArchive() {
-  const month = $('month');
-  if (!month) return;
-  const current = new URLSearchParams(location.search);
-  month.value = current.get('month') ?? '';
-  function filter() {
-    const params = new URLSearchParams();
-    if (current.has('v')) params.set('v', current.get('v'));
-    if (month.value) params.set('month', month.value);
-    changeURL(params);
-    for (const group of document.querySelectorAll('[data-month]')) group.hidden = Boolean(month.value && group.dataset.month !== month.value);
-  }
-  month.addEventListener('change', filter);
-  filter();
 }
 
 function openFigures() {
@@ -334,50 +331,6 @@ async function checkVersion() {
   }
 }
 
-function drawCover(canvas) {
-  const c = canvas.getContext('2d');
-  if (!c) return;
-  const tau = 2 * Math.PI;
-  const { width, height } = canvas;
-  c.fillStyle = '#e5f1e9';
-  c.fillRect(0, 0, width, height);
-  c.translate(width / 2, height / 2);
-  c.rotate(-0.23);
-  c.lineWidth = 1;
-  c.strokeStyle = '#478b7826';
-  for (let i = 0; i < 13; i += 1) {
-    c.beginPath();
-    c.ellipse(0, 0, 335 + i * 22, 188 + i * 11, 0, 0, tau);
-    c.stroke();
-  }
-  function point(angle, twist) {
-    const radius = 135 + 49 * Math.cos(3 * angle + twist) + 11 * Math.cos(twist);
-    return [2.12 * radius * Math.cos(2 * angle), 1.18 * radius * Math.sin(2 * angle) + 46 * Math.sin(3 * angle + twist) + 33 * Math.sin(twist)];
-  }
-  for (let i = 0; i < 86; i += 1) {
-    const twist = i / 34 - 1.18;
-    c.beginPath();
-    c.moveTo(...point(0, twist));
-    for (let j = 1; j <= 390; j += 1) c.lineTo(...point(j / 390 * tau, twist));
-    c.strokeStyle = i % 9 === 0 ? '#174938b0' : '#18725c82';
-    c.lineWidth = i % 9 === 0 ? 1.85 : 0.9;
-    c.stroke();
-  }
-  for (const [angle, twist, radius] of [[0.7, -1.13, 8], [1.3, 0.3, 7], [2.38, 1.37, 9], [4.6, 1.08, 6], [5.85, -0.1, 9]]) {
-    c.beginPath();
-    c.arc(...point(angle, twist), radius, 0, tau);
-    c.fillStyle = '#d77440';
-    c.fill();
-    c.strokeStyle = '#e5f1e9';
-    c.lineWidth = 3;
-    c.stroke();
-  }
-}
-
-if (view === 'latest') {
-  setupFilters();
-  document.querySelectorAll('.art canvas').forEach(drawCover);
-}
 if (view === 'archive') setupArchive();
 if (view === 'article') setupArticle();
 window.addEventListener('focus', checkVersion);
