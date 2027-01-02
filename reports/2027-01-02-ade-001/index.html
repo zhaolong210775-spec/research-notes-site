@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"><title>智能体开发环境横评｜小研 · 调研库</title><link rel="icon" href="/research-notes-site/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/research-notes-site/style.css"><script type="module" src="/research-notes-site/app.js"></script></head><body data-view="article" data-build="55ae35936c6666c591c18fbbe5bb0fa23db15cc45475a2865e5ffa65394a9bfe" data-report="2027-01-02-ade-001" data-version="3f6e68e8fb51cfc4fbb5bd0d6613c87e872ea15fc00195d5b68fc7a68806c216"><a href="#main" class="skip">跳到内容</a><header class="mast"><div class="wrap bar"><a class="brand" href="/research-notes-site/"><img src="/research-notes-site/mark.svg" width="34" height="34" alt="">小研 · 调研库</a><nav class="nav" aria-label="主导航"><a href="/research-notes-site/archive/">日期归档</a><a href="/research-notes-site/favorites/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg>我的收藏<span id="saved-count" class="badge" hidden></span></a></nav><form class="search" action="/research-notes-site/" role="search"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#search"></use></svg><input id="query" name="q" type="search" autocomplete="off" placeholder="搜索全文" aria-label="搜索全文"><button type="submit" title="搜索" aria-label="搜索"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></button></form></div></header><div id="notice" class="notice wrap" role="status" hidden><span id="notice-text"></span><button id="retry" class="link" type="button" hidden>重试</button></div><main id="main" class="wrap" tabindex="-1"><div class="crumb row"><a class="row" href="/research-notes-site/archive/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>日期归档</a><span>/</span><a href="/research-notes-site/archive/2027-01-02/">当天归档</a><div class="row crumb-sources"><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2027-01-02-ade-001.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></div><div class="read"><aside class="longaside"><div class="toc-head"><h2><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录</h2><button class="mobile-toc" type="button" aria-expanded="false" aria-controls="toc" disabled><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#chevron-down"></use></svg></button><div class="font-tools row"><button class="icon" type="button" data-font="-1" aria-label="缩小正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#minus"></use></svg></button><button class="icon" type="button" data-font="0" aria-label="还原正文字号">Aa</button><button class="icon" type="button" data-font="1" aria-label="放大正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#plus"></use></svg></button></div></div><nav class="toc" id="toc" aria-label="文章目录"><a class="" href="#choose">谁来接手，决定选谁</a><a class="" href="#demo">订单少算了折扣，怎样分工？</a><a class="deep" href="#按任务选工具">按任务选工具</a><a class="" href="#scope">候选清单与筛选依据</a><a class="" href="#case">同一张订单，四次选择</a><a class="" href="#mira">Mira 的三笔账</a><a class="deep" href="#自带账号-平台积分和主机分别付给谁">自带账号、平台积分和主机分别付给谁</a><a class="deep" href="#5-倍能复算到哪一步">5 倍能复算到哪一步</a><a class="deep" href="#从-conductor-迁移前先查三件事">从 Conductor 迁移前先查三件事</a><a class="" href="#new">新增候选能替代哪一步</a><a class="" href="#compare">11 款产品的版本与费用</a><a class="deep" href="#手机续接和团队交接还有哪些限制">手机续接和团队交接还有哪些限制</a><a class="" href="#voices">11 款产品的用户原帖与反例</a><a class="" href="#order">订单修复的具体操作</a><a class="" href="#cost">三段动画与用量拆解</a><a class="deep" href="#消耗从哪里来">消耗从哪里来</a><a class="deep" href="#单人月付与单位成本-示例">单人月付与单位成本（示例）</a><a class="" href="#trial">两轮小试用，决定是否迁移</a><a class="" href="#verification">核验方法、结果与限制</a><a class="deep" href="#如何区分版本和服务">如何区分版本和服务</a><a class="deep" href="#怎么读用户反馈">怎么读用户反馈</a><a class="deep" href="#数据与演示怎样核对">数据与演示怎样核对</a><a href="#connections">同主题历史与关联阅读</a></nav><div class="aside-sources"><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2027-01-02-ade-001.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></aside><article class="story" id="article"><header><div class="meta row"><time datetime="2027-01-02">2027-01-02</time><i aria-hidden="true"></i><span class="category">人工智能</span><button class="save" type="button" data-save="2027-01-02-ade-001" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div><h1>智能体开发环境横评</h1><div class="tags row"><a href="/research-notes-site/?q=%E6%99%BA%E8%83%BD%E4%BD%93"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>智能体</a><a href="/research-notes-site/?q=ADE"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>ADE</a><a href="/research-notes-site/?q=Orca"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Orca</a><a href="/research-notes-site/?q=Mira"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Mira</a><a href="/research-notes-site/?q=Conductor"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Conductor</a></div><p class="dek">一人修复、手机续接、同事接班，哪一步值得换工具？</p><details class="dates"><summary>版本时间（北京时间）</summary><dl><div><dt>首次定稿</dt><dd><time datetime="2027-01-02T08:28:30+08:00">2027-01-02 08:28:30</time></dd></div><div><dt>最近修订</dt><dd><time datetime="2027-01-02T08:28:30+08:00">2027-01-02 08:28:30</time></dd></div><div><dt>网页首次上线</dt><dd>待记录</dd></div></dl></details></header><div class="text"><link rel="stylesheet" href="/research-notes-site/reports/2027-01-02-ade-001/ade.css"><script type="module" src="/research-notes-site/reports/2027-01-02-ade-001/ade.js"></script><p>开发工具选型 · v1.2 · 2027-01-02 · 北京时间</p>
+<p>20 个候选 · 19 款对照 · 4 种场景 · 3 段演示</p>
+<h2 id="choose">谁来接手，决定选谁</h2>
+<p><strong>一人修订单，沿用 Orca。两人轮流指挥同一会话，在地区与权限允许时先验证 Mira。已有 Conductor Cloud 组织，先试原地转交。</strong> 三者都能组织多路工作，真正影响选择的是主机能否在线、第二个人能看什么、谁能继续发指令、费用扣到谁。没有同模型跑分证明哪款更省 token。</p>
+<section id="demo" class="interactive" aria-labelledby="demo-title">
+<h2 id="demo-title">订单少算了折扣，怎样分工？</h2>
+<p>订单写着九折，结算却返回 1000 分。目标是返回 900 分，补齐回归并逐项审差异。</p>
+<div class="controls modes" role="group" aria-label="执行方式"><button type="button" id="serial" aria-pressed="true">单会话顺序</button><button type="button" id="parallel" aria-pressed="false">两路分工</button><button type="button" id="remote" aria-pressed="false">Mira 接手</button></div>
+<div class="controls" role="group" aria-label="时间线控制"><button type="button" id="play">播放</button><button type="button" id="replay">回放</button><button type="button" id="prev">上一步</button><button type="button" id="next">下一步</button><span class="step-label" id="step"></span></div>
+<div id="progress" class="progress" aria-hidden="true"></div><div class="diagram paused" id="diagram" aria-label="工作流当前阶段">
+<div class="lane" id="owner"><strong>任务与交接</strong><small></small></div>
+<div class="lane" id="patch"><strong>修复路径</strong><small></small></div>
+<div class="lane" id="test"><strong>回归路径</strong><small></small></div>
+<div class="lane" id="review"><strong>人工审差异</strong><small></small></div>
+</div>
+<div class="metrics" aria-label="累计演示数据"><div class="metric"><span>未缓存输入</span><b id="fresh"></b></div><div class="metric"><span>缓存读取</span><b id="cache"></b></div><div class="metric"><span>模型输出</span><b id="out"></b></div><div class="metric"><span>累计用时</span><b id="minutes"></b></div></div>
+<p id="detail" class="detail" role="status" aria-live="polite"></p>
+<p class="disclosure">演示数据均为假设。切换分工方式，观察同一笔订单的用量和等待时间。</p>
+</section>
+<h3 id="按任务选工具">按任务选工具</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>当下的任务</th>
+<th>先选谁</th>
+<th>最可能改判的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一台电脑上把 1,000 分错单修回 900 分</td>
+<td><strong>Orca 单会话</strong>。已有获准入口、基线审查和本地工具可以复用</td>
+<td>只写代码和审 Git，已用 Claude Code 或 OpenCode，直接留在原执行器。Mac 上追 GitHub Checks、PR 与评论的团队优先保留 Conductor</td>
+</tr>
+<tr>
+<td>通勤时回一条权限请求，还要读 diff</td>
+<td><strong>先验 Orca 手机端</strong>。想把几台机器集中在同一个收件箱，再试 T3 Code 和 Mira</td>
+<td>Orca 移动端仍为测试版。已有 Conductor 的 Mac + iPhone 可先验证 iOS 遥控。只需直接连 SSH 终端则先看 Herdr App</td>
+</tr>
+<tr>
+<td>甲写完 API，乙必须以自己身份接着指挥</td>
+<td><strong>Mira 协作空间</strong>或已有的 <strong>Conductor Cloud</strong>。先做撤权与费用归属测试</td>
+<td><a href="https://mira.pro/help" target="_blank" rel="noopener noreferrer">Mira 帮助</a>明确中国大陆和澳门网络连接 Team spaces 受限。本地工作台和手机仍能用，平台模型还要单独过地区检查。受限时保留已获准的 Git 交接，不能用一台手机可连来证明团队可用</td>
+</tr>
+<tr>
+<td>关掉笔记本，回归还要跑</td>
+<td>已批准的常开主机优先。需要租机器再看 <strong>Paradev</strong>、Mira Cloud 或已有 Conductor Cloud</td>
+<td>必须在休眠前把执行放到在线环境。Mira 云空间有地区限制，Paradev 按内存时长扣，Conductor 需核实资格与报价</td>
+</tr>
+<tr>
+<td>十个终端调查，只有一路要写入</td>
+<td>Mac 看 <strong>cmux</strong>，已有 tmux 看 <strong>Agent Deck</strong>。需要面向任务的工作树与 PR 看 <strong>Jean</strong></td>
+<td>大量只读任务逐个复制检出会增加磁盘与切换成本。多名编辑者同步改代码则看 <strong>Zed</strong></td>
+</tr>
+<tr>
+<td>编辑、规格或平台生态优先</td>
+<td>GitHub 现有席位先看 Copilot。编辑与计划看 Grok Build，规格回归看 Kiro，跨本地和云看 Devin，OpenAI 单栈看桌面 Codex</td>
+<td>先判模型、组织策略和使用额度。Grok Build 新客 Plus 不含第三方模型。自维护看板再考虑 Vibe Kanban</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>为什么要看接手方式。</strong> 只考虑多会话隔离，容易漏掉 Mira 的协作价值，也容易把 Agent Deck 和 cmux 视作同一类选择。加入手机接手和换人追问后，T3 Code、Jean、Happy、Herdr 和 Agent Deck 都有独立用途。OpenCode 与 Zed 提供两种可少装一层软件的路径。Orca 优先适用于已获准的本地流程，Mac 云团队不必为迁移宣传换工具。费用部分补上同请求复算、首付与授权边界。</p>
+<h2 id="scope">候选清单与筛选依据</h2>
+<p>ADE 在本文指能围绕研发任务组织智能体、工作目录、验证、审查和交付的环境。先找与 Orca、Mira、Conductor 争同一工作流的产品，再加能直接完成其中一步、从而影响采购的替代品。主角色只计一次，跨层能力在场景中另列。开源项目按可核验发布与实际路径判断，未按星数或厂商效率口号排名。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>主角色</th>
+<th>保留对象</th>
+<th>进入这一层的理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理器 · 5</td>
+<td>Orca、Paradev、Vibe Kanban、T3 Code、Jean</td>
+<td>多任务需要单独的工作区、会话和变更审查。Orca 跨设备，Paradev 带云资源，后两款强化多机与 Git 工作流</td>
+</tr>
+<tr>
+<td>协作工作台 · 5</td>
+<td><strong>Mira</strong>、Conductor、Happy、桌面 Codex、Devin Desktop</td>
+<td>优先核对会话、工作区或任务能否跨人、跨设备延续。后两项也用作品牌内工作流对照，不默认可多人共用同一会话</td>
+</tr>
+<tr>
+<td>终端 · 3</td>
+<td>cmux、Agent Deck、Herdr</td>
+<td>比较标签与通知、tmux 会话编排、SSH 直连。Herdr App 和旧 TUI 分开核对</td>
+</tr>
+<tr>
+<td>编辑器与集成 · 4</td>
+<td>Grok Build、GitHub Copilot、Kiro、Zed</td>
+<td>分别从编辑计划、GitHub、规格、实时共同编辑进入。Copilot App 另有桌面能力</td>
+</tr>
+<tr>
+<td>执行器 · 2</td>
+<td>Claude Code、OpenCode</td>
+<td>已能直接编码、测试或从手机继续，用来判断何时可省去额外工作台</td>
+</tr>
+<tr>
+<td>排除 · 1</td>
+<td>Ona Cloud</td>
+<td><a href="https://ona.com/stories/ona-core-shutdown" target="_blank" rel="noopener noreferrer">官方关停通知</a>写明 2026-10-31 结束。历史移动看差异功能不构成今天可新选的同一云服务。原企业合同另议，未据此判定所有企业部署停用</td>
+</tr>
+</tbody>
+</table></div></figure><p>旧名 Mirasim、Cursor、Superset、Windsurf 和同一产品的 CLI、手机端不重复计数。纯聊天、只同步提示词、没有代码任务接手路径的工具不在范围内。清单是一次公开资料筛查，不能证明已穷尽市场。</p>
+<p><strong>怎样读证据。</strong> 表内肯定描述取自官方文档或发行说明，标为“实验”“受限”的能力需满足条件。“待核”代表没有足够材料。原帖只证明有人报告过这种体验。本文没有安装、试用、付费或发起产品内模型请求。动画与金额是合成算例。</p>
+<h2 id="case">同一张订单，四次选择</h2>
+<p>输入固定为合成 Python 仓库的同一个 SHA。API 漏传 percent，1,000 分的订单按九折应收 900 分。先保存失败复现，补 API 回归并跑全套。保持无折扣、零折扣、百分百折扣和越界异常。人看相同基线的 diff、测试日志与补丁 SHA，停在本地验收。下表比较走到这个出口的路径。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>任务</th>
+<th>Orca</th>
+<th>Mira</th>
+<th>Conductor</th>
+<th>可替代路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单会话修复</td>
+<td>固定起点建 worktree，Chat 或终端改 API，按起始引用审查</td>
+<td>勾 worktree、选基线和付款来源，同会话改完再看 Git</td>
+<td>Mac 开 workspace，Run 验证，Diff Viewer 留意见</td>
+<td>已有执行器加 Git 即可。要任务卡用 Vibe Kanban</td>
+</tr>
+<tr>
+<td>两路并行</td>
+<td>A 只改 API，B 只补测试，各自检出</td>
+<td>两个会话各选 worktree。只开分屏可能共享同一目录</td>
+<td>开两个 workspace。一个 workspace 里的两个聊天仍改同一组文件</td>
+<td>T3 Code、Jean 或 Paradev 分支隔离。端口、数据库、Git stash 和凭证另隔离</td>
+</tr>
+<tr>
+<td>本人离桌</td>
+<td><a href="https://orca.dev/docs/mobile" target="_blank" rel="noopener noreferrer">移动端 Beta</a>配对桌面或远程服务器，能看 diff、发消息、输入终端</td>
+<td><a href="https://mira.pro/docs/surfaces" target="_blank" rel="noopener noreferrer">iOS / Android</a>同账号连接已开启协作空间的在线主机，读取进度、答问题和权限请求。休眠就无法连接</td>
+<td><a href="https://www.conductor.build/docs/reference/remote-control" target="_blank" rel="noopener noreferrer">iOS 遥控</a>扫码配同账号 Mac，只遥控本地工作区，Mac 需开机且应用运行，企业数据隐私模式会禁用。0.105 及以前需开实验开关</td>
+<td>T3 Code 多机、Herdr App 走 SSH。长期离线要提前改用远端主机</td>
+</tr>
+<tr>
+<td>换乙审查并追问</td>
+<td>现有 Git 审核按 SHA 交接。<a href="https://github.com/stablyai/orca/releases/tag/v1.4.295" target="_blank" rel="noopener noreferrer">团队共享记录</a>可见，未核实本账号可否代发及对应席位</td>
+<td><a href="https://mira.pro/docs/team" target="_blank" rel="noopener noreferrer">成员文档</a>中创建者默认可发，授权协作者后可署名轮流发送。观察员不能驱动。也可让乙 Fork 一份另做</td>
+<td><a href="https://www.conductor.build/docs/cloud/collaboration" target="_blank" rel="noopener noreferrer">Multiplayer</a>在云组织内共享聊天、跟随或 Reassign，组织成员可打开链接。需查成员范围</td>
+<td>T3 访客只能提议，Happy 可作为团队备选。只要求共同编辑看 Zed，不需要让乙获得主机权限</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>一个容易误判的交接。</strong> 甲在火车上看见“允许执行测试吗”，手机回复后仍是甲的身份。乙接班时应能独立看见失败断言、确认待审 SHA 并提出补测。检查谁发出消息、用谁的模型、谁能撤权。只把手机扫码给乙，会连带给出主机能力，无法通过这项验收。</p>
+<h2 id="mira">Mira 的三笔账</h2>
+<p><strong>先看地区。</strong> <a href="https://mira.pro/docs/cloud-hosts" target="_blank" rel="noopener noreferrer">云空间文档</a>明确中国大陆和澳门网络不能用托管团队空间及平台 credits，香港支持。前两地可用本地桌面和手机配自有账号、密钥或本地模型，仍受上游和组织约束。<a href="https://mira.pro/docs/attach" target="_blank" rel="noopener noreferrer">自有主机协作</a>与托管服务分开看。帮助页对 Team spaces 用词更宽，自建多人跨网是否可用仍待验证。自有电脑需开启 Make it a collab space，账号或管理员也可能禁用此开关。没有确认地区、数据准入和账户授权前，不建议充值或把协作空间设为必需流程。</p>
+<h3 id="自带账号-平台积分和主机分别付给谁">自带账号、平台积分和主机分别付给谁</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>路线</th>
+<th>付费与有效期</th>
+<th>订单修复怎么记账</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本机 Free + 自有授权</td>
+<td>Mira 增量 $0。可用已登录的 Claude Code、Codex 等，或自有 API key。兼容入口可配置端点、模型、推理档和上下文，也可连 OpenCode、Ollama 等</td>
+<td>订阅占原额度，API 由提供商结算，本地推理占机器。Mira 不扣平台积分。能填端点不能证明某个获准网关能用。<a href="https://mira.pro/docs/models" target="_blank" rel="noopener noreferrer">模型接入</a> · <a href="https://mira.pro/docs/quickstart" target="_blank" rel="noopener noreferrer">快速开始</a></td>
+</tr>
+<tr>
+<td>本机 Free + 自购积分</td>
+<td>无需购买 Plus。$10 起购，面值 $1 换 1 credit，单次购买，普通个人积分到账起 6 个月，先到期先用</td>
+<td>选择 Personal credit 后按模型实际用量扣，保留调用级数据。未用完的余额、到期损失与本次用量分列。<a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://mira.pro/help" target="_blank" rel="noopener noreferrer">帮助</a></td>
+</tr>
+<tr>
+<td>Personal Plus</td>
+<td>$19 / 30 天，每期含 10 credits，可连最多 10 台自己的电脑。买包加赠 50%，每 30 天最多赠 500。赠码或 Plus 额外奖励从首次使用起 30 天有效</td>
+<td>只买 $10 包付 $10。若同期另买个人 Plus，首付 $29，按标价得到 10 本金、5 加赠、10 随计划额度。若同样只用 3.344，现金支出反而更高。不假设能叠加旧活动码。<a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">价格 FAQ</a></td>
+</tr>
+<tr>
+<td>自有主机的空间</td>
+<td>Free 含所有者共 3 人。Space Plus $19 / 空间 / 月含 6 人，加座 $6 / 月。与个人 Plus 可分开购买</td>
+<td>4 人同一个空间且使用原有授权，空间费 $19 合计。7 人需 $25。逐工作区权限另需满足系统条件，不能把个人 Plus 当作团队升级。<a href="https://mira.pro/docs/team" target="_blank" rel="noopener noreferrer">角色和权限</a></td>
+</tr>
+<tr>
+<td>Mira 托管云</td>
+<td>Basic $49 / 月起含 Plus 与 10 credits，2 核、4 GB、30 GB 盘。云加座 $30 / 月。Linux 新空间期满 7 天、Mac 3 天恢复窗口，超期清除</td>
+<td>用完内含额度再决定是否买包，不能重复加 $19 空间费。云费含主机，不能直接和本机软件月费比。<a href="https://mira.pro/help" target="_blank" rel="noopener noreferrer">云套餐</a></td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>结算与退款。</strong> <a href="https://mira.pro/help#refunds" target="_blank" rel="noopener noreferrer">官方帮助</a>列美元结账不再加税，实际税务与汇兑另核。卡可选按月续费，也可一次买 30 天，微信支付为一次性。手动支付一般 72 小时内申请，自动扣款一般 7 天内。买包需已用付费积分少于 5%，扣手续费和已用额度。个人 Plus 需未用内含积分且未产生加赠，和包一起买时 Plus 部分不退。已启动云空间另有赠额使用门槛和按日扣费。Space Plus 试用 7 天与到期宽限 7 天分别计算，均未计入常规报价。</p>
+<p><strong>团队最容易漏记的一笔。</strong> <a href="https://mira.pro/docs/team" target="_blank" rel="noopener noreferrer">成员文档</a>写明，空间积分开启时默认优先扣空间，份额耗尽或余额不足时可能转用成员个人积分。成员也可选管理员配置的 Agent/Model account。隐私指南概述不同来源不会自动切换，团队文档则具体说明了积分之间的回退。是否能禁用该回退仍需核实。每次查 <a href="https://mira.pro/docs/usage" target="_blank" rel="noopener noreferrer">Usage</a> 的 Paying with、实际 Credits charged、模型、effort、缓存和状态。看板 API 估值与发票不能相加。个人积分转入空间至少 50，保留到期日，不能转回，空间被清除也会损失余额。</p>
+<h3 id="5-倍能复算到哪一步">5 倍能复算到哪一步</h3>
+<p><a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">Mira 价格页</a>在 $10 档把 Cursor 和 OpenCode 并列。GPT‑6.2 Astra 标 10M 对 50M，Sol 标 40M 对 200M，均为限时。Opus 5.5 标 20M 对 40M，Fable 5.2 显示 12M 对 18M 却标 1.4 倍，整数展示本身就有舍入差异。<a href="https://mira.pro/models" target="_blank" rel="noopener noreferrer">模型价表</a>更新于 2026-12-31，倍率按典型智能体流量约 95% 缓存读估算。没有看到 GPT 折扣固定结束日。页面中另一个 Gemini 活动的截止时间不能套用。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>每百万 token 的费率</th>
+<th>Mira 积分，输入 / 缓存读 / 输出</th>
+<th>OpenCode Console 美元，同顺序</th>
+<th>可以确认的差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT‑6.2 Astra</td>
+<td>1.60 / 0.08 / 8</td>
+<td>8 / 0.40 / 40</td>
+<td>三项单价均为五分之一</td>
+</tr>
+<tr>
+<td>GPT‑6.2 Sol</td>
+<td>0.40 / 0.02 / 2</td>
+<td>2 / 0.10 / 10</td>
+<td>三项单价均为五分之一</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>固定同一批请求。</strong> 假设每次输入都未越长上下文线，合计未缓存输入 60k、缓存读 90k、输出 8k，不单计缓存写。Astra 在 Mira 扣 0.06 × 1.6 + 0.09 × 0.08 + 0.008 × 8 = <strong>0.1672 credit</strong>。按 <a href="https://opencode.ai/docs/console/models/" target="_blank" rel="noopener noreferrer">OpenCode 官方价表</a>为 <strong>$0.836</strong>。两个入口都处理 158k token。此例缓存读仅占输入的 60%，三项价格恰好同比，所以相对单价仍差 5 倍，$10 所能买的绝对数量却只有约 9.45M 对 1.89M。模型用量、完成质量、重试次数都没有因价格变化自动改善。</p>
+<ul>
+<li>每月 20 次都一次验收通过，Mira 消耗 3.344 credits，买最小包实付 $10，余 6.656。按消耗计每单 0.1672，按首笔现金分摊每单 $0.50。自有授权路线同样执行时 Mira 收 $0，仍需核对提供方账单。</li>
+<li><a href="https://opencode.ai/docs/console/billing/" target="_blank" rel="noopener noreferrer">OpenCode 充值</a>另收 4.6% + $0.31，例如买 $50 余额实付 $52.61。比较同面值额度与比较银行卡实扣有差异。Grok Build 新客 Plus 不提供第三方模型，Premium 才可从预存按 API 价扣。未找到覆盖所有旧 Cursor、现有订阅、缓存写与团队加价的统一五倍基准。<a href="https://docs.grok.com/build/agents-window/models-and-pricing" target="_blank" rel="noopener noreferrer">模型权益</a></li>
+<li>Mira 的 OpenAI 模型单次输入含缓存<strong>超过 272K</strong>时，该次输入和缓存读费率乘 2，输出乘 1.5。按调用判定，不能拿全月累计判断。缓存写未逐项列价，需取实际账。订阅、赠包、地区不支持、有效期内用不完都会改变现金结论。</li>
+</ul>
+<h3 id="从-conductor-迁移前先查三件事">从 Conductor 迁移前先查三件事</h3>
+<ol>
+<li><strong>聊天能否原地继续。</strong> <a href="https://mira.pro/conductor" target="_blank" rel="noopener noreferrer">宣传对照页</a>说一键导入，<a href="https://mira.pro/docs/migrate-from-conductor" target="_blank" rel="noopener noreferrer">迁移手册</a>限定在 Mac 仍在盘的工作树。云工作区先 Transfer to local。读取时保留未提交改动，Claude Code 历史可续。Codex 用本人原账号可原地续，换 key 或使用 Mira 积分会续一份副本。Cursor 聊天、检查点、diff 评论和 Conductor 设置不带走，运行与归档脚本不会自动执行。保留旧目录并核对基线、未提交差异和评论。</li>
+<li><strong>乙能看见哪些东西。</strong> 默认空间成员可读会话，协作者可用终端。启用逐工作区权限需云或 Plus 的 Mac / 合规配置的 Linux，Linux 另有权限和依赖条件。Windows 不支持该工作区沙箱。分享链接可能暴露路径或日志。观察员、邀请和撤权要分别验证，不能只看成员人数。<a href="https://mira.pro/docs/team" target="_blank" rel="noopener noreferrer">权限文档</a></li>
+<li><strong>模型请求走哪条路。</strong> <a href="https://mira.pro/docs/privacy" target="_blank" rel="noopener noreferrer">隐私指南</a>说本地自有账号、密钥直达所选提供方，本地模型可留机，项目和对话可能是磁盘明文。默认本地用量记录含元数据，分析统计另有开关。手机端加密中继与平台模型中继是两条路径。按<a href="https://mira.pro/privacy-policy/previous" target="_blank" rel="noopener noreferrer">当前有效政策</a>，使用平台积分时，Mira 或模型方可能用中继输入输出改进服务，可申请排除或删除。云空间还涉及托管处理。<a href="https://mira.pro/privacy-policy" target="_blank" rel="noopener noreferrer">新版政策</a>到北京时间 2027-01-30 16:00 才生效。敏感仓库先核准提供方、终端权限、远程通道及保留策略。</li>
+</ol>
+<h2 id="new">新增候选能替代哪一步</h2>
+<p>下表按使用场景补充八款产品。版本日期按所链接的发行记录，用户评论保留原帖日期。每行最后一栏说明哪种情况会让优先级下降。未找到同版本正面个案的产品只列报告者的问题，不把厂商演示算独立好评。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>产品与官方版本</th>
+<th>费用与同一订单的做法</th>
+<th>手机、换人与反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mira</strong> · <a href="https://mira.pro/changelog" target="_blank" rel="noopener noreferrer">0.1.4，2027-01-01</a></td>
+<td><a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">自带账号 $0</a>，Mac、Windows、Linux。选工作树，指定付款来源，在 <a href="https://mira.pro/docs/workspace" target="_blank" rel="noopener noreferrer">Git 面板</a>审 API 补丁</td>
+<td>手机继续、空间可换人。2026-12-12，一位用户说“切换起来比较丝滑，工作树也清晰”。12-13，另一位用户认可手机下指令，也遇到多代理分派困惑和共享额度 429（shared_quota_unavailable）。<a href="https://linux.do/t/topic/3347985" target="_blank" rel="noopener noreferrer">同帖第 2、4、6 楼</a></td>
+</tr>
+<tr>
+<td><strong>T3 Code</strong> · <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.18" target="_blank" rel="noopener noreferrer">v0.1.18，2026-12-26</a></td>
+<td><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener noreferrer">免费开源，自带订阅或密钥</a>。同一个界面选主机和代理，分支验证，看 <a href="https://t3.codes/docs/source-control" target="_blank" rel="noopener noreferrer">Git 与 PR 差异</a></td>
+<td><a href="https://t3.codes/docs/remote-access" target="_blank" rel="noopener noreferrer">Connect 免费连 3 台主机</a>，移动设备与浏览器不占数。实验访客链接 24 小时、单浏览器，能看推理和命令输出，不能批权限，提议由会话所有者确认后发送。<a href="https://www.macstories.net/roundups/my-favorite-iphone-duo-productivity-apps-vol-1/" target="_blank" rel="noopener noreferrer">2026-11-06 独立体验</a>称其为多代理同屏的“my favorite app”，<a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">10-22 试用原文</a>遇到配置目录分流问题。<a href="https://github.com/pingdotgg/t3code/issues/71029" target="_blank" rel="noopener noreferrer">2027-01-01 #71029</a> 另报空闲的后台预览标签在使用者看到前被关闭，未核实复现</td>
+</tr>
+<tr>
+<td><strong>Jean</strong> · <a href="https://github.com/coollabsio/jean/releases/tag/v1.1.6" target="_blank" rel="noopener noreferrer">v1.1.6，2026-12-17</a></td>
+<td><a href="https://jean.build/" target="_blank" rel="noopener noreferrer">三桌面平台，免费，自备授权</a>。从 Issue 或 PR 开独立 worktree，跑回归、看 diff，适合需要替代 Mac 单平台限制的团队</td>
+<td>自托管 Web Access 可回问题，官网 FAQ 将 iOS 标为 TestFlight，分发状态待核。同一会话跨人权限待核。<a href="https://github.com/coollabsio/jean/issues/1044" target="_blank" rel="noopener noreferrer">2026-12-19 #1044</a>报告 OpenCode 待答问题显示 Working，已关闭</td>
+</tr>
+<tr>
+<td><strong>Happy</strong> · <a href="https://github.com/slopus/happy-desktop/releases/tag/v2026.12.7" target="_blank" rel="noopener noreferrer">Desktop v2026.12.7，2026-12-30</a></td>
+<td><a href="https://happy.engineering/" target="_blank" rel="noopener noreferrer">官网标免费开源、自带订阅</a>。将修复和验证分成任务，跟进成员活动，再审 Git。团队托管、推理和权限上限待核</td>
+<td><a href="https://happy.engineering/mobile-app/" target="_blank" rel="noopener noreferrer">iOS / Android</a>可续在线电脑上的会话。能看任务未能证明乙可在原会话安全续写。<a href="https://github.com/slopus/happy-desktop/issues/249" target="_blank" rel="noopener noreferrer">2026-12-30 #249</a>提出在同一工作树另开干净聊天的需求。此为需求记录，未证实现版缺失</td>
+</tr>
+<tr>
+<td><strong>Herdr App</strong> · <a href="https://herdr.dev/" target="_blank" rel="noopener noreferrer">桌面、手机</a>，<a href="https://github.com/herdrdev/herdr/releases/tag/v0.9.5" target="_blank" rel="noopener noreferrer">TUI v0.9.5，2026-10-14</a></td>
+<td>免费开源，执行器另计。App 自带 herdr-core，直接在原终端复跑红绿用例，差异用 Git。App 独立稳定版号未核</td>
+<td><a href="https://herdr.dev/mobile/" target="_blank" rel="noopener noreferrer">手机经 SSH 直连</a>，明确不支持旧 TUI。适合只想连主机的人，不据此确认团队权限。<a href="https://github.com/herdrdev/herdr-app/issues/2223" target="_blank" rel="noopener noreferrer">2026-12-29 #2223</a>报告 Android 接 Windows 11 OpenSSH 约停 30 秒</td>
+</tr>
+<tr>
+<td><strong>Agent Deck</strong> · <a href="https://github.com/asheshgoplani/agent-deck/releases/tag/v1.16.48" target="_blank" rel="noopener noreferrer">v1.16.48，2026-12-25</a></td>
+<td><a href="https://github.com/asheshgoplani/agent-deck" target="_blank" rel="noopener noreferrer">MIT 研究预览</a>，自托管软件按 $0 估，另计代理及机器。各开 tmux 会话，拆工作树，原终端验差异</td>
+<td>可用 SSH 管理远端，Web UI 有手机布局，需自行保护访问。原生 App、实名轮流发言待核。<a href="https://github.com/asheshgoplani/agent-deck/issues/3880" target="_blank" rel="noopener noreferrer">2027-01-01 #3880</a>报告二号 Docker 沙箱覆盖一号的 Codex 运行状态，启第二路前先查共享目录</td>
+</tr>
+<tr>
+<td><strong>OpenCode</strong> · <a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" target="_blank" rel="noopener noreferrer">v2.7.0，2026-12-29</a></td>
+<td><a href="https://opencode.ai/" target="_blank" rel="noopener noreferrer">可从免费模型或自带提供方开始</a>，Console 另按量计。在手工固定的工作树跑测试和 Git，不额外引入管理器</td>
+<td><a href="https://opencode.ai/mobile" target="_blank" rel="noopener noreferrer">手机</a>可续本机任务，跨品牌编排另评。<a href="https://github.com/anomalyco/opencode/issues/78037" target="_blank" rel="noopener noreferrer">2027-01-01 #78037</a>报告原生端多窗口置顶状态不一致，未证实影响模型上下文</td>
+</tr>
+<tr>
+<td><strong>Zed</strong> · <a href="https://github.com/zed-industries/zed/releases/tag/v1.33.0" target="_blank" rel="noopener noreferrer">v1.33.0，2026-12-16</a></td>
+<td><a href="https://zed.dev/pricing" target="_blank" rel="noopener noreferrer">Personal $0、Pro $10 含 $5 用量、Business $30 / 席 / 月</a>。自带密钥或外部代理另结，甲乙同步检查 API 传参与边界</td>
+<td>适合共同编辑，未核实手机接管原 agent。<a href="https://github.com/zed-industries/zed/issues/68650" target="_blank" rel="noopener noreferrer">2026-12-31 #68650</a>报告 Windows SSH 远程项目中代理终端返回目录错误</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>额外风险样本。</strong> <a href="https://linux.do/t/topic/2726162" target="_blank" rel="noopener noreferrer">2026-08-09 的 Mirasim 用户</a>报告卸载且手工删除本地目录后发现 skills 丢失。无法把手工删除与应用操作独立归因，也不能外推至 0.1.4。迁移评估应在合成目录核对软链接、备份和回退。12 月帖子中关于模型身份的猜测没有可验证回执，不采作结论。</p>
+<h2 id="compare">11 款产品的版本与费用</h2>
+<p>下表月日均指 2026 年。优先看官方标为稳定的版本。渠道相互冲突时并列记录，提交、预览包与 CLI 版本不当作桌面已发布版本。价格与账单条件再见下文。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>产品与类别</th>
+<th>平台、执行器与账号</th>
+<th>并行、隔离和审查</th>
+<th>费用可见性、限制与来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Orca · 管理器</strong> <a href="https://github.com/stablyai/orca/releases/tag/v1.4.329" target="_blank" rel="noopener noreferrer">v1.4.329，12-31</a></td>
+<td>Stably AI 的 <code>stablyai/orca</code>。macOS、Windows、Linux。安装的 Claude Code、Codex、Gemini CLI 等用各自授权。结构化 Chat 与终端支持面有区别，可走 SSH</td>
+<td>每任务 Git worktree，可并行、编排与交接。内置浏览器、以起始引用为基准的 diff、行级反馈、提交与 PR</td>
+<td>开源、桌面免费下载，支持部分提供商用量和账号切换。团队套餐与托管资源另询。<a href="https://orca.dev/enterprise" target="_blank" rel="noopener noreferrer">企业入口</a> <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">公开身份</a> · <a href="https://orca.dev/docs" target="_blank" rel="noopener noreferrer">文档</a> · <a href="https://orca.dev/docs/install" target="_blank" rel="noopener noreferrer">安装</a></td>
+</tr>
+<tr>
+<td><strong>Conductor · 协作工作台</strong> <a href="https://www.conductor.build/changelog" target="_blank" rel="noopener noreferrer">12-21 条目含 0.107.2 说明</a></td>
+<td>Mac 桌面，支持 Claude Code、Codex、Cursor、OpenCode、Muse Code、Antigravity。Claude 可复用本机认证，其他按 harness 配置，Cursor 入口文档要求 key</td>
+<td>本地 worktree，每分支独立命令、聊天和运行环境。Diff Viewer 行级评论、Review、Checks 和 PR。可走 cloud，购买条件需核实</td>
+<td>本地 Usage 有按模型、工作区和日期的 token/估算成本。2026-11-04 宣布加入 Meta 并拟关闭，11-13 确认继续，12 月仍有更新。<a href="https://www.conductor.build/pricing" target="_blank" rel="noopener noreferrer">定价入口</a>跳到产品内容，缺可核价目。团队计划仍标邀请制，FAQ 的移动端“即将推出”与独立说明不一致，以遥控文档限定使用条件。产品页的更新区展示 0.107.1，更新日志含后续修订。Cloud FAQ 列 Pro/Teams/Enterprise 门槛，称当前暂无独立云计算加收，后续拟按用量收费。12-04 公告本地可免费用 Muse Ember 1.1。 <a href="https://www.conductor.build/docs/faq" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://www.conductor.build/docs/concepts/workflow" target="_blank" rel="noopener noreferrer">工作流</a> · <a href="https://www.conductor.build/changelog/0.94.2-conductor-is-back" target="_blank" rel="noopener noreferrer">继续运营</a> · <a href="https://www.conductor.build/docs/cloud/faq" target="_blank" rel="noopener noreferrer">Cloud FAQ</a> · <a href="https://www.conductor.build/changelog/page/2" target="_blank" rel="noopener noreferrer">计量</a> · <a href="https://www.conductor.build/changelog/0.104.0-free-muse-ember-1-1-through-conductor" target="_blank" rel="noopener noreferrer">Muse</a></td>
+</tr>
+<tr>
+<td><strong>Paradev（原 Superset） · 管理器</strong> <a href="https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.2.0" target="_blank" rel="noopener noreferrer">Desktop 2.2.0，12-29</a></td>
+<td>Mac 正式，Linux x64 实验包，Windows 未支持。可用现有 Claude Code、Codex、OpenCode 等 CLI，另有 Managed agent account 路径</td>
+<td>每工作区分支、worktree、终端，可配置环境。Diff/PR，完整 PR 路径需 GitHub CLI。可云端或自有远程</td>
+<td>本地单人免费。Pro $20 月付，含 320 GB·h。按机器内存×运行时长扣，<a href="https://docs.paradev.com/remote-access" target="_blank" rel="noopener noreferrer">手机和远程</a>需 Pro。iPhone / iPad 要系统 26 以上，Android 已上架。可授权他人访问主机，先查文件和终端暴露范围。CLI 调用看下层账。托管路由核对数据路径和账单。 <a href="https://paradev.com/blog/superset-is-now-paradev" target="_blank" rel="noopener noreferrer">更名</a> · <a href="https://docs.paradev.com/install" target="_blank" rel="noopener noreferrer">安装</a> · <a href="https://github.com/ParadevAI/Paradev/releases" target="_blank" rel="noopener noreferrer">发行</a> · <a href="https://paradev.com/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td><strong>cmux · 终端</strong></td>
+<td>manaflow-ai/cmux，官网 FAQ 要求 Apple Silicon、macOS 14+，下载区另列 Intel 与 Universal，旧机适配待核，可 SSH 到 Mac/Linux。任意终端代理，可用兼容 ACP 的聊天</td>
+<td>垂直标签、通知和多会话。按需单建或开带 worktree 的工作区，验收可用 Git/外部编辑器，ACP 聊天有 diff。面向终端的用户切换成本低</td>
+<td>本地自带登录/密钥无额外 cmux 模型费，cmux 托管模型与机器另计。<a href="https://cmux.com/pricing" target="_blank" rel="noopener noreferrer">价表</a>本地 $0，Plus $15、Pro $50 含 iOS、Max $200 / 月。12-16 有 2.0.0 标签，<a href="https://cmux.com/changelog" target="_blank" rel="noopener noreferrer">更新日志</a>仍指向 0.65.2.2，安装渠道待核。 <a href="https://cmux.com/" target="_blank" rel="noopener noreferrer">官网</a> · <a href="https://github.com/manaflow-ai/cmux/releases/tag/v2.0.0" target="_blank" rel="noopener noreferrer">发行</a></td>
+</tr>
+<tr>
+<td><strong>Vibe Kanban · 本地看板管理器</strong></td>
+<td>BloopAI/vibe-kanban，浏览器操作，本机用对应发行包，支持 macOS、Windows、Linux 的安装条件以发行资产为准。先用自己的 Claude Code、Codex、OpenCode 等鉴权</td>
+<td>为任务开本地 worktree、并行分配、终端、diff、预览。托管登录、组织、云项目和中继已移除，选配自托管</td>
+<td>开源本地版，按执行器计量。2026-04 公司停止运营，11 月 v0.1.47 发布修复并移除托管云功能。<a href="https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.48.1796459290" target="_blank" rel="noopener noreferrer">12-05 v0.1.48</a>又修复本地安全问题。应在公共样本确认版本、身份隔离和长 diff 后再选。 <a href="https://github.com/BloopAI/vibe-kanban" target="_blank" rel="noopener noreferrer">仓库</a> · <a href="https://www.vibekanban.com/blog/shutdown" target="_blank" rel="noopener noreferrer">关停公告</a> · <a href="https://github.com/BloopAI/vibe-kanban/releases/tag/v0.1.47.1795936102" target="_blank" rel="noopener noreferrer">v0.1.47</a></td>
+</tr>
+<tr>
+<td><strong>桌面 Codex · 协作工作台</strong> <a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener noreferrer">12-10 可见 26.1209，桌面最新版待核</a></td>
+<td>当前入口为 ChatGPT 桌面内 Codex，Mac/Windows。官方 8 月记录 Linux 预览，功能可能少于正式平台。以 ChatGPT 登录路线为准。API Key 独立计费，官方明确列 CLI、SDK、IDE，云功能不可用</td>
+<td>Local / Worktree / Cloud 三种环境。开并行线程、跑命令、在桌面审查改动，关联 Git 提交或 PR。<a href="https://learn.chatgpt.com/docs/remote-connections" target="_blank" rel="noopener noreferrer">iOS 续接</a>要同账号、同空间、在线主机和管理员许可</td>
+<td>Settings → Usage 看额度，计划内用量与充值、API Key 不同口径。云任务可能消耗更多计划用量。 <a href="https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app" target="_blank" rel="noopener noreferrer">桌面迁移</a> · <a href="https://learn.chatgpt.com/docs/whats-new.md" target="_blank" rel="noopener noreferrer">Linux 预览</a> · <a href="https://learn.chatgpt.com/docs/environments/modes" target="_blank" rel="noopener noreferrer">环境</a> · <a href="https://learn.chatgpt.com/docs/environments/git-worktrees" target="_blank" rel="noopener noreferrer">Worktrees</a> · <a href="https://developers.openai.com/codex/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td><strong>Claude Code · 执行器</strong> <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener noreferrer">v2.1.358，12-24</a></td>
+<td>macOS、Windows（原生/WSL 视安装条件）、Linux，终端可嵌入管理器。Claude 订阅、Anthropic API 或 Bedrock、Vertex 等获准后端，能力按后端区分</td>
+<td>单会话、子智能体、实验性 Agent Teams。可指定 worktree 或局部隔离的子智能体。Teams 是否隔离依配置，给写入者分配不同文件。<a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener noreferrer">Remote Control</a>可本人续接，要求合格订阅，API key 不支持，组织须获准</td>
+<td><code>/usage</code> 中 API token、订阅窗口和估算价分开读。Teams 每队员独立上下文和通信，通常贵于单会话。 <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">设置</a> · <a href="https://code.claude.com/docs/en/feature-availability" target="_blank" rel="noopener noreferrer">平台矩阵</a> · <a href="https://code.claude.com/docs/en/agent-teams" target="_blank" rel="noopener noreferrer">Teams</a> · <a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener noreferrer">Worktree</a> · <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">用量</a></td>
+</tr>
+<tr>
+<td><strong>Grok Build（原 Cursor） · 编辑器</strong> <a href="https://grok.com/product/build/changelog" target="_blank" rel="noopener noreferrer">12-29 日志列 2.0.31</a>，与 IDE 3.x 分列</td>
+<td>Mac、Windows、Linux，登录 Grok Build。新版 TUI 可通过 ACP、脚本和外部管理器。Plus 固定 medium 且关闭 Fast，与 Grok 共用每周额度</td>
+<td>Agents Window、IDE 内审差异、本地 worktree 或云 agent。用已知版本先核验多仓变更与 Plan 到新 agent 的路径</td>
+<td>旧 Cursor Pro $20 不能当新客价。新账户 Plus $8 只含第一方模型的每周额度，Premium $30 档起有云能力、第三方模型按 API 价从预存扣。看计量面板。 <a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer">更名</a> · <a href="https://docs.grok.com/build/agents-window/help/getting-started/install" target="_blank" rel="noopener noreferrer">安装</a> · <a href="https://docs.grok.com/build/agents-window/agent/agents-window" target="_blank" rel="noopener noreferrer">工作台</a> · <a href="https://grok.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">新旧价</a></td>
+</tr>
+<tr>
+<td><strong>Devin Desktop（原 Windsurf） · 协作工作台</strong> <a href="https://docs.devin.ai/desktop/changelog" target="_blank" rel="noopener noreferrer">v3.18.13，12-25</a></td>
+<td>macOS、Windows、Linux。Devin Local 与 Devin Cloud。官方发布支持 ACP 的第三方执行器，接入时核对各自凭证和权限</td>
+<td>Agent Command Center 可看本地和云会话。Devin Local worktree、逐文件差异、合回当前工作区。云端用独立 VM，跨表面套餐权益要看账号</td>
+<td>Pro $20，配额按账户核实，超出按需 credits。Teams $80 / 月覆盖至多 100 人，共享按需 credits，支持多人会话。Devin Cloud 与 Desktop 能力及资源需分别核对。 <a href="https://devin.ai/blog/windsurf-is-now-devin-desktop" target="_blank" rel="noopener noreferrer">更名与 ACP</a> · <a href="https://docs.devin.ai/desktop/devin-desktop-faq" target="_blank" rel="noopener noreferrer">FAQ</a> · <a href="https://docs.devin.ai/desktop/devin-local/overview" target="_blank" rel="noopener noreferrer">Worktree</a> · <a href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td><strong>GitHub Copilot · 编辑器集成</strong> <a href="https://github.com/github/app/releases/tag/v1.8.0" target="_blank" rel="noopener noreferrer">App v1.8.0，12-15</a></td>
+<td>VS Code 与 GitHub Copilot App 均支持 macOS、Windows、Linux，另有 CLI。GitHub 登录，组织策略控制。第三方代理渠道的套餐和预览权限按表面区分</td>
+<td>App 有本地 worktree 和云沙箱。VS Code Agents Window/CLI 也可用隔离会话，编辑器内的 worktree 特性仍有实验项。GitHub 分支、PR review 和 CI 集成强</td>
+<td>Pro $10、Pro+ $39、Max $100，AI Credits 随模型和用量消耗。云沙箱 vCPU、内存与快照独立，PR/Actions 等渠道还需看所用入口。 <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/github-copilot-app" target="_blank" rel="noopener noreferrer">App</a> · <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions" target="_blank" rel="noopener noreferrer">会话</a> · <a href="https://code.visualstudio.com/docs/agents/guides/parallel-agent-tasks" target="_blank" rel="noopener noreferrer">VS Code</a> · <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">计价</a> · <a href="https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes" target="_blank" rel="noopener noreferrer">沙箱账单</a></td>
+</tr>
+<tr>
+<td><strong>Kiro · 规格驱动编辑器</strong> <a href="https://kiro.dev/changelog/ide/1-7-76/" target="_blank" rel="noopener noreferrer">IDE 1.7.76，12-22</a></td>
+<td>macOS、Windows、Linux，另有扩展、CLI、Web。<a href="https://kiro.dev/docs/mobile/" target="_blank" rel="noopener noreferrer">手机</a>接入云会话，iPhone 分登录渠道。Kiro 账户渠道含 AWS Builder ID、社交登录等，模型档位与地区有关。Kiro 可经 ACP 接入支持客户端</td>
+<td>Bugfix Spec 将现象、期望和不变行为写成文档。依任务图并行。并行 spec 不推定每个子任务自动分配一个本地 worktree，Workflows 可用 worktree，必要时显式建独立检出或 cloud sandbox</td>
+<td>Pro $20、1,000 credits，付费档加量 $0.04/credit。云会话文档说套餐内含云算力，无独立 compute 费。 <a href="https://kiro.dev/docs/getting-started/installation/" target="_blank" rel="noopener noreferrer">系统</a> · <a href="https://kiro.dev/docs/specs.md" target="_blank" rel="noopener noreferrer">Specs</a> · <a href="https://kiro.dev/docs/workflows/" target="_blank" rel="noopener noreferrer">Workflows</a> · <a href="https://kiro.dev/docs/cloud-sessions/" target="_blank" rel="noopener noreferrer">云</a> · <a href="https://kiro.dev/pricing/" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+</tbody>
+</table></div></figure><h3 id="手机续接和团队交接还有哪些限制">手机续接和团队交接还有哪些限制</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>入口</th>
+<th>本人离桌能继续哪一步</th>
+<th>换人时还要确认什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cmux / Vibe Kanban</td>
+<td>cmux Pro 列有 iOS，具体主机接管范围待核。Vibe Kanban 新版本移除了旧托管中继，不沿用历史手机教程</td>
+<td>前者的团队账单不能证明原会话可转交。后者需自管访问和身份，默认按 Git 交接</td>
+</tr>
+<tr>
+<td>桌面 Codex / Claude Code</td>
+<td>具备资格时可从手机继续在线主机的会话。使用 API key 或企业策略受限时不默认能连接</td>
+<td>本人手机承接的是原主机上下文，交给另一名开发者时先转交提交与测试报告</td>
+</tr>
+<tr>
+<td>Grok Build / Devin</td>
+<td>Grok Build <a href="https://grok.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">计费说明</a>涉及 iOS，但同一本地工作树的续接未核。Devin Local 转 Cloud 后要重新核对执行环境，不能假定本机会话已同步</td>
+<td>Devin Teams 有多人会话，单人 Pro 不自动取得团队共享能力。Grok Build 的 Teams 权益和第三方路由加价需另核</td>
+</tr>
+<tr>
+<td>GitHub Copilot / Kiro</td>
+<td><a href="https://docs.github.com/en/copilot/get-started/whats-changing-with-copilot-in-the-cloud" target="_blank" rel="noopener noreferrer">GitHub Mobile 的云会话</a>有独立策略。Kiro Mobile 延续 Web 云沙箱，均不据此声称能接管本地终端</td>
+<td>以 PR、CI、规格及账号权限交接，另测能否以乙的身份继续同一轮会话</td>
+</tr>
+</tbody>
+</table></div></figure><h2 id="voices">11 款产品的用户原帖与反例</h2>
+<p>日期取原帖或平台时间。遇到更名或重大版本更新，按作者当时的产品入口理解，现版状态需复核。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>产品</th>
+<th>看重什么</th>
+<th>碰到的问题或证据缺口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orca</td>
+<td>2026-12-16，一名 HN 用户自称日用数月，觉得流畅，原话是“rather polished and fast”。<a href="https://news.ycombinator.com/item?id=50922018" target="_blank" rel="noopener noreferrer">原评论</a></td>
+<td><a href="https://github.com/stablyai/orca/issues/102390" target="_blank" rel="noopener noreferrer">2027-01-01 移动端 #102390</a>报告取消拖动后首次点选无效，已关闭。2026-10-22，一名独立作者试用 Orca、T3 Code、Superset。欣赏 Orca 历史会话，但近十个研究会话以 worktree 为中心，额外占空间且显复杂，最终用 cmux。 <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">原文</a></td>
+</tr>
+<tr>
+<td>Conductor</td>
+<td>2026-06-09，一位开发者分享用 Conductor 和按分支配置的 Docker Compose 隔离，原文称能推进“6-10 coding agents simultaneously”。 <a href="https://www.linkedin.com/posts/oshricohen_i-finally-unblocked-the-ability-to-run-6-activity-7470145939781865472-2A7X" target="_blank" rel="noopener noreferrer">作者原帖</a></td>
+<td>同一环境每 worktree 约 4 GB，归因于应用、API、数据库、队列和 worker 的整套副本。值随项目变化。这是并行环境成本个案。加入 Meta 前的记录。 <a href="https://www.linkedin.com/posts/oshricohen_i-finally-unblocked-the-ability-to-run-6-activity-7470145939781865472-2A7X" target="_blank" rel="noopener noreferrer">作者原帖</a></td>
+</tr>
+<tr>
+<td>Paradev</td>
+<td>2026-05-22，一名用户用 Superset 从终端标签迁移到多仓 worktree，称“built exactly around my workflow”，更容易恢复几十个挂起会话。40–50 是保留的会话量，作者澄清没有这么多模型同时在跑。 <a href="https://news.ycombinator.com/item?id=48237253" target="_blank" rel="noopener noreferrer">HN 原评论</a></td>
+<td>2026-05-22，另一位用户遇到卡住、终端渲染异常和导入问题，迁往 Zellij。2026-10-22 的独立试用还报告滚动不顺。<a href="https://github.com/ParadevAI/Paradev/issues/11777" target="_blank" rel="noopener noreferrer">2026-12-31 新品牌下的 #11777</a>仍有用户希望在一个面板追踪多代理阻塞状态，属于需求反馈。 <a href="https://news.ycombinator.com/item?id=48237990" target="_blank" rel="noopener noreferrer">HN 原评论</a> · <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">独立试用</a></td>
+</tr>
+<tr>
+<td>cmux</td>
+<td>2026-10-22，个人试用者用 v0.65.0 组织近十个 Claude Code 会话，喜欢竖置分组、按需 worktree，仍保留 tmux。 <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">原文</a></td>
+<td>2026-03-17，一名用户因“high memory and CPU usage”等问题回退 Ghostty。10 月作者也提到未读标识和等待状态易混淆。尚无同口径 2.x 复测。 <a href="https://news.ycombinator.com/item?id=47417143" target="_blank" rel="noopener noreferrer">HN 原评论</a> · <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">原文</a></td>
+</tr>
+<tr>
+<td>Vibe Kanban</td>
+<td>2026-06-02，一名用户用浏览器平行运行多个 OpenCode，认为覆盖其主要工作流，原文称“browser based Opencode-orchestrator”。 <a href="https://github.com/BloopAI/vibe-kanban/discussions/3424" target="_blank" rel="noopener noreferrer">讨论原帖</a></td>
+<td>同作者报告子代理卡住、队列异常、长 diff 卡顿。12 月安全发行没有证明这些现象都已解决。 <a href="https://github.com/BloopAI/vibe-kanban/discussions/3424" target="_blank" rel="noopener noreferrer">讨论原帖</a></td>
+</tr>
+<tr>
+<td>桌面 Codex</td>
+<td>2026-06-23，一名开发者记录个人网站迭代，称“Codex feels more like managing work”。工作区能串起改代码、build、浏览器与移动视图反馈。12 月更新标注入口变化。OpenAI 员工 也偏好线程、diff 与 worktree 的集中体验，存在利益关联。 <a href="https://ericbwong.com/blog/claude-code-vs-codex-desktop-apps/" target="_blank" rel="noopener noreferrer">独立个案</a> · <a href="https://mldangelo.com/writing/why-i-mostly-switched-from-claude-code-to-codex-desktop-app/" target="_blank" rel="noopener noreferrer">从业者自述</a></td>
+<td>2026-12-18，macOS 版 26.1212.42035 用户报告从 develop 开 worktree 后面板疑似与 main 比较，未改即出现大量差异。验收应独立核对基线。 <a href="https://github.com/openai/codex/issues/69063" target="_blank" rel="noopener noreferrer">原 issue</a></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>2026-03-12，一位作者分享 Agent Teams 处理带数项要求的任务，多数团队执行“took less than 15 minutes”，并认为自己多数工作用子代理已够用。无对照组。 <a href="https://heeki.substack.com/p/collaborating-with-agents-teams-in" target="_blank" rel="noopener noreferrer">原文</a></td>
+<td>2026-04-14，5–8 个队员的实验 Teams 用户报告空闲通知和重复指令触发 lead 空转。历史 issue 已关闭，数字只代表报告者条件。 <a href="https://github.com/anthropics/claude-code/issues/47930" target="_blank" rel="noopener noreferrer">原 issue</a></td>
+</tr>
+<tr>
+<td>Grok Build</td>
+<td>2026-06-16，HN 用户在工作场景长时间用旧 Cursor，称“Plan Mode is really solid”，也有近似不限量的授权，费用体验不可类比。 <a href="https://news.ycombinator.com/item?id=48559714" target="_blank" rel="noopener noreferrer">HN 原评论</a></td>
+<td>2026-12-22，用户报告新 Agents Window 丢失从计划选子项交给新 agent 的操作。另一帖报告 Remote-SSH 3.35.11 多仓 diff 下拉失效。同日，论坛回复者在两帖分别称修复已合并、菜单计划回归 3.37。未核实稳定包和复测，不列为持续故障。 <a href="https://forum.cursor.com/t/regression-build-in-new-agent-missing-from-plan-mode-after-grok-build-migration/181208" target="_blank" rel="noopener noreferrer">计划回归</a> · <a href="https://forum.cursor.com/t/grok-build-regression-changes-tab-lost-multi-repo-dropdown-and-shows-initialize-repository-remote-ssh/181211" target="_blank" rel="noopener noreferrer">SSH 回归</a></td>
+</tr>
+<tr>
+<td>Devin Desktop</td>
+<td>2026-06-04，一位旧 Windsurf 用户试迁移，喜欢首次打开时有“an option to migrate from Windsurf”，可以延续已有环境。属于改名初期独立试用。 <a href="https://dev.to/botoom/from-windsurf-to-devin-desktop-my-first-impressions-after-migrating-1hdb" target="_blank" rel="noopener noreferrer">原文</a></td>
+<td>2026-12-05，Winget 维护者报告新旧包身份重复，说明迁移包管理有摩擦。本次没有核实新版本地 worktree 审查的另一条独立负面原帖。 <a href="https://github.com/microsoft/winget-pkgs/issues/497491" target="_blank" rel="noopener noreferrer">原 issue</a></td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td>2026-02-13，一位开发者报告 Copilot CLI 支持用 skills 制作浏览器学习工具。同文也记录“stuck in a loop”，反复尝试同一方法。该体验属于 CLI。 <a href="https://dev.to/botoom/i-built-a-context-aware-ai-browser-mentor-powered-by-github-copilot-cli-4p5j" target="_blank" rel="noopener noreferrer">原文</a></td>
+<td>2026-11-11，VS Code 用户偏好旧 Local harness，认为新实现不及旧版并要求将旧实现保留为扩展。属于 VS Code 入口。另有 6 月计费转换反馈。 <a href="https://github.com/microsoft/vscode/issues/347616" target="_blank" rel="noopener noreferrer">原 issue</a> · <a href="https://github.com/orgs/community/discussions/192948" target="_blank" rel="noopener noreferrer">计费讨论</a></td>
+</tr>
+<tr>
+<td>Kiro</td>
+<td>2025-07-15，独立开发者试过早期 Kiro，把 Specs 的起点概括成“a sort of information gathering phase”。 <a href="https://ig.nore.me/2025/07/kiro/" target="_blank" rel="noopener noreferrer">原文</a></td>
+<td>2026-12-30，AWS Builders 社区作者记录 Kiro Web 从 Issue 到 PR，沙箱只准访问仓库时，npm 安装遇到 403、测试未运行，首轮没有 PR。属于 Web/GitHub 入口。早期额度投诉不能替代现价。 <a href="https://dev.to/aws-builders/creating-a-pull-request-from-a-github-issue-with-kiro-web-setup-and-what-went-wrong-4jn4" target="_blank" rel="noopener noreferrer">原文</a> · <a href="https://github.com/kirodotdev/Kiro/issues/2182" target="_blank" rel="noopener noreferrer">早期 issue</a></td>
+</tr>
+</tbody>
+</table></div></figure><p>官方发布页证明能力或改名，厂商示范可用于学习操作。宣传中的效率数字、热门评论与单人成功案例均未作为排序分数或横测数据。</p>
+<h2 id="order">订单修复的具体操作</h2>
+<p>以下按相同 Git 基线推演。任务只给复现、预期和约束，验收者保留额外的越界断言，防止模型绕开校验。各产品均未实跑。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>入口</th>
+<th>输入与隔离</th>
+<th>执行到验收的最短路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mira</td>
+<td>选工作树与 Paying with，把任务发给已获准的执行器</td>
+<td>桌面复现，手机查看原会话并核准测试，回桌面审 Git。若乙要续写，先查协作范围，再启用 Share with members，按署名和扣费源验收</td>
+</tr>
+<tr>
+<td>T3 Code / Jean</td>
+<td>分别选主机与工作树，固定相同 SHA</td>
+<td>在原会话验证，再用 Git 复查。T3 访客不能代批，Jean 的 Web 接入需单验授权</td>
+</tr>
+<tr>
+<td>Happy</td>
+<td>用共享任务跟踪状态，先设分支与负责人</td>
+<td>对照原终端日志和 Git 审阅。团队可见范围或任务所有权无法确认时只交补丁</td>
+</tr>
+<tr>
+<td>Herdr / Agent Deck</td>
+<td>在独立工作树启动终端，由一个人负责写入</td>
+<td>SSH 或 tmux 续原终端，复跑测试后审 Git。记录失联与恢复情况</td>
+</tr>
+<tr>
+<td>Zed / OpenCode</td>
+<td>Zed 在编辑器共同核对 API，OpenCode 在固定工作树单独执行</td>
+<td>同用标准库测试和 Git 审核。分别验证多人编辑归属和手机恢复会话</td>
+</tr>
+<tr>
+<td>Orca</td>
+<td>从固定 SHA 开 worktree，选现有获准执行器</td>
+<td>在 Chat 或终端让它修漏传并补回归，终端跑回归。对起始引用看 diff，标注后可批量回投。人验收后保留本地提交</td>
+</tr>
+<tr>
+<td>Conductor</td>
+<td>Mac 新 workspace 选起始分支，选已授权 harness</td>
+<td>Run/终端验证，Diff Viewer 看补丁，必要时独立 Review。Checks/PR 用于已获准交付，实验停在本地</td>
+</tr>
+<tr>
+<td>Paradev</td>
+<td>local workspace 启动现有 CLI，设测试命令</td>
+<td>查看终端和逐文件差异并对照 SHA，记录恢复与分支交接用时，保留 local commit</td>
+</tr>
+<tr>
+<td>cmux</td>
+<td>需要动代码时手工或通过支持的菜单开独立 worktree，打开 CLI</td>
+<td>终端跑用例，外部编辑器或 Git 审补丁。可并行开只读诊断或测试窗口，不要求复制每个研究会话</td>
+</tr>
+<tr>
+<td>Vibe Kanban</td>
+<td>开本地卡片和 worktree，分配已鉴权 agent</td>
+<td>在任务里看终端、预览与 diff，出错可退回 Git 验收，实验不连托管云</td>
+</tr>
+<tr>
+<td>桌面 Codex</td>
+<td>桌面内选 Codex、Worktree 及固定起点</td>
+<td>线程提交修复和测试，Changes 看差异，另用 Git 核对实际基线，必要时 handoff 给本地编辑器</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>CLI 中进入指定 worktree，给测试命令与失败复现</td>
+<td>单会话跑红/绿测试与完整套件。用 Git 人审，再决定是否新开只读审查。无需实验 Teams 即可完成</td>
+</tr>
+<tr>
+<td>Grok Build</td>
+<td>开本地 worktree，在 Plan 里确认边界</td>
+<td>执行后逐 hunk 对照 Git。若有重构或计划迁移异常，手动创建独立 worktree 并复测</td>
+</tr>
+<tr>
+<td>Devin Desktop</td>
+<td>在 Command Center 选 Devin Local worktree</td>
+<td>执行修复、终端验测试、Changes 查差异。先核对 base，留存本地补丁，按授权决定是否合回</td>
+</tr>
+<tr>
+<td>GitHub Copilot</td>
+<td>App 的本地 worktree，或 VS Code Agents Window 支持的隔离会话</td>
+<td>跑同样测试，Git 基线验 diff。GitHub PR/CI 流程可另测，定价需带上云端资源项</td>
+</tr>
+<tr>
+<td>Kiro</td>
+<td>对同一仓开 Bugfix Spec，写清错误、预期及保持不变的行为</td>
+<td>Review Spec，执行实现与验证任务，查看 Source Control 补丁，跑固定全套。若使用独立云会话，另做产品级样本</td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>验收出口</strong>为基线 SHA、复现失败日志、修复后通过的回归和全量命令、精确 diff、补丁提交 SHA 以及人工结论。审查包括折扣类型与边界、测试是否真正调用 API、有没有破坏无折扣行为。模型自报“通过”只作为待验证线索。</p>
+<h2 id="cost">三段动画与用量拆解</h2>
+<p>本页演示可播放、暂停、继续、回放、前后逐步。数字顺序是未缓存输入、缓存读、输出、累计分钟。每条路径都从同一个错误开始。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>分支</th>
+<th>关键动作</th>
+<th>终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单会话</td>
+<td>复现 → 定位漏传 → 修 API → 补并跑回归 → 人审</td>
+<td>60k / 90k / 8k / 24 分钟</td>
+</tr>
+<tr>
+<td>两路并行</td>
+<td>复现 → 划定文件 → A 改 API、B 写测试 → 合补丁复跑 → 人审</td>
+<td>125k / 160k / 16k / 18 分钟</td>
+</tr>
+<tr>
+<td>Mira 手机接手</td>
+<td>选原账号与基线 → 桌面修复 → 手机连同一在线主机 → 核准测试 → 原会话读结果 → 乙按 SHA 审查。休眠会中断连接，换人发言须单独授权</td>
+<td>60k / 90k / 8k / 26 分钟。另设接手等 2 分钟，假设没有额外模型轮次。若重述或要求模型汇总需另计</td>
+</tr>
+</tbody>
+</table></div></figure><h3 id="消耗从哪里来">消耗从哪里来</h3>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>成本来源</th>
+<th>如何归因</th>
+<th>可直接操作的控制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型输入</td>
+<td>按请求统计未缓存输入，含系统指令、仓库规则、对话、检索片段、diff、工具回传。固定提示词仍可能有不同上下文</td>
+<td>先给复现和两三个起点文件，限制重复读仓。规则或 Skill 按需装载</td>
+</tr>
+<tr>
+<td>缓存</td>
+<td>记录读取和写入量及费率。有的 API 把缓存命中放在 input 明细里，有的把 cache read/write 另列</td>
+<td>保持共享前缀稳定，测试冷/暖分组。换账号、模型、会话或缓存过期的效果需看返回数据</td>
+</tr>
+<tr>
+<td>模型输出</td>
+<td>记录可见文本、代码与计费范围内的推理。可见回答长度低估消耗</td>
+<td>固定 effort，围绕失败断言写最小补丁</td>
+</tr>
+<tr>
+<td>重试</td>
+<td>单列模型失败、限流重试、逻辑返工和失败尝试。有 usage 的请求计入实际消耗</td>
+<td>首次失败先改复现或环境，限制自动重跑。无计量的失败记未知</td>
+</tr>
+<tr>
+<td>并发</td>
+<td>多会话独立上下文、重复侦察、分支合并、复验以及竞速里被丢弃的补丁都可消耗</td>
+<td>默认 ≤2，诊断与测试可独立时才并行，避免两个写入者改同一处</td>
+</tr>
+<tr>
+<td>自动规划、汇总和复查</td>
+<td>看自动化是否额外发模型请求。主 agent 的汇总、handoff、压缩上下文与 review 各自记 stage</td>
+<td>关掉实验组不需要的自动化，交接只给失败断言、基线、提交和待查点</td>
+</tr>
+<tr>
+<td>工具回传与调用</td>
+<td>测试命令、文件、MCP、截图或浏览器结果送回模型时归输入。模型生成工具参数归输出。工具供应商若另收费单列</td>
+<td>先给失败摘要和日志范围，完整日志本地留证。归因标签与 token 分类用一套请求 ID 去重</td>
+</tr>
+<tr>
+<td>订阅额度</td>
+<td>记录消耗的 credits/百分比、重置窗口、限流排队和实际加购。百分比会和额度刷新交错</td>
+<td>同窗口读前后值，保留计划名、账号类型。不可把 1 credit 或 1% 换成固定 token</td>
+</tr>
+<tr>
+<td>云工时</td>
+<td>记录启动、空闲、暂停、停止，按各厂商单位，如 GB·h、vCPU 秒或快照。多个 VM 乘起来</td>
+<td>不并发开无用机器，结束后暂停或回收，确认计费状态</td>
+</tr>
+<tr>
+<td>软件费用</td>
+<td>管理器席位、执行器订阅、CI 支出和云资源分列。估算模型成本与已付套餐有重叠时不加两遍</td>
+<td>把用量看板和发票分开。已付套餐同时做边际成本与分摊两种口径</td>
+</tr>
+</tbody>
+</table></div></figure><p>例如实现和回归设计都需先定位链路，之后可以并行。假设定位 4 分钟，改代码 8 分钟，写测试 7 分钟，人工审查 5 分钟。顺序是 4 + 8 + 7 + 5 = 24 分钟。并行取较长的一条，再用 1 分钟集成，约 4 + max(8, 7) + 1 + 5 = 18 分钟。两条都依赖刚写出的接口、并发额度不足或集成超过 7 分钟时，这个节省会消失。竞速开两个独立解法是另一类实验，需把被放弃的支路算进去。人工等待、机器时间、模型时间分别记。</p>
+<h3 id="单人月付与单位成本-示例">单人月付与单位成本（示例）</h3>
+<p>除另注外按美国公开美元价、一个使用者、按月支付、税前、不计促销。月付一栏也是首月标价，年付列出首笔。未见明确续费价或退费说明时，不推断可退或承诺原价续费。假设一个月验收 <strong>20 个任务</strong>，计划用量够用、每项套餐独立计算。未含人工、硬件、税和汇率。以下没有购买或登录结算，地区可购性、发票与应税金额和公司合同以实际渠道为准。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>单人组合或套餐</th>
+<th class="ade-number">当月支出</th>
+<th class="ade-number">分摊到每个通过任务</th>
+<th>计费说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mira 本地 + 自带授权 / 普通积分包</td>
+<td class="ade-number">$0 增量 / $10 首付</td>
+<td class="ade-number">$0 增量 / $0.50 现金</td>
+<td>每次调用按<a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">实际付款来源</a>记账。用前文的 Astra 例，20 次消耗合计 3.344 credits</td>
+</tr>
+<tr>
+<td>Orca 或 cmux 本地 + 已有获准执行器</td>
+<td class="ade-number">桌面增量 $0，执行器成本待计</td>
+<td class="ade-number">桌面增量 $0，执行器待计</td>
+<td>只报告可确认的桌面增量。执行器按实际计费口径另算</td>
+</tr>
+<tr>
+<td>Orca / cmux / Paradev 本地 + Claude Pro</td>
+<td class="ade-number">$20</td>
+<td class="ade-number">$1.00</td>
+<td>Claude Pro 年付须先付 $200，月均 $16.67。本例用月付。API 分账。 <a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td>Paradev Pro + Claude Pro</td>
+<td class="ade-number">$40</td>
+<td class="ade-number">$2.00</td>
+<td>其中 $20 管工作区，含 320 GB·h，等于 8 GB 下 40 小时。两台 8 GB 各 10 小时即 160 GB·h。Pro 至多 5 人，年付先付 $192 / 人，月均 $16。Team 月付 $60，年付 $648，月均 $54，含 1,200 GB·h。Ultra 月付 $200 含 4,000 GB·h。FAQ 给加购 $0.06 / GB·h，Pro 比较表该格未列价，购买资格待核。 <a href="https://paradev.com/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td>Conductor</td>
+<td class="ade-number">公开价格入口缺清单</td>
+<td class="ade-number">待核实</td>
+<td>平台费和底层独立核对。免费 Muse 公告不代表其他执行器或云免费。 <a href="https://www.conductor.build/pricing" target="_blank" rel="noopener noreferrer">入口</a></td>
+</tr>
+<tr>
+<td>桌面 Codex + ChatGPT Plus</td>
+<td class="ade-number">$20</td>
+<td class="ade-number">$1.00</td>
+<td>Free/Go 的标准速度模型与平台受发布节奏影响。Plus 的使用窗口、云消耗、充值和 API 独立。 <a href="https://developers.openai.com/codex/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td>Grok Build 新客 Plus / Premium</td>
+<td class="ade-number">$8 / $30</td>
+<td class="ade-number">$0.40 / $1.50</td>
+<td>年付首笔 $80 / $300，月均 $6.67 / $25。Plus 每周额度仅供第一方，Premium 每周额度为其 4 倍，第三方另扣预存。Super、Ultra 月付 $100、$200。旧 Pro $20 仅在旧计划情形可用。 <a href="https://grok.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td>Devin Desktop / Devin Pro</td>
+<td class="ade-number">$20</td>
+<td class="ade-number">$1.00</td>
+<td>计划内免费额度与新增按需 credits 分记，实际云使用核对所用模式。 <a href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+<tr>
+<td>GitHub Copilot Pro</td>
+<td class="ade-number">$10</td>
+<td class="ade-number">$0.50</td>
+<td>官网列每月 1,500 AI Credits（1,000 基础额度加 500 Flex），对应 $15 记账额度。Flex 可能调整，月付仍为 $10。云沙箱与 CI 费用按入口另计。 <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">价格</a> · <a href="https://docs.github.com/en/copilot/about-github-copilot/subscription-plans-for-github-copilot" target="_blank" rel="noopener noreferrer">额度表</a></td>
+</tr>
+<tr>
+<td>Kiro Pro</td>
+<td class="ade-number">$20</td>
+<td class="ade-number">$1.00</td>
+<td>如启用付费加量并超 200 credits，另加 200 × $0.04 = $8，则 $28/月和 $1.40/通过任务。credit 没有固定 token 兑换率。 <a href="https://kiro.dev/pricing/" target="_blank" rel="noopener noreferrer">价格</a></td>
+</tr>
+</tbody>
+</table></div></figure><p><strong>API 对照账</strong>与上文 Mira 和 OpenCode 官方费率分开。这里使用演示费率，每百万未缓存输入 $2、缓存读取 $0.20、输出 $10。没有缓存写入单独费或工具费，仅为核算样本。</p>
+<figure class="table"><figcaption><button class="icon zoom" type="button" aria-label="放大表格" title="放大表格"></button></figcaption><div class="scroll" tabindex="0" role="region" aria-label="可横向滚动的表格"><table><thead>
+<tr>
+<th>运行</th>
+<th>未缓存输入 / 缓存读 / 输出</th>
+<th class="ade-number">模型小计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单会话实现和验证</td>
+<td>60k / 90k / 8k</td>
+<td class="ade-number">$0.218</td>
+</tr>
+<tr>
+<td>并行诊断/测试、实现与汇总</td>
+<td>125k / 160k / 16k</td>
+<td class="ade-number">$0.442</td>
+</tr>
+<tr>
+<td>一次失败后的额外重试</td>
+<td>35k / 30k / 4k</td>
+<td class="ade-number">$0.116</td>
+</tr>
+</tbody>
+</table></div></figure><p>若一个月用免费本地管理器做 18 个单会话初次尝试、6 个并行初次尝试，其中有 4 次额外重试，最终过 20 个，模型合计 <strong>18 × 0.218 + 6 × 0.442 + 4 × 0.116 = $7.04</strong>，全失败分支也进分子，模型均摊 <strong>$0.352/通过任务</strong>。如果当月单独付 $20 软件订阅且不含模型费，则 <strong>$27.04/月、$1.352/通过任务</strong>。这些 token、费率、通过数都是假设，与任何公司的 API、订阅或测评结果无关。若提供商单列缓存写入，将缓存写入量乘对应速率加入。若总 input 含缓存命中，未缓存部分先减缓存量。对同一个调用，重试、工具输出和汇总作为标记，不再把已计入的 token 加一遍。 <a href="https://code.claude.com/docs/en/prompt-caching" target="_blank" rel="noopener noreferrer">Claude 缓存</a> · <a href="https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/" target="_blank" rel="noopener noreferrer">GitHub 计费变更</a></p>
+<h2 id="trial">两轮小试用，决定是否迁移</h2>
+<p><strong>第一轮测界面，第二轮测整套产品。</strong> 在合成仓库中先比 Orca 单会话和 Orca 两路，再按同一接手需求加入一个候选。手机优先拿 Orca 跟 Mira 或 T3 Code 比，云组织换人对比 Mira 和 Conductor，终端工作流优先对比 cmux、Agent Deck 和 Herdr。尽量固定同一个获准执行器、模型、effort、入口、规则集、MCP 权限、预算、输入和环境。无法复用模型与账户时，进入第二轮，注明比较的同时是模型、账号和产品。公司入口按实际模型与 effort、窗口、上下文上限和返回字段核实。缺字段就记未知或仅报额度，公开价格只用于示例。</p>
+<ol>
+<li><strong>固定夹具。</strong> 建一个纯标准库 Python Git 小仓。结算层用整数分，折扣范围 0 到 100（超界抛 ValueError），计算式为 <code>subtotal * (100 - percent) // 100</code>。默认 percent=0。API 层接收到 percent，仅把 subtotal 下传，漏传 percent。只提交“无折扣返回原值”的基线测试。保存提交 SHA、Python 小版本和固定提示词，测试用 <code>python3 -m unittest discover -s tests -v</code>。验收者在仓库外保留 1000/10→900、1000/0→1000、1000/100→0、1000/101→抛既有异常四项，对实现后的补丁运行。</li>
+<li><strong>固定起跑。</strong> 每个组合至少三次独立干净 worktree，轮换顺序，标记首次启动、冷热缓存、账号、版本和端口隔离。单会话实现后人审。双会话让 A 写 API 和结算层、B 只写测试，之后用明确的基线与提交整合，人审保持一致。启动前可运行 <code>git rev-parse HEAD</code>，最终核对 <code>git diff BASE_SHA...HEAD</code> 和 <code>git status --porcelain</code>。建议首轮每次运行最多 30 分钟、最多一次重试，所有组合统一。</li>
+<li><strong>计量并验收。</strong> 一行一个运行，另记可得的调用级明细。用字段 <code>run_id, tool_version, surface, auth_path, model, effort, base_sha, session_id, parent_id, request_id, stage, input_uncached, cache_read, cache_write, output, retries, credit_before, credit_after, cloud_meter, elapsed_s, human_s, accepted, patch_sha</code>。只记数字和合成标识。不把提示词、日志内容或真实账号外发。报告通过率、中位时间、审查时间、失败率、总消耗/通过数，保留范围。每组三次用于筛选，不用于总体推论。</li>
+<li><strong>设切换门槛。</strong> 先验收可用账号、隔离、固定起点 diff、验证及审批。首轮假设只有三次都通过才进入后续，挑战者若把人工协调和审查时间合计降低约 20%，且每通过任务成本未上升，再扩大样本试用。要并行时建议先给两条已独立的工作流定预算。若等待下降、人工或成本上升，则保留 Orca 默认单路，需要时才并行。</li>
+<li><strong>单独验收交接。</strong> 手机端要求连回同一 session_id、同一份未提交改动。记录主机休眠时的失败与恢复，禁止擅自放宽网络权限。团队端让乙用独立身份接手并尝试补测，检查未授权工作区不可见、撤权立刻生效、实际扣费人正确。任一项失败，回到基线 SHA、补丁和测试记录交接。</li>
+</ol>
+<h2 id="verification">核验方法、结果与限制</h2>
+<p>资料核验日为北京时间 2027-01-02，原帖日期沿用原站或 UTC。每张表的下划线文字可打开相应原文。阅读、演示与本地修改不需要联网，打开外部来源需要网络。</p>
+<h3 id="如何区分版本和服务">如何区分版本和服务</h3>
+<p>先用官网、开发商和代码仓库交叉识别产品，排除同名播放器、绘图软件和 Apache Superset。再对照产品文档、定价页、发行说明与 GitHub 标记的稳定版本，分开记录桌面端、手机端、命令行和托管服务。未把 nightly、canary 或组件更新算成桌面正式发行。</p>
+<p>20 个候选中，Ona Cloud 已公告关停，其余 19 款按主角色计入五层。身份和权限、设备在线条件、付款来源都要能对应到同一条任务路径。Conductor 的公开报价、Paradev Pro 的额外算力购买资格和 Herdr App 的独立稳定版本仍有缺项。cmux 的更新日志和版本标签未完全一致。Codex CLI 0.180.0 也不能代替桌面版本号。</p>
+<h3 id="怎么读用户反馈">怎么读用户反馈</h3>
+<p>用 Hacker News 原始记录核对五条评论的日期与编号，并回到讨论串查看使用场景。新增候选的 GitHub 反馈排除了公开标为仓库所有者、成员和机器人的账号，无法独立确认每位作者和厂商的关系。部分官网与论坛因地区或访问限制，只能对照公开索引中的原站文本，可能有更新延迟。</p>
+<p>Jean、Herdr、Agent Deck、Happy、OpenCode 和 Zed 缺少同版独立好评。Conductor 的收益和内存代价来自同一人，Devin 的反例涉及安装包，Copilot 的样本来自不同入口。个案不能推算产品满意度、市场份额或普遍故障率。</p>
+<h3 id="数据与演示怎样核对">数据与演示怎样核对</h3>
+<p>逐项复算未缓存输入、缓存读和输出，再以通过的任务数分摊。假设的 Astra 请求在两个入口均处理 158k token，费率比为 5。按 $10 面值折算的数量允许小数，不代表一定能完成相同质量或整数个任务。另一组通用计价示例把失败与重试计入总额。</p>
+<p>单会话、两路分工与手机接手共 16 帧。三条路线的累计用量和时长与费用拆解表一致。离线页面在 1440 × 900 桌面及 390 × 844、360 × 780 模拟手机视口核对了排版、逐步切换、暂停和回放。测试覆盖页面交互与文件复开，未在实体手机或真实产品上执行订单修复。</p>
+<p><strong>局限。</strong> 本次核对的是公开证据。地区网络、公司入口、真实账单、模型身份、可达性与效率都没有实测。产品版本取核验时可见的稳定发行或明确注明的渠道。GitHub 关闭 issue 不能单独证明缺陷已修复。没有既定授权时，只保留本地合成验证方案。</p>
+<p>资料截至 2027-01-02 · 智能体开发环境横评 v1.2</p>
+</div><div class="extra" id="connections"><section><h2>同主题历史</h2><ul><li><small>前篇 · 2027-01-02</small><a href="/research-notes-site/reports/2027-01-02-ade-selection-002/">ADE 选型扩展版 · 43 个选项</a></li></ul></section><section><h2>关联阅读</h2><ul><li><a href="/research-notes-site/reports/2026-12-31-deepagents-openclaw-memory-003/">改期以后，助手还记得哪一天？</a></li><li><a href="/research-notes-site/reports/2026-12-31-a2a-002/">只到了一箱，另一件呢？用 A2A 把查件委托给另一个智能体</a></li><li><a href="/research-notes-site/reports/2026-12-31-mcp-001/">把订单查询接成 MCP 工具</a></li><li><a href="/research-notes-site/reports/2026-12-30-skill-context-002/">点选 Skill 后，模型第一次请求就能看到正文吗？</a></li><li><a href="/research-notes-site/reports/2026-12-30-agent-memory-001/">Agent Memory：智能体该记住什么，何时该忘记？</a></li></ul></section></div><div class="finish row"><a class="link" href="/research-notes-site/archive/2027-01-02/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>当天归档</a><button class="save" type="button" data-save="2027-01-02-ade-001" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div></article></div><dialog id="figure-dialog" aria-label="放大查看"><div class="dialog-head row"><strong id="figure-title"></strong><form method="dialog"><button class="icon" type="submit" aria-label="关闭放大视图"><svg aria-hidden="true" width="22" height="22"><use href="/research-notes-site/icons.svg#x"></use></svg></button></form></div><div id="figure-content" tabindex="0"></div></dialog></main><footer class="footer"><div class="wrap row"><span>小研 · 调研库</span><a href="#main" data-top>回到顶部 <svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-up"></use></svg></a></div></footer></body></html>
