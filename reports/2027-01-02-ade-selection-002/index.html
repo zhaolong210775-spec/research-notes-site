@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'"><title>ADE 选型扩展版 · 43 个选项｜小研 · 调研库</title><link rel="icon" href="/research-notes-site/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/research-notes-site/style.css"><script type="module" src="/research-notes-site/app.js"></script></head><body data-view="article" data-build="3ae5fc9b79cb85c2cf9cba959973b63b4932f8854647f219486531a97c1c9462" data-report="2027-01-02-ade-selection-002" data-version="547f9a3ba303bd46629bff41f132ae835931c837abbb85cb69440891865d94f8"><a href="#main" class="skip">跳到内容</a><header class="mast"><div class="wrap bar"><a class="brand" href="/research-notes-site/"><img src="/research-notes-site/mark.svg" width="34" height="34" alt="">小研 · 调研库</a><nav class="nav" aria-label="主导航"><a href="/research-notes-site/archive/">日期归档</a><a href="/research-notes-site/favorites/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg>我的收藏<span id="saved-count" class="badge" hidden></span></a></nav><form class="search" action="/research-notes-site/" role="search"><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#search"></use></svg><input id="query" name="q" type="search" autocomplete="off" placeholder="搜索全文" aria-label="搜索全文"><button type="submit" title="搜索" aria-label="搜索"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-right"></use></svg></button></form></div></header><div id="notice" class="notice wrap" role="status" hidden><span id="notice-text"></span><button id="retry" class="link" type="button" hidden>重试</button></div><main id="main" class="wrap" tabindex="-1"><div class="crumb row"><a class="row" href="/research-notes-site/archive/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>日期归档</a><span>/</span><a href="/research-notes-site/archive/2027-01-02/">当天归档</a><div class="row crumb-sources"><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2027-01-02-ade-selection-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></div><div class="read"><aside class="longaside"><div class="toc-head"><h2><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录</h2><button class="mobile-toc" type="button" aria-expanded="false" aria-controls="toc" disabled><svg aria-hidden="true" width="17" height="17"><use href="/research-notes-site/icons.svg#list"></use></svg>文章目录 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#chevron-down"></use></svg></button><div class="font-tools row"><button class="icon" type="button" data-font="-1" aria-label="缩小正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#minus"></use></svg></button><button class="icon" type="button" data-font="0" aria-label="还原正文字号">Aa</button><button class="icon" type="button" data-font="1" aria-label="放大正文字号"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#plus"></use></svg></button></div></div><nav class="toc" id="toc" aria-label="文章目录"><a class="" href="#按工作场景选">按工作场景选</a><a class="deep" href="#证据与排序">证据与排序</a><a class="deep" href="#token-风险怎么读">Token 风险怎么读</a><a class="deep" href="#钱花在哪里">钱花在哪里</a><a class="deep" href="#为什么拆得太细可能更贵">为什么拆得太细可能更贵</a><a class="deep" href="#一组可查的用户账本">一组可查的用户账本</a><a class="deep" href="#怎样验证是否值得换">怎样验证是否值得换</a><a class="deep" href="#换工具看哪些数字">换工具看哪些数字</a><a class="deep" href="#公司数据边界">公司数据边界</a><a class="" href="#多代理工作台">多代理工作台</a><a class="deep" href="#orca-多岗位长期协作-跨仓开发和本地审查">Orca · 多岗位长期协作、跨仓开发和本地审查</a><a class="deep" href="#mira-研究-资料-运营与代码混合交付">Mira · 研究、资料、运营与代码混合交付</a><a class="deep" href="#t3-code-个人跨模型开发-多个仓库随时切换">T3 Code · 个人跨模型开发、多个仓库随时切换</a><a class="deep" href="#paradev-原-superset-多分支并行-集中审查代码">Paradev（原 Superset） · 多分支并行、集中审查代码</a><a class="deep" href="#conductor-mac-上按任务开发-验收-pr-或迁至云端">Conductor · Mac 上按任务开发、验收 PR，或迁至云端</a><a class="deep" href="#paseo-在手机和多台主机之间接续任务">Paseo · 在手机和多台主机之间接续任务</a><a class="deep" href="#kettu-多端查看并排会话和等待状态">Kettu · 多端查看并排会话和等待状态</a><a class="deep" href="#cindy-手机接管电脑-切换执行器继续工作">Cindy · 手机接管电脑、切换执行器继续工作</a><a class="deep" href="#nimbalyst-接替-crystal-看执行记录-编辑本地文件和并行分支">Nimbalyst（接替 Crystal） · 看执行记录、编辑本地文件和并行分支</a><a class="deep" href="#gitkraken-kepler-从-issue-差异到合并的重复操作">GitKraken Kepler · 从 Issue、差异到合并的重复操作</a><a class="deep" href="#happy-手机接续本机-claude-codex-等会话">Happy · 手机接续本机 Claude、Codex 等会话</a><a class="deep" href="#alma-已有-herdr-想加图形界面与记忆">Alma · 已有 Herdr、想加图形界面与记忆</a><a class="" href="#终端与配套工具">终端与配套工具</a><a class="deep" href="#cmux-mac-分屏-ssh-和多终端等待提醒">cmux · Mac 分屏、SSH 和多终端等待提醒</a><a class="deep" href="#herdr-终端常驻-多机重连-自定义布局">Herdr · 终端常驻、多机重连、自定义布局</a><a class="deep" href="#worktrunk-只解决分支切换-初始化和清理">Worktrunk · 只解决分支切换、初始化和清理</a><a class="deep" href="#claude-squad-在终端里隔离多个-cli-任务">Claude Squad · 在终端里隔离多个 CLI 任务</a><a class="deep" href="#agent-deck-一个终端列表管理多种执行器">Agent Deck · 一个终端列表管理多种执行器</a><a class="deep" href="#codepilot-桌面统一多模型-技能和手机控制">CodePilot · 桌面统一多模型、技能和手机控制</a><a class="" href="#编辑器与原生应用">编辑器与原生应用</a><a class="deep" href="#codex-桌面端-单人从改代码-运行测试到查看差异">Codex 桌面端 · 单人从改代码、运行测试到查看差异</a><a class="deep" href="#claude-code-桌面端-单个复杂-bug-深读代码-边看边追问">Claude Code 桌面端 · 单个复杂 Bug、深读代码、边看边追问</a><a class="deep" href="#grok-build-原-cursor-开发者边编辑-边改计划-边看多仓结果">Grok Build（原 Cursor） · 开发者边编辑、边改计划、边看多仓结果</a><a class="deep" href="#vs-code-github-copilot-agent-hq-已有-github-仓库-按工单指派和审-pr">VS Code ＋ GitHub Copilot / Agent HQ · 已有 GitHub 仓库、按工单指派和审 PR</a><a class="deep" href="#google-antigravity-多工作区-计划任务和手机跟进">Google Antigravity · 多工作区、计划任务和手机跟进</a><a class="deep" href="#zed-喜欢直接改代码并行开几个分支">Zed · 喜欢直接改代码并行开几个分支</a><a class="deep" href="#kiro-规格驱动-验收清晰-长期维护的功能">Kiro · 规格驱动、验收清晰、长期维护的功能</a><a class="deep" href="#devin-desktop-承接-windsurf-本机开发与云端长任务之间移交">Devin Desktop（承接 Windsurf） · 本机开发与云端长任务之间移交</a><a class="deep" href="#jetbrains-air-重度-jetbrains-用户-多代理协作">JetBrains Air · 重度 JetBrains 用户、多代理协作</a><a class="deep" href="#augment-intent-复杂跨模块需求-规划后批量执行">Augment Intent · 复杂跨模块需求、规划后批量执行</a><a class="" href="#看板与自动调度">看板与自动调度</a><a class="deep" href="#orchestrator-agent-orchestrator-主控拆工单-追踪到-pr">Orchestrator（Agent Orchestrator） · 主控拆工单、追踪到 PR</a><a class="deep" href="#multica-多人共享任务看板-后台回归和定期巡检">Multica · 多人共享任务看板、后台回归和定期巡检</a><a class="deep" href="#openhands-agent-canvas-需要自托管执行环境和自动化的工程团队">OpenHands Agent Canvas · 需要自托管执行环境和自动化的工程团队</a><a class="deep" href="#paperclip-需要角色架构-预算和目标管理的团队">Paperclip · 需要角色架构、预算和目标管理的团队</a><a class="deep" href="#gas-town-愿意维护复杂多代理调度的资深团队">Gas Town · 愿意维护复杂多代理调度的资深团队</a><a class="deep" href="#openai-symphony-把-linear-等任务队列接到隔离执行环境">OpenAI Symphony · 把 Linear 等任务队列接到隔离执行环境</a><a class="deep" href="#warp-factories-组织级云端开发-流水线和计算用量管理">Warp Factories · 组织级云端开发、流水线和计算用量管理</a><a class="deep" href="#factory-droids-企业自管基础设施-异步多任务">Factory Droids · 企业自管基础设施、异步多任务</a><a class="deep" href="#aperant-原-auto-claude-看板驱动的多会话自主实现">Aperant（原 Auto-Claude） · 看板驱动的多会话自主实现</a><a class="deep" href="#automaker-把功能卡片交给代理落地">AutoMaker · 把功能卡片交给代理落地</a><a class="deep" href="#vibe-kanban-已有本地看板并愿意自行维护">Vibe Kanban · 已有本地看板并愿意自行维护</a><a class="deep" href="#ccpm-用-github-issues-管理并行开发">CCPM · 用 GitHub Issues 管理并行开发</a><a class="" href="#办公相邻产品">办公相邻产品</a><a class="deep" href="#腾讯-workbuddy-中文办公-调研-腾讯文档与邮件协作">腾讯 WorkBuddy · 中文办公、调研、腾讯文档与邮件协作</a><a class="deep" href="#traework-资料-文件与多项云端后台工作">TraeWork · 资料、文件与多项云端后台工作</a><a class="deep" href="#openwork-本地文件处理-可复用办公技能">OpenWork · 本地文件处理、可复用办公技能</a><a href="#connections">同主题历史与关联阅读</a></nav><div class="aside-sources"><a class="link github" href="https://github.com/zhaolong210775-spec/research-notes-site/blob/main/sources/2027-01-02-ade-selection-002.md" target="_blank" rel="noopener noreferrer">GitHub 原文 <svg aria-hidden="true" width="15" height="15"><use href="/research-notes-site/icons.svg#external-link"></use></svg></a></div></aside><article class="story" id="article"><header><div class="meta row"><time datetime="2027-01-02">2027-01-02</time><i aria-hidden="true"></i><span class="category">人工智能</span><button class="save" type="button" data-save="2027-01-02-ade-selection-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div><h1>ADE 选型扩展版 · 43 个选项</h1><div class="tags row"><a href="/research-notes-site/?q=%E6%99%BA%E8%83%BD%E4%BD%93"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>智能体</a><a href="/research-notes-site/?q=ADE"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>ADE</a><a href="/research-notes-site/?q=Orca"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Orca</a><a href="/research-notes-site/?q=Mira"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>Mira</a><a href="/research-notes-site/?q=T3%20Code"><svg aria-hidden="true" width="13" height="13"><use href="/research-notes-site/icons.svg#tag"></use></svg>T3 Code</a></div><p class="dek">从 Orca、Mira 和 T3 Code 出发，按工作场景对比 43 个选项，结合用户反馈和订阅额度案例，判断哪些任务值得分派给多个助手。</p><details class="dates"><summary>版本时间（北京时间）</summary><dl><div><dt>首次定稿</dt><dd><time datetime="2027-01-02T08:01:02+08:00">2027-01-02 08:01:02</time></dd></div><div><dt>最近修订</dt><dd><time datetime="2027-01-02T08:01:02+08:00">2027-01-02 08:01:02</time></dd></div><div><dt>网页首次上线</dt><dd>待记录</dd></div></dl></details></header><div class="text"><p><strong><a href="/research-notes-site/downloads/ade-43-v1.0.html">打开互动对比页</a></strong>　·　<a href="/research-notes-site/downloads/ade-43-v1.0.html" download>下载离线版（HTML）</a></p><p>2027 年 1 月 2 日（北京时间） · 选型扩展版 v1.0。ADE 在这里指用于组织智能体、工作区、执行与审查的开发环境。43 个选项按 5 组收录，其中 12 个多代理工作台最接近 Mira 和 Orca。终端、编排组件、办公产品仅在对应场景可替代其中一部分。</p>
+<p><strong>结论</strong> 已有长期分工的团队优先用 Orca。优先试 Mira 的混合交付和 T3 Code 的个人开发。暂无可靠的跨产品 Token 冠军。</p>
+<h2 id="按工作场景选">按工作场景选</h2>
+<ul>
+<li><strong>固定助手分工 → Orca</strong>　把调研、资讯、研发交给对应负责人。跨岗位工作再交给协调者安排，只传目标、证据和验收点。 可一起比较 Mira、Paperclip。</li>
+<li><strong>研究、文档与代码一起交付 → Mira</strong>　把资料、草稿和执行会话放在同一空间。只做一件事时直接找助手，省去总控转述。 可一起比较 Orca、腾讯 WorkBuddy。</li>
+<li><strong>一个人跨模型开发 → T3 Code</strong>　同一人盯几个线程，同时看模型用量。只用一个执行器时，可直接用对应桌面端。 可一起比较 Codex 桌面端、Claude Code 桌面端。</li>
+<li><strong>并行改动与审查 → Paradev</strong>　以分支和差异为中心。Mac 上希望按工作区归档，试 Conductor。 可一起比较 Conductor、Orca。</li>
+<li><strong>外出跟进长任务 → Paseo</strong>　先验收断线重连、移动端确认、回桌面继续三个动作，避免在路上重开任务。 可一起比较 Kettu、Cindy。</li>
+<li><strong>终端为主，少做转述 → cmux</strong>　Mac 用分屏看状态，跨机可试 Herdr。只想省去 Git 分支管理操作，用 Worktrunk。 可一起比较 Herdr、Worktrunk。</li>
+</ul>
+<h3 id="证据与排序">证据与排序</h3>
+<p>以常驻岗位、跨项目交接、人工审批、用量可查和现有流程迁移成本为优先条件。25 项附有社区个案或公开问题记录，含旧版和相邻入口，其余只给基于产品能力的判断。未逐款安装，也没有在同模型、同任务、同验收条件下跑完横测。社区样本没有代表性，无法用于计算满意率。价格均为页面显示的美元标价快照，地区、税费、旧套餐和企业协议会影响结算。</p>
+<h3 id="token-风险怎么读">Token 风险怎么读</h3>
+<p>较低指按表内场景只管理已有会话或直连一个执行器。可变指用户可以直派，也容易开启多条任务。偏高指所选场景经常涉及自动拆分、持续跟进或多轮验证。这是工作方式带来的额外调用风险，不是软件固有倍率。相同任务改成直派后，风险可能落在另一档。</p>
+<h3 id="钱花在哪里">钱花在哪里</h3>
+<p>先分开软件席位、模型订阅或 API、平台积分、云端算力。模型费需分普通输入、缓存读取、缓存写入和输出，依服务商口径去重。订阅看实际额度变化和重置时间，按 API 价估算的金额不能直接当账单。Mira 宣传的最高 5 倍是部分模型的额度比较，不代表完成同一任务可少用 80% 的 Token。 <a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">资料1</a> · <a href="https://mira.pro/docs/usage" target="_blank" rel="noopener noreferrer">资料2</a> · <a href="https://orca.dev/docs/agents/usage-tracking" target="_blank" rel="noopener noreferrer">资料3</a> · <a href="https://t3.codes/docs/usage" target="_blank" rel="noopener noreferrer">资料4</a></p>
+<h3 id="为什么拆得太细可能更贵">为什么拆得太细可能更贵</h3>
+<p>Anthropic 文档给出的特定场景中，Claude Code 队友以计划模式运行时，团队约用标准会话 7 倍 Token。其另一篇研究中，多代理研究系统约为普通聊天的 15 倍，同一资料中单代理约为聊天的 4 倍。两组基准不同，均不能用作 Orca 与 Mira 的倍数。 <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">资料1</a> · <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">资料2</a></p>
+<h3 id="一组可查的用户账本">一组可查的用户账本</h3>
+<p>2026-12-21 的 Paperclip 问题记录中，同一 Claude 订阅下，研究报告从单 Claude Code 约 10% 额度升至四代理约 40%，单文件网页从 5% 升至 14%。两项任务合计 14 次执行中 8 次仅用于协调。作者自评成品质量相近。样本只有两项，设置、模型与工作流未完全控制，比例指订阅额度。 <a href="https://github.com/paperclipai/paperclip/issues/26592" target="_blank" rel="noopener noreferrer">资料1</a></p>
+<h3 id="怎样验证是否值得换">怎样验证是否值得换</h3>
+<p>选三个公开或合成任务。① 单仓修一个已知错误并跑指定测试。② 从一包固定资料生成带引文的简报并核对来源。③ 两个独立模块分别修改，再由人审差异。先比较 Orca、Mira、T3 Code 的直派模式，再在同一工具追加一次总控分派对照。固定模型、推理档位、初始文件、工具权限与验收标准，轮换顺序并区分冷启动和缓存命中。</p>
+<h3 id="换工具看哪些数字">换工具看哪些数字</h3>
+<p>每个任务连同失败、重试、复核一起记入。记录首次通过率、返工次数、总耗时、人工介入分钟、普通输入、缓存读写、输出、额度下降和云工时。按通过验收的任务数分摊总费用。保持质量和审批边界后，只有成本或人工时间稳定下降，才值得迁移。</p>
+<h3 id="公司数据边界">公司数据边界</h3>
+<p>试用阶段只用公开或合成内容。确认公司获准模型渠道、数据去向、工作区可见性和人工审查可用后再考虑内部项目。Mira 官方区分自带账号本地直连与平台点数中转，空间里的助手可读取共享材料。Orca 的受信请求可能在本人权限下执行，Git 工作树不会隔离整台电脑。 <a href="https://mira.pro/docs/privacy" target="_blank" rel="noopener noreferrer">资料1</a> · <a href="https://mira.pro/docs/bots" target="_blank" rel="noopener noreferrer">资料2</a> · <a href="https://orca.dev/docs/bots" target="_blank" rel="noopener noreferrer">资料3</a> · <a href="https://sspai.com/post/120077" target="_blank" rel="noopener noreferrer">资料4</a></p>
+<h2 id="多代理工作台">多代理工作台</h2>
+<h3 id="orca-多岗位长期协作-跨仓开发和本地审查">Orca · 多岗位长期协作、跨仓开发和本地审查</h3>
+<p>常驻 Bot 有各自目录、记忆和定时任务。能从工单接活，直接定位到分支、浏览器和差异。 单任务直派，多岗时留意历史回读和重复审稿。工作树只隔离代码，权限仍要分开管。</p>
+<ul>
+<li>本地 MIT 免费，自带执行器订阅或 API。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　开发者喜欢预览到 PR 的连贯操作。也有人嫌工作区管理繁重，或发现同目录新会话看不见旧对话。</li>
+<li><a href="https://orca.dev" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://orca.dev/docs/bots" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://orca.dev/docs/agents/usage-tracking" target="_blank" rel="noopener noreferrer">产品4</a> · <a href="https://zenn.dev/evesquare2/articles/20260731-orca-cmux-superset" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://sspai.com/post/120077" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://linux.do/t/topic/3341343" target="_blank" rel="noopener noreferrer">社区3</a> · <a href="https://linux.do/t/topic/3426293?page=2" target="_blank" rel="noopener noreferrer">社区4</a> · <a href="https://linux.do/t/topic/3428595" target="_blank" rel="noopener noreferrer">社区5</a> · <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">社区6</a></li>
+</ul>
+<h3 id="mira-研究-资料-运营与代码混合交付">Mira · 研究、资料、运营与代码混合交付</h3>
+<p>可直接找助手，或让 Mira Bot 拆任务。空间内交接文件方便，用量能追到每次调用。 总控、分派、汇总都可能调用模型。先隔离资料，核对每次调用的付款来源。</p>
+<ul>
+<li>自带账号或密钥免费，≤3 人空间。个人 Plus $19/月，空间 Plus $19/月起。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有人称赞工作树清楚、手机接力方便；也有人在群聊和执行会话间反复切换，觉得共享历史消耗快。</li>
+<li><a href="https://mira.pro/pricing" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://mira.pro/docs/bots" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://mira.pro/docs/usage" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://mira.pro/docs/privacy" target="_blank" rel="noopener noreferrer">产品4</a> · <a href="https://mira.pro/docs/branches" target="_blank" rel="noopener noreferrer">产品5</a> · <a href="https://mirasim.ai/docs/usage" target="_blank" rel="noopener noreferrer">产品6</a> · <a href="https://linux.do/t/topic/3347985" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://linux.do/t/topic/3426293?page=2" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://watcha.cn/discuss/27883" target="_blank" rel="noopener noreferrer">社区3</a></li>
+</ul>
+<h3 id="t3-code-个人跨模型开发-多个仓库随时切换">T3 Code · 个人跨模型开发、多个仓库随时切换</h3>
+<p>统一线程、独立分支、远程和子任务。Usage 能看缓存命中与估算成本。 单线程可控，委派和定时流程仍会加量。先启用相关供应商的用量读取。</p>
+<ul>
+<li>核心开源，接已有订阅或 API。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有人喜欢界面清爽、方便盯多个任务，复杂任务消耗仍高。也有人更爱 Conductor 的标签与工作树清理。</li>
+<li><a href="https://t3.codes" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://t3.codes/docs/subagents" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://t3.codes/docs/project-settings" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://t3.codes/docs/usage" target="_blank" rel="noopener noreferrer">产品4</a> · <a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener noreferrer">产品5</a> · <a href="https://linux.do/t/topic/3428595" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=50477897" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://news.ycombinator.com/item?id=50370357" target="_blank" rel="noopener noreferrer">社区3</a></li>
+</ul>
+<h3 id="paradev-原-superset-多分支并行-集中审查代码">Paradev（原 Superset） · 多分支并行、集中审查代码</h3>
+<p>同一项目的多个实现可各跑终端、看差异和预览。团队版另看云端工时。 独立分支会重复读仓；同时启动多套环境还占用内存和计算资源。</p>
+<ul>
+<li>本地单人免费，Pro 月付 $20/人，年付折合 $16。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　旧版用户喜欢原生终端和差异审阅，也有试用者觉得滚动不顺。旧版反馈仅作参考。</li>
+<li><a href="https://paradev.com" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://paradev.com/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://zenn.dev/evesquare2/articles/20260731-orca-cmux-superset" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=48239050" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">社区3</a></li>
+</ul>
+<h3 id="conductor-mac-上按任务开发-验收-pr-或迁至云端">Conductor · Mac 上按任务开发、验收 PR，或迁至云端</h3>
+<p>按工作区管理聊天、分支及预置环境，支持共享和云虚拟机。2026-11-13 明确继续运营。 云端长跑和反复复查会加量；检查各执行器云端是否要单独密钥。</p>
+<ul>
+<li>可接已有账号。云工作区有套餐门槛，确切价格待核。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有人很喜欢归档后清理工作树，仍会回 IDE 跳定义。另一位开发者转向 Orca 做远程和跨工作区开发。</li>
+<li><a href="https://www.conductor.build/pricing" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://www.conductor.build/changelog/0.94.2-conductor-is-back" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://www.conductor.build/docs/cloud/faq" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://www.conductor.build/changelog" target="_blank" rel="noopener noreferrer">产品4</a> · <a href="https://news.ycombinator.com/item?id=50477897" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://www.threads.com/@kalan_jp_log/post/DbiUZzGGxH1" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="paseo-在手机和多台主机之间接续任务">Paseo · 在手机和多台主机之间接续任务</h3>
+<p>桌面和移动端看同一个正在运行的任务，适合外出时审批或追问。 重连原会话通常比重开并复述更可控。启用编排另计。</p>
+<ul>
+<li>自备运行主机和执行器，托管价未核。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　有用户用了五周后很认可简洁的角色配置；另有人报告 Claude 会话恢复失败，回帖者未复现。</li>
+<li><a href="https://paseo.sh" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/getpaseo/paseo" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://news.ycombinator.com/item?id=50535410" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=49984141" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="kettu-多端查看并排会话和等待状态">Kettu · 多端查看并排会话和等待状态</h3>
+<p>适合同时看多款 CLI，快速定位哪一条需要输入。 并排查看不等于同时派活，给每条线程独立任务。</p>
+<ul>
+<li>桌面免费开源，执行器走自己的账号。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　有用户在 Android 浏览器与 Linux 之间用 Codex 接力顺手，长期稳定性证据有限。</li>
+<li><a href="https://www.kettu.sh/" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://www.kettu.sh/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://linux.do/t/topic/3242389" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://linux.do/t/topic/3428595" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="cindy-手机接管电脑-切换执行器继续工作">Cindy · 手机接管电脑、切换执行器继续工作</h3>
+<p>能在 Claude Code、Codex、Pi 间移交工作，支持远程桌面与自动化。 换执行器时检查交接摘要质量和工具重试，不假设缓存可跨模型复用。</p>
+<ul>
+<li>开源免费，可用订阅、密钥、本地模型或平台服务。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有人日常在用，也有早期用户反馈特定模型调用工具不顺，建议先测常用工具。</li>
+<li><a href="https://github.com/makecindy/cindy" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://linux.do/t/topic/3153650?tl=zh_CN" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://linux.do/t/topic/3428595" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="nimbalyst-接替-crystal-看执行记录-编辑本地文件和并行分支">Nimbalyst（接替 Crystal） · 看执行记录、编辑本地文件和并行分支</h3>
+<p>在项目内看工具动作、输出和文件，手机可跟进。 多路试解会重复调研，优先用于真有分歧的方案。</p>
+<ul>
+<li>桌面 MIT，模型另计。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://nimbalyst.com" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/stravu/crystal" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h3 id="gitkraken-kepler-从-issue-差异到合并的重复操作">GitKraken Kepler · 从 Issue、差异到合并的重复操作</h3>
+<p>把工单、仓库状态和差异带入可复用操作，适合已有 GitKraken 习惯的团队。 一键动作可能附带大量差异，先检查模板的输入范围。</p>
+<ul>
+<li>具体席位与模型费用待核。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.gitkraken.com/kepler" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="happy-手机接续本机-claude-codex-等会话">Happy · 手机接续本机 Claude、Codex 等会话</h3>
+<p>手机跟进长任务，还可按任务选不同执行器。 仅远控时额外调用少，主动委派子任务后另算。</p>
+<ul>
+<li>MIT，可沿用订阅。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　早期 Happy Coder 用户分享在隔离虚拟机上跨项目使用网页和手机，不能推断现版故障率。</li>
+<li><a href="https://github.com/slopus/happy" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://news.ycombinator.com/item?id=45648303" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="alma-已有-herdr-想加图形界面与记忆">Alma · 已有 Herdr、想加图形界面与记忆</h3>
+<p>把既有终端会话显示成聊天，也能用自己的浏览器、技能和记忆。 注意独立助手与原执行器是否都读了一遍历史。</p>
+<ul>
+<li>自带兼容 API，其他服务费待核。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有中文用户认可界面和实用性，主要是短期印象。</li>
+<li><a href="https://alma.now" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://linux.do/t/topic/3458370?page=3" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h2 id="终端与配套工具">终端与配套工具</h2>
+<h3 id="cmux-mac-分屏-ssh-和多终端等待提醒">cmux · Mac 分屏、SSH 和多终端等待提醒</h3>
+<p>一个屏幕同时观察多条终端，另有 Chief 协调助手。 仅分屏本身无须模型推理。用 Chief 规划、监控或组队会增加调用。</p>
+<ul>
+<li>本地自带账号免费，托管模型和云机器计费。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　试用者喜欢启动和切换速度；有旧版用户反馈内存高，开发者回应已修多项问题。</li>
+<li><a href="https://cmux.com" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://zenn.dev/evesquare2/articles/20260731-orca-cmux-superset" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=49206763" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://zenn.dev/yoshi47/articles/cmux-after-agent-ides" target="_blank" rel="noopener noreferrer">社区3</a></li>
+</ul>
+<h3 id="herdr-终端常驻-多机重连-自定义布局">Herdr · 终端常驻、多机重连、自定义布局</h3>
+<p>可从多台电脑重新连到主机上的任务，适合在终端工作的人。 只看状态开销小。自定义自动化和跨代理分派要另计。</p>
+<ul>
+<li>应用、核心和终端界面开源免费，模型另计。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　有人从 tmux 转来，喜欢重连和定制；也有用户报告旧版崩溃导致会话丢失。</li>
+<li><a href="https://herdr.dev" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://herdr.dev/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://news.ycombinator.com/item?id=48823155" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=50149676" target="_blank" rel="noopener noreferrer">社区2</a> · <a href="https://linux.do/t/topic/3428595" target="_blank" rel="noopener noreferrer">社区3</a></li>
+</ul>
+<h3 id="worktrunk-只解决分支切换-初始化和清理">Worktrunk · 只解决分支切换、初始化和清理</h3>
+<p>用少量命令管理 Git 工作树，可接现有 CLI 和初始化脚本。 不启动模型时没有推理费。适合已经有终端和编辑器的人。</p>
+<ul>
+<li>开源工具，基础 Git 操作不需要模型。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　有开发者称它让自己从不用工作树变成天天用，另有人用钩子做端口与依赖隔离。</li>
+<li><a href="https://worktrunk.dev" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/max-sixty/worktrunk" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://news.ycombinator.com/item?id=49655244" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://news.ycombinator.com/item?id=50314355" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="claude-squad-在终端里隔离多个-cli-任务">Claude Squad · 在终端里隔离多个 CLI 任务</h3>
+<p>用 tmux 和 Git 工作树按会话分开。 手动分支成本直观，缺少完整的角色管理和交付界面。</p>
+<ul>
+<li>AGPL，模型另计。用量放大风险<strong>较低</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/smtg-ai/claude-squad" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="agent-deck-一个终端列表管理多种执行器">Agent Deck · 一个终端列表管理多种执行器</h3>
+<p>集中查看运行、等待和报错状态，也能跨执行器接棒。 每多一次交接，都需要核对是否重复携带历史。</p>
+<ul>
+<li>研究预览，复用执行器，套餐待核。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/asheshgoplani/agent-deck" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="codepilot-桌面统一多模型-技能和手机控制">CodePilot · 桌面统一多模型、技能和手机控制</h3>
+<p>偏个人桌面助手，可通过工具扩展。 只开需要的工具和文件。公司场景先核 BSL 授权。</p>
+<ul>
+<li>个人非商业可免费，商业使用需另核许可，模型另算。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/op7418/CodePilot" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h2 id="编辑器与原生应用">编辑器与原生应用</h2>
+<h3 id="codex-桌面端-单人从改代码-运行测试到查看差异">Codex 桌面端 · 单人从改代码、运行测试到查看差异</h3>
+<p>可延续 CLI 和编辑器配置，用独立工作树并行。单一技术栈时操作直接。 一个任务只开一条主线。并发、自动化和长上下文另计。</p>
+<ul>
+<li>按所用账号、套餐或受管渠道核算。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　有 C++ 用户让 Codex 负责实现，自己留在 Visual Studio 导航和读代码。</li>
+<li><a href="https://openai.com/index/introducing-the-codex-app/" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://news.ycombinator.com/item?id=48558902" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="claude-code-桌面端-单个复杂-bug-深读代码-边看边追问">Claude Code 桌面端 · 单个复杂 Bug、深读代码、边看边追问</h3>
+<p>同一应用可分屏、开独立会话、把工作移到云端。 单会话适合强耦合改动，Agent Teams 各自保留历史，额外负担可高。</p>
+<ul>
+<li>按订阅或 API，团队模式增加调用。用量放大风险<strong>较低</strong>。</li>
+<li>用户反馈　一份已关闭的历史问题报告指出，团队空闲消息和重复派单可能引发反复确认。该反馈针对团队模式。</li>
+<li><a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://github.com/anthropics/claude-code/issues/47930" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="grok-build-原-cursor-开发者边编辑-边改计划-边看多仓结果">Grok Build（原 Cursor） · 开发者边编辑、边改计划、边看多仓结果</h3>
+<p>编辑器与并行任务同场，适合随时接管代码。 多模型、云端和自动审查分开算。旧 Cursor 套餐与新客不同。</p>
+<ul>
+<li>新户 Plus $8/月，Premium $30/月起可用云端和第三方模型，第三方另扣预付费。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　老用户喜欢先改计划再实施；更名后 3.35.11 用户反馈从计划拆出新任务的入口有变化。</li>
+<li><a href="https://grok.com/news/cursor-is-now-grok-build" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://grok.com/help/account-and-billing/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://cursor.com/blog/cursor-3" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://news.ycombinator.com/item?id=47860556" target="_blank" rel="noopener noreferrer">社区1</a> · <a href="https://forum.cursor.com/t/regression-build-in-new-agent-missing-from-plan-mode-after-grok-build-migration/181208" target="_blank" rel="noopener noreferrer">社区2</a></li>
+</ul>
+<h3 id="vs-code-github-copilot-agent-hq-已有-github-仓库-按工单指派和审-pr">VS Code ＋ GitHub Copilot / Agent HQ · 已有 GitHub 仓库、按工单指派和审 PR</h3>
+<p>编辑器内调试、Agents 窗口并行、GitHub 云端委派可组合。 关注模型额度和云端资源。非 GitHub 工单需单验衔接。</p>
+<ul>
+<li>有免费档，Pro $10/人/月含 $15 月度额度，依权益可用。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　VS Code 有用户希望保留旧的本地执行方式，迁移前应验证扩展与项目设置。</li>
+<li><a href="https://code.visualstudio.com/docs/copilot/agents/overview" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/features/copilot/plans" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://github.blog/jp/2026-02-05-pick-your-agent-use-claude-and-codex-on-agent-hq/" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://github.com/microsoft/vscode/issues/347616" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="google-antigravity-多工作区-计划任务和手机跟进">Google Antigravity · 多工作区、计划任务和手机跟进</h3>
+<p>可从独立应用跟进多任务，另有 CLI 和 IDE 扩展。 并行与长期定时任务会加快消耗，受套餐限制。</p>
+<ul>
+<li>有免费档，Google AI Pro 标价 $19.99/月。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有 2.0 用户反馈管理器与 IDE 拆开后上下文衔接变差。</li>
+<li><a href="https://antigravity.google" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://antigravity.google/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://discuss.ai.google.dev/t/agent-manager-ide-split-shared-resources-broken-context-is-this-intentional/172772" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="zed-喜欢直接改代码并行开几个分支">Zed · 喜欢直接改代码并行开几个分支</h3>
+<p>把代理线程、终端线程放到同一侧栏，支持外部执行器。 每条线程拥有独立历史，不能假设上下文免费共享。</p>
+<ul>
+<li>编辑器免费，外接执行器或另核托管价。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　Zed 平行任务讨论中，有用户最看重工作树的自动初始化钩子。</li>
+<li><a href="https://zed.dev/docs/ai/parallel-agents" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://zed.dev/docs/ai/external-agents" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://github.com/zed-industries/zed" target="_blank" rel="noopener noreferrer">产品3</a> · <a href="https://zed.dev/pricing" target="_blank" rel="noopener noreferrer">产品4</a> · <a href="https://news.ycombinator.com/item?id=47867353" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="kiro-规格驱动-验收清晰-长期维护的功能">Kiro · 规格驱动、验收清晰、长期维护的功能</h3>
+<p>适合把意图写成可检查的规格，持续规划、实现和验证。 小修也写全套规格会加大投入，云端先核依赖安装条件。</p>
+<ul>
+<li>Pro $20/人/月，额度制。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　一位 Kiro Web 试用者专门缩小仓库授权范围，提醒留意工作流写权限。</li>
+<li><a href="https://kiro.dev/" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://kiro.dev/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://dev.to/aws-builders/creating-a-pull-request-from-a-github-issue-with-kiro-web-setup-and-what-went-wrong-4jn4" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="devin-desktop-承接-windsurf-本机开发与云端长任务之间移交">Devin Desktop（承接 Windsurf） · 本机开发与云端长任务之间移交</h3>
+<p>允许在本机与 Devin Cloud 之间接续任务，适合异步工作。 不要把编辑补全的权益等同于云代理不限量。</p>
+<ul>
+<li>有免费档，Pro $20/月，额外用量另购。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　一位用了一年多的 Windsurf 用户认为变动突然，但延续本地与云结合的方向有道理。</li>
+<li><a href="https://devin.ai/desktop" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://dev.to/botoom/from-windsurf-to-devin-desktop-my-first-impressions-after-migrating-1hdb" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="jetbrains-air-重度-jetbrains-用户-多代理协作">JetBrains Air · 重度 JetBrains 用户、多代理协作</h3>
+<p>可从 JetBrains IDE、网页、手机和命令行接入，支持 ACP 执行器。 检查每个自动动作的触发频率，如每次推送触发评审。</p>
+<ul>
+<li>团队额度和代理授权待核。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.jetbrains.com/air/" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="augment-intent-复杂跨模块需求-规划后批量执行">Augment Intent · 复杂跨模块需求、规划后批量执行</h3>
+<p>先审规格再分派多个实现任务，适合改动范围广的项目。 模型、上下文引擎和计算均可能计费。</p>
+<ul>
+<li>Augment Standard $20/月含 $20 用量，具体产品权益需核。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.augmentcode.com/intent" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://www.augmentcode.com/pricing" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h2 id="看板与自动调度">看板与自动调度</h2>
+<h3 id="orchestrator-agent-orchestrator-主控拆工单-追踪到-pr">Orchestrator（Agent Orchestrator） · 主控拆工单、追踪到 PR</h3>
+<p>可统一派发本地或云端任务，适合大量相互独立的工单。 限制自动跟进、失败重试和复查轮数。</p>
+<ul>
+<li>本地免费，云端 $20/月起。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://orchestrator.inc" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/ComposioHQ/agent-orchestrator" target="_blank" rel="noopener noreferrer">产品2</a> · <a href="https://orchestrator.inc/pricing" target="_blank" rel="noopener noreferrer">产品3</a></li>
+</ul>
+<h3 id="multica-多人共享任务看板-后台回归和定期巡检">Multica · 多人共享任务看板、后台回归和定期巡检</h3>
+<p>团队用同一看板分发工作，便于查看谁负责、谁验收。 自动运行有次数限制，定时检查先用规则过滤无变化项目。</p>
+<ul>
+<li>免费至 2 人，Pro 月付 $15/人，模型另核。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://multica.ai" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://multica.ai/pricing" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h3 id="openhands-agent-canvas-需要自托管执行环境和自动化的工程团队">OpenHands Agent Canvas · 需要自托管执行环境和自动化的工程团队</h3>
+<p>可对接 Docker、虚拟机和内部基础设施，按事件拆解工单。 先确认环境可跑测试，避免模型重复尝试修环境。</p>
+<ul>
+<li>自托管可用，主机和模型另计。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/All-Hands-AI/OpenHands" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="paperclip-需要角色架构-预算和目标管理的团队">Paperclip · 需要角色架构、预算和目标管理的团队</h3>
+<p>能把角色、任务、成本和权限放进同一管理界面。 留意心跳、唤醒和多层汇报。小活更适合直派。</p>
+<ul>
+<li>MIT 自托管，自备模型及主机。用量放大风险<strong>偏高</strong>。</li>
+<li>用户反馈　一位用户在两项任务上观察到四代理较单 Claude 消耗更多订阅额度，14 次执行中有 8 次只做协调。</li>
+<li><a href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/paperclipai/paperclip/issues/26592" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="gas-town-愿意维护复杂多代理调度的资深团队">Gas Town · 愿意维护复杂多代理调度的资深团队</h3>
+<p>用持久化任务、信箱和身份组织多路开发。 运维、上下文同步和返工都重，个人小项目慎用。</p>
+<ul>
+<li>MIT，自付执行器和运行环境。用量放大风险<strong>偏高</strong>。</li>
+<li>用户反馈　早期试用者报告改进了界面并修复环境问题，同时花不少时间摸清系统，推理调用密集。</li>
+<li><a href="https://github.com/steveyegge/gastown" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://news.ycombinator.com/item?id=46506614" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="openai-symphony-把-linear-等任务队列接到隔离执行环境">OpenAI Symphony · 把 Linear 等任务队列接到隔离执行环境</h3>
+<p>供平台工程师构建工单自动执行与验收服务。仓库提供规范和参考实现。 需要自己设计停止、重试与人工门槛，适合有标准验收的流水线。</p>
+<ul>
+<li>开源规范和示例，模型与主机另计。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/openai/symphony" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="warp-factories-组织级云端开发-流水线和计算用量管理">Warp Factories · 组织级云端开发、流水线和计算用量管理</h3>
+<p>适合建设云端批量执行设施，计费维度明确。 长时间运行即使输出不多也可能花钱。价格只针对 Factories 产品。</p>
+<ul>
+<li>Start 月费 $0，另收 $3.50/代理小时、推理及算力。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.warp.dev/pricing" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://www.warp.dev/" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h3 id="factory-droids-企业自管基础设施-异步多任务">Factory Droids · 企业自管基础设施、异步多任务</h3>
+<p>可在团队控制的环境远程并行，适合跨人交接。 评估后台并发和重试上限，以及模型调用的可见性。</p>
+<ul>
+<li>可自带推理服务免费用，个人 Pro $20/月。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.factory.ai" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://www.factory.ai/pricing" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h3 id="aperant-原-auto-claude-看板驱动的多会话自主实现">Aperant（原 Auto-Claude） · 看板驱动的多会话自主实现</h3>
+<p>按任务分工作树，适合界面化推进多个功能。 规划和独立验证增加调用。先验证可用账号和权限。</p>
+<ul>
+<li>AGPL，可自用，执行器授权另核。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/AndyMik90/Aperant" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/AndyMik90/Auto-Claude" target="_blank" rel="noopener noreferrer">产品2</a></li>
+</ul>
+<h3 id="automaker-把功能卡片交给代理落地">AutoMaker · 把功能卡片交给代理落地</h3>
+<p>在看板描述目标，代理在独立工作树里实现和测试。 先看 SDK 对应额度池，再限定自动执行范围和重试。</p>
+<ul>
+<li>依提供方计量，Claude SDK 独立额度需确认。用量放大风险<strong>偏高</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/AutoMaker-Org/automaker" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="vibe-kanban-已有本地看板并愿意自行维护">Vibe Kanban · 已有本地看板并愿意自行维护</h3>
+<p>看板、分支、预览与行内反馈集成。新项目暂不优先。 继续使用前核对维护来源、更新和迁出路径。</p>
+<ul>
+<li>Apache-2.0，仓库标明项目收尾。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有用户将其用于浏览器调度 OpenCode，也反馈工作流仍需打磨。</li>
+<li><a href="https://github.com/BloopAI/vibe-kanban" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://github.com/BloopAI/vibe-kanban/discussions/3424" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="ccpm-用-github-issues-管理并行开发">CCPM · 用 GitHub Issues 管理并行开发</h3>
+<p>把任务分解和并行工作树结合到现有流程，适合脚本化团队。 小任务要控制工单拆分层数。它是流程组件。</p>
+<ul>
+<li>MIT 技能集，执行器另计。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/automazeio/ccpm" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h2 id="办公相邻产品">办公相邻产品</h2>
+<h3 id="腾讯-workbuddy-中文办公-调研-腾讯文档与邮件协作">腾讯 WorkBuddy · 中文办公、调研、腾讯文档与邮件协作</h3>
+<p>适合从搜索到报告、文件交付，偏业务侧。 长资料与反复生成文件累积积分，按同类成品比较。</p>
+<ul>
+<li>平台积分，实时单价待核。用量放大风险<strong>可变</strong>。</li>
+<li>用户反馈　有人反馈同类任务的积分消耗比以前快，未能据此确认价格调整。</li>
+<li><a href="https://www.codebuddy.cn/work/" target="_blank" rel="noopener noreferrer">产品1</a> · <a href="https://linux.do/t/topic/3301280" target="_blank" rel="noopener noreferrer">社区1</a></li>
+</ul>
+<h3 id="traework-资料-文件与多项云端后台工作">TraeWork · 资料、文件与多项云端后台工作</h3>
+<p>适合跨设备异步完成文件任务，交付前集中检查。 长任务要核对云端执行与数据授权。</p>
+<ul>
+<li>云端产品，价格和区域待核。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://www.trae.ai/solo" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+<h3 id="openwork-本地文件处理-可复用办公技能">OpenWork · 本地文件处理、可复用办公技能</h3>
+<p>基于 OpenCode，适合把资料转成可重复使用的工作流程。 目录过大时先圈定文件。模型和服务端另算。</p>
+<ul>
+<li>开源，可自带密钥。用量放大风险<strong>可变</strong>。</li>
+<li>缺少可归属的独立体验，仅按产品资料评价。</li>
+<li><a href="https://github.com/different-ai/openwork" target="_blank" rel="noopener noreferrer">产品1</a></li>
+</ul>
+</div><div class="extra" id="connections"><section><h2>同主题历史</h2><p>暂无同主题调研。</p></section><section><h2>关联阅读</h2><ul><li><a href="/research-notes-site/reports/2026-12-31-deepagents-openclaw-memory-003/">改期以后，助手还记得哪一天？</a></li><li><a href="/research-notes-site/reports/2026-12-31-a2a-002/">只到了一箱，另一件呢？用 A2A 把查件委托给另一个智能体</a></li><li><a href="/research-notes-site/reports/2026-12-31-mcp-001/">把订单查询接成 MCP 工具</a></li><li><a href="/research-notes-site/reports/2026-12-30-skill-context-002/">点选 Skill 后，模型第一次请求就能看到正文吗？</a></li><li><a href="/research-notes-site/reports/2026-12-30-agent-memory-001/">Agent Memory：智能体该记住什么，何时该忘记？</a></li></ul></section></div><div class="finish row"><a class="link" href="/research-notes-site/archive/2027-01-02/"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-left"></use></svg>当天归档</a><button class="save" type="button" data-save="2027-01-02-ade-selection-002" aria-pressed="false" aria-label="收藏"><svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#bookmark"></use></svg><span>收藏</span></button></div></article></div><dialog id="figure-dialog" aria-label="放大查看"><div class="dialog-head row"><strong id="figure-title"></strong><form method="dialog"><button class="icon" type="submit" aria-label="关闭放大视图"><svg aria-hidden="true" width="22" height="22"><use href="/research-notes-site/icons.svg#x"></use></svg></button></form></div><div id="figure-content" tabindex="0"></div></dialog></main><footer class="footer"><div class="wrap row"><span>小研 · 调研库</span><a href="#main" data-top>回到顶部 <svg aria-hidden="true" width="16" height="16"><use href="/research-notes-site/icons.svg#arrow-up"></use></svg></a></div></footer></body></html>
